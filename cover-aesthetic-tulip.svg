@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3eef5"/>
+      <stop offset="100%" stop-color="#e4daea"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#3a3245" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <g filter="url(#sh)" transform="rotate(4 200 200)">
+    <rect x="118" y="42" width="164" height="316" rx="34" fill="#3f344d"/>
+    <rect x="125" y="49" width="150" height="302" rx="28" fill="#faf5ee"/>
+    <!-- Tulip stems -->
+    <g fill="none" stroke="#6f8d6a" stroke-width="3.5" stroke-linecap="round">
+      <path d="M168 320 Q162 250 172 195"/>
+      <path d="M204 328 Q208 250 200 178"/>
+      <path d="M238 318 Q232 255 240 212"/>
+    </g>
+    <g fill="#84a37f">
+      <path d="M166 286 Q142 260 150 228 Q166 250 166 286Z"/>
+      <path d="M205 292 Q230 260 225 230 Q204 256 205 292Z"/>
+    </g>
+    <!-- Tulip blooms -->
+    <path d="M154 188 C154 166 172 162 172 162 C172 162 190 166 190 188 C190 204 172 208 172 208 C172 208 154 204 154 188Z" fill="#d99ab2"/>
+    <path d="M180 168 C180 140 200 136 200 136 C200 136 220 140 220 168 C220 186 200 192 200 192 C200 192 180 186 180 168Z" fill="#a886c9"/>
+    <path d="M222 204 C222 182 240 178 240 178 C240 178 258 182 258 204 C258 220 240 224 240 224 C240 224 222 220 222 204Z" fill="#e0b0a4"/>
+    <!-- Camera island -->
+    <rect x="137" y="61" width="66" height="72" rx="18" fill="#32293e"/>
+    <circle cx="156" cy="81" r="13" fill="#18141f" stroke="#5d4f6e" stroke-width="2.5"/>
+    <circle cx="156" cy="113" r="13" fill="#18141f" stroke="#5d4f6e" stroke-width="2.5"/>
+    <circle cx="186" cy="97" r="13" fill="#18141f" stroke="#5d4f6e" stroke-width="2.5"/>
+    <circle cx="186" cy="72" r="4.5" fill="#ede4f5"/>
+  </g>
+</svg>

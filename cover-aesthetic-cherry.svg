@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f9f4f2"/>
+      <stop offset="100%" stop-color="#eee4df"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#45272b" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <g filter="url(#sh)" transform="rotate(-5 200 200)">
+    <rect x="118" y="42" width="164" height="316" rx="34" fill="#5b242c"/>
+    <rect x="125" y="49" width="150" height="302" rx="28" fill="#fbf5f0"/>
+    <!-- Cherry pair 1 -->
+    <g transform="translate(216 146)">
+      <path d="M-8 -18 Q0 -36 16 -38 M12 -14 Q16 -28 16 -38" fill="none" stroke="#5c7a57" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="22" cy="-35" rx="9" ry="4.5" fill="#779970" transform="rotate(-20 22 -35)"/>
+      <circle cx="-10" cy="-6" r="12" fill="#a83242"/>
+      <circle cx="14" cy="-2" r="12" fill="#bf3b4e"/>
+      <circle cx="-14" cy="-10" r="3" fill="#fff" opacity="0.5"/>
+      <circle cx="10" cy="-6" r="3" fill="#fff" opacity="0.5"/>
+    </g>
+    <!-- Cherry pair 2 -->
+    <g transform="translate(168 232) scale(1.12)">
+      <path d="M-8 -18 Q0 -36 16 -38 M12 -14 Q16 -28 16 -38" fill="none" stroke="#5c7a57" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="22" cy="-35" rx="9" ry="4.5" fill="#779970" transform="rotate(-20 22 -35)"/>
+      <circle cx="-10" cy="-6" r="12" fill="#a83242"/>
+      <circle cx="14" cy="-2" r="12" fill="#bf3b4e"/>
+      <circle cx="-14" cy="-10" r="3" fill="#fff" opacity="0.5"/>
+      <circle cx="10" cy="-6" r="3" fill="#fff" opacity="0.5"/>
+    </g>
+    <!-- Cherry pair 3 -->
+    <g transform="translate(228 304) scale(0.9)">
+      <path d="M-8 -18 Q0 -36 16 -38 M12 -14 Q16 -28 16 -38" fill="none" stroke="#5c7a57" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="22" cy="-35" rx="9" ry="4.5" fill="#779970" transform="rotate(-20 22 -35)"/>
+      <circle cx="-10" cy="-6" r="12" fill="#a83242"/>
+      <circle cx="14" cy="-2" r="12" fill="#bf3b4e"/>
+    </g>
+    <!-- Camera island -->
+    <rect x="137" y="61" width="66" height="72" rx="18" fill="#461b21"/>
+    <circle cx="156" cy="81" r="13" fill="#1e0d10" stroke="#753a42" stroke-width="2.5"/>
+    <circle cx="156" cy="113" r="13" fill="#1e0d10" stroke="#753a42" stroke-width="2.5"/>
+    <circle cx="186" cy="97" r="13" fill="#1e0d10" stroke="#753a42" stroke-width="2.5"/>
+    <circle cx="186" cy="72" r="4.5" fill="#f0dce0"/>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6eef8"/>
+      <stop offset="100%" stop-color="#ead9ef"/>
+    </linearGradient>
+    <clipPath id="cp">
+      <rect x="125" y="49" width="150" height="302" rx="28"/>
+    </clipPath>
+    <filter id="sh" x="-20%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#3c2647" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <g filter="url(#sh)" transform="rotate(5 200 200)">
+    <rect x="118" y="42" width="164" height="316" rx="34" fill="#3a2548"/>
+    <g clip-path="url(#cp)">
+      <rect x="125" y="49" width="150" height="302" fill="#f7e5ee"/>
+      <path d="M120 120 Q165 80 200 135 T280 110 L280 360 L120 360 Z" fill="#d9b3ea"/>
+      <path d="M120 175 Q175 130 215 190 T280 165 L280 360 L120 360 Z" fill="#9c6bbd"/>
+      <path d="M120 225 Q160 190 205 240 T280 215 L280 360 L120 360 Z" fill="#f2b8cb"/>
+      <path d="M120 278 Q175 240 218 292 T280 268 L280 360 L120 360 Z" fill="#6f4691"/>
+      <path d="M120 318 Q170 295 215 335 T280 312 L280 360 L120 360 Z" fill="#fdf1f5"/>
+    </g>
+    <!-- Camera island -->
+    <rect x="137" y="61" width="66" height="72" rx="18" fill="#2d1d38"/>
+    <circle cx="156" cy="81" r="13" fill="#17111c" stroke="#5b3f6e" stroke-width="2.5"/>
+    <circle cx="156" cy="113" r="13" fill="#17111c" stroke="#5b3f6e" stroke-width="2.5"/>
+    <circle cx="186" cy="97" r="13" fill="#17111c" stroke="#5b3f6e" stroke-width="2.5"/>
+    <circle cx="186" cy="72" r="4.5" fill="#eee5f4"/>
+  </g>
+</svg>

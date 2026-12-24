@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f5f0"/>
+      <stop offset="100%" stop-color="#e1e8dd"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#2a3529" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <g filter="url(#sh)" transform="rotate(-5 200 200)">
+    <rect x="118" y="42" width="164" height="316" rx="34" fill="#3a4a3a"/>
+    <rect x="125" y="49" width="150" height="302" rx="28" fill="#eef3e9"/>
+    <!-- Daisy cluster -->
+    <g transform="translate(228 128)"><circle r="11" fill="#e5b94c"/><g fill="#fff"><ellipse cy="-19" rx="7" ry="12"/><ellipse cy="19" rx="7" ry="12"/><ellipse cx="-19" rx="12" ry="7"/><ellipse cx="19" rx="12" ry="7"/><ellipse transform="rotate(45)" cy="-19" rx="7" ry="11"/><ellipse transform="rotate(45)" cy="19" rx="7" ry="11"/><ellipse transform="rotate(-45)" cy="-19" rx="7" ry="11"/><ellipse transform="rotate(-45)" cy="19" rx="7" ry="11"/></g><circle r="8" fill="#eab949"/></g>
+    <g transform="translate(172 212) scale(1.18)"><g fill="#fff"><ellipse cy="-19" rx="7" ry="12"/><ellipse cy="19" rx="7" ry="12"/><ellipse cx="-19" rx="12" ry="7"/><ellipse cx="19" rx="12" ry="7"/><ellipse transform="rotate(45)" cy="-19" rx="7" ry="11"/><ellipse transform="rotate(45)" cy="19" rx="7" ry="11"/><ellipse transform="rotate(-45)" cy="-19" rx="7" ry="11"/><ellipse transform="rotate(-45)" cy="19" rx="7" ry="11"/></g><circle r="9" fill="#eab949"/></g>
+    <g transform="translate(232 292) scale(0.95)"><g fill="#fff"><ellipse cy="-19" rx="7" ry="12"/><ellipse cy="19" rx="7" ry="12"/><ellipse cx="-19" rx="12" ry="7"/><ellipse cx="19" rx="12" ry="7"/><ellipse transform="rotate(45)" cy="-19" rx="7" ry="11"/><ellipse transform="rotate(45)" cy="19" rx="7" ry="11"/><ellipse transform="rotate(-45)" cy="-19" rx="7" ry="11"/><ellipse transform="rotate(-45)" cy="19" rx="7" ry="11"/></g><circle r="8" fill="#eab949"/></g>
+    <g transform="translate(152 298) scale(0.6)"><g fill="#fff"><ellipse cy="-19" rx="7" ry="12"/><ellipse cy="19" rx="7" ry="12"/><ellipse cx="-19" rx="12" ry="7"/><ellipse cx="19" rx="12" ry="7"/></g><circle r="8" fill="#eab949"/></g>
+    <g fill="#7fa07e">
+      <ellipse cx="204" cy="170" rx="14" ry="6" transform="rotate(-30 204 170)"/>
+      <ellipse cx="212" cy="252" rx="15" ry="6" transform="rotate(25 212 252)"/>
+      <ellipse cx="152" cy="170" rx="12" ry="5" transform="rotate(35 152 170)"/>
+    </g>
+    <!-- Camera island -->
+    <rect x="137" y="61" width="66" height="72" rx="18" fill="#2e3b2e"/>
+    <circle cx="156" cy="81" r="13" fill="#171e17" stroke="#536853" stroke-width="2.5"/>
+    <circle cx="156" cy="113" r="13" fill="#171e17" stroke="#536853" stroke-width="2.5"/>
+    <circle cx="186" cy="97" r="13" fill="#171e17" stroke="#536853" stroke-width="2.5"/>
+    <circle cx="186" cy="72" r="4.5" fill="#dfe5d8"/>
+    <circle cx="156" cy="81" r="5" fill="#2d3a3a"/>
+    <circle cx="156" cy="113" r="5" fill="#2d3a3a"/>
+    <circle cx="186" cy="97" r="5" fill="#2d3a3a"/>
+  </g>
+</svg>

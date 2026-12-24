@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0edf3"/>
+      <stop offset="100%" stop-color="#ded8e5"/>
+    </linearGradient>
+    <linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ebe5f0"/>
+      <stop offset="50%" stop-color="#cbbcd9"/>
+      <stop offset="100%" stop-color="#9e8fb0"/>
+    </linearGradient>
+    <clipPath id="cp">
+      <rect x="125" y="49" width="150" height="302" rx="28"/>
+    </clipPath>
+    <filter id="sh" x="-20%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#2e2738" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <g filter="url(#sh)" transform="rotate(-3 200 200)">
+    <rect x="118" y="42" width="164" height="316" rx="34" fill="#3a3242"/>
+    <g clip-path="url(#cp)">
+      <rect x="125" y="49" width="150" height="302" fill="url(#mbg)"/>
+      <path d="M110 140 C160 110 210 190 290 155" fill="none" stroke="#fff" stroke-width="18" opacity="0.4"/>
+      <path d="M110 225 C170 260 220 190 290 250" fill="none" stroke="#7d6a91" stroke-width="22" opacity="0.28"/>
+      <path d="M115 295 C170 255 215 330 290 275" fill="none" stroke="#d5b877" stroke-width="3.5" opacity="0.8"/>
+      <path d="M115 168 C170 135 210 205 290 175" fill="none" stroke="#d5b877" stroke-width="2.5" opacity="0.72"/>
+    </g>
+    <!-- Camera island -->
+    <rect x="137" y="61" width="66" height="72" rx="18" fill="#2c2533"/>
+    <circle cx="156" cy="81" r="13" fill="#17131c" stroke="#625570" stroke-width="2.5"/>
+    <circle cx="156" cy="113" r="13" fill="#17131c" stroke="#625570" stroke-width="2.5"/>
+    <circle cx="186" cy="97" r="13" fill="#17131c" stroke="#625570" stroke-width="2.5"/>
+    <circle cx="186" cy="72" r="4.5" fill="#eee6d5"/>
+  </g>
+</svg>

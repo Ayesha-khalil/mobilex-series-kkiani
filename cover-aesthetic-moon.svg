@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9edf4"/>
+      <stop offset="100%" stop-color="#d5dce8"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222a42"/>
+      <stop offset="65%" stop-color="#3a4566"/>
+      <stop offset="100%" stop-color="#697599"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1d2436" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <g filter="url(#sh)" transform="rotate(4 200 200)">
+    <rect x="118" y="42" width="164" height="316" rx="34" fill="#181e2e"/>
+    <rect x="125" y="49" width="150" height="302" rx="28" fill="url(#sky)"/>
+    <!-- Crescent Moon -->
+    <circle cx="212" cy="188" r="34" fill="#f4e6b8"/>
+    <circle cx="225" cy="179" r="29" fill="#323d5a"/>
+    <!-- Stars & sparkles -->
+    <g fill="#f7eed0">
+      <circle cx="152" cy="166" r="2.5"/>
+      <circle cx="248" cy="134" r="3"/>
+      <circle cx="164" cy="240" r="2"/>
+      <circle cx="240" cy="246" r="2.5"/>
+      <path d="M180 264 l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+      <path d="M236 102 l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z"/>
+    </g>
+    <!-- Soft clouds -->
+    <g fill="#d9e0f0" opacity="0.28">
+      <circle cx="148" cy="316" r="24"/><circle cx="178" cy="310" r="28"/><circle cx="216" cy="318" r="25"/><circle cx="250" cy="312" r="26"/>
+    </g>
+    <!-- Camera island -->
+    <rect x="137" y="61" width="66" height="72" rx="18" fill="#141926"/>
+    <circle cx="156" cy="81" r="13" fill="#0d111a" stroke="#455270" stroke-width="2.5"/>
+    <circle cx="156" cy="113" r="13" fill="#0d111a" stroke="#455270" stroke-width="2.5"/>
+    <circle cx="186" cy="97" r="13" fill="#0d111a" stroke="#455270" stroke-width="2.5"/>
+    <circle cx="186" cy="72" r="4.5" fill="#d8dfec"/>
+  </g>
+</svg>
