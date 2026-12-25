@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="studioBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fafbfd"/>
+      <stop offset="100%" stop-color="#f1f4f9"/>
+    </linearGradient>
+    <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e2430" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#1e2430" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#1e2430" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lensGrad" x1="20%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#36628a"/>
+      <stop offset="50%" stop-color="#162133"/>
+      <stop offset="100%" stop-color="#3d2c5e"/>
+    </linearGradient>
+    <filter id="caseShadow" x="-15%" y="-10%" width="135%" height="130%">
+      <feDropShadow dx="8" dy="14" stdDeviation="12" flood-color="#1b2230" flood-opacity="0.2"/>
+    </filter>
+    <filter id="bumpShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#0b0e14" flood-opacity="0.35"/>
+    </filter>
+    <clipPath id="caseClip_21">
+      <rect x="184" y="62" width="232" height="468" rx="10"/>
+    </clipPath>
+    
+        <linearGradient id="bgGrad_21" x1="15%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stop-color="#749482" stop-opacity="0.72"/>
+          <stop offset="50%" stop-color="#2d4237" stop-opacity="0.88"/>
+          <stop offset="100%" stop-color="#dfe8e2" stop-opacity="0.45"/>
+        </linearGradient>
+      
+  </defs>
+
+  <rect width="600" height="600" fill="url(#studioBg)"/>
+  <ellipse cx="308" cy="552" rx="130" ry="18" fill="url(#floorShadow)"/>
+
+  <!-- Side Hardware Buttons -->
+  <rect x="180" y="177" width="4" height="36" rx="2" fill="#3a4150"/>
+  <rect x="180" y="224" width="4" height="36" rx="2" fill="#3a4150"/>
+  <rect x="416" y="192" width="4" height="48" rx="2" fill="#3a4150"/>
+  <rect x="206" y="528" width="18" height="4" rx="1.5" fill="#2c3038"/>
+
+  <!-- Phone Case Outer Shell -->
+  <g filter="url(#caseShadow)">
+    <rect x="181" y="59" width="238" height="474" rx="13" fill="#d6dce6"/>
+    <rect x="184" y="62" width="232" height="468" rx="10" fill="url(#bgGrad_21)"/>
+    <g clip-path="url(#caseClip_21)">
+      
+        <rect x="196" y="74" width="208" height="444" rx="4" fill="none" stroke="#ffffff" stroke-width="5" stroke-opacity="0.5"/>
+        <circle cx="300" cy="324.08000000000004" r="42" fill="none" stroke="#ffffff" stroke-width="6" stroke-opacity="0.32"/>
+        <rect x="296" y="376.08000000000004" width="8" height="24" rx="4" fill="#ffffff" fill-opacity="0.3"/>
+        <polygon points="164,202 436,82 436,150 164,270" fill="#ffffff" opacity="0.16"/>
+        <polygon points="164,322 436,202 436,227 164,347" fill="#ffffff" opacity="0.11"/>
+      
+    </g>
+    <rect x="184" y="62" width="232" height="468" rx="10" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="2"/>
+  </g>
+
+  
+  
+        <g filter="url(#bumpShadow)">
+          
+    <circle cx="224" cy="102" r="17" fill="#171a21" stroke="#759483" stroke-width="2.6"/>
+    <circle cx="224" cy="102" r="12.2" fill="#0d1016" stroke="#2d3442" stroke-width="1"/>
+    <circle cx="224" cy="102" r="7.5" fill="url(#lensGrad)" opacity="0.95"/>
+    <circle cx="221.3" cy="99.3" r="2.4" fill="#ffffff" opacity="0.65"/>
+    <circle cx="227.1" cy="105.1" r="1.4" fill="#2c5a7a" opacity="0.55"/>
+  
+          
+    <circle cx="224" cy="144" r="17" fill="#171a21" stroke="#759483" stroke-width="2.6"/>
+    <circle cx="224" cy="144" r="12.2" fill="#0d1016" stroke="#2d3442" stroke-width="1"/>
+    <circle cx="224" cy="144" r="7.5" fill="url(#lensGrad)" opacity="0.95"/>
+    <circle cx="221.3" cy="141.3" r="2.4" fill="#ffffff" opacity="0.65"/>
+    <circle cx="227.1" cy="147.1" r="1.4" fill="#2c5a7a" opacity="0.55"/>
+  
+          
+    <circle cx="224" cy="186" r="16" fill="#171a21" stroke="#759483" stroke-width="2.6"/>
+    <circle cx="224" cy="186" r="11.5" fill="#0d1016" stroke="#2d3442" stroke-width="1"/>
+    <circle cx="224" cy="186" r="7.0" fill="url(#lensGrad)" opacity="0.95"/>
+    <circle cx="221.4" cy="183.4" r="2.2" fill="#ffffff" opacity="0.65"/>
+    <circle cx="226.9" cy="188.9" r="1.3" fill="#2c5a7a" opacity="0.55"/>
+  
+          
+    <circle cx="260" cy="106" r="10.5" fill="#171a21" stroke="#759483" stroke-width="2.6"/>
+    <circle cx="260" cy="106" r="7.6" fill="#0d1016" stroke="#2d3442" stroke-width="1"/>
+    <circle cx="260" cy="106" r="4.6" fill="url(#lensGrad)" opacity="0.95"/>
+    <circle cx="258.3" cy="104.3" r="2.0" fill="#ffffff" opacity="0.65"/>
+    <circle cx="261.9" cy="107.9" r="1.2" fill="#2c5a7a" opacity="0.55"/>
+  
+          <circle cx="260" cy="136" r="6" fill="#f7eed3" stroke="#888" stroke-width="1"/>
+          
+    <circle cx="260" cy="168" r="11" fill="#171a21" stroke="#759483" stroke-width="2.6"/>
+    <circle cx="260" cy="168" r="7.9" fill="#0d1016" stroke="#2d3442" stroke-width="1"/>
+    <circle cx="260" cy="168" r="4.8" fill="url(#lensGrad)" opacity="0.95"/>
+    <circle cx="258.2" cy="166.2" r="2.0" fill="#ffffff" opacity="0.65"/>
+    <circle cx="262.0" cy="170.0" r="1.2" fill="#2c5a7a" opacity="0.55"/>
+  
+        </g>
+      
+</svg>
