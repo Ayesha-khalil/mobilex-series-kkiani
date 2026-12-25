@@ -1,7 +1,7 @@
 const OWNER_PHONE = "03325550883";
 const OWNER_WA = "923325550883";
 const OWNER_EMAIL = "hello@mobilexkk.example";
-const PROMO_RATE = 0.25; // 25% OFF Quaid-e-Azam Day Sale
+const PROMO_RATE = 0.25; // 25% OFF Storewide Discount
 const DEFAULT_COVERS_LIMIT = 12;
 
 const brandCatalog = [
@@ -1834,70 +1834,6 @@ const orderForm = document.getElementById("orderForm");
 const orderConfirm = document.getElementById("orderConfirm");
 const formError = document.getElementById("formError");
 
-// Promo Modal & Countdown Timer
-const promoModal = document.getElementById("promoModal");
-
-function getSaleEndTime() {
-  const quaidDayEnd = new Date(2026, 11, 25, 23, 59, 59).getTime();
-  const now = Date.now();
-  if (quaidDayEnd > now) return quaidDayEnd;
-
-  let savedEnd = Number(localStorage.getItem("mobilex-quaid-sale-end") || 0);
-  if (!savedEnd || savedEnd <= now) {
-    savedEnd = now + (20 * 3600 + 4 * 60 + 56) * 1000;
-    localStorage.setItem("mobilex-quaid-sale-end", String(savedEnd));
-  }
-  return savedEnd;
-}
-
-const saleEndTimestamp = getSaleEndTime();
-
-function updateCountdown() {
-  let diffSec = Math.max(0, Math.floor((saleEndTimestamp - Date.now()) / 1000));
-  if (diffSec === 0) diffSec = 20 * 3600 + 4 * 60 + 56;
-
-  const hrs = String(Math.floor(diffSec / 3600)).padStart(2, "0");
-  const mins = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
-  const secs = String(diffSec % 60).padStart(2, "0");
-  const formatted = `${hrs} : ${mins} : ${secs} sec left`;
-
-  const cdHours = document.getElementById("cdHours");
-  const cdMins = document.getElementById("cdMins");
-  const cdSecs = document.getElementById("cdSecs");
-  if (cdHours) cdHours.textContent = hrs;
-  if (cdMins) cdMins.textContent = mins;
-  if (cdSecs) cdSecs.textContent = secs;
-
-  document.querySelectorAll("[data-countdown-inline]").forEach(el => {
-    el.textContent = formatted;
-  });
-}
-
-function openPromoModal() {
-  updateCountdown();
-  promoModal.classList.add("open");
-  promoModal.setAttribute("aria-hidden", "false");
-}
-
-function closePromoModal() {
-  promoModal.classList.remove("open");
-  promoModal.setAttribute("aria-hidden", "true");
-  sessionStorage.setItem("mobilex-quaid-promo-seen", "1");
-}
-
-document.getElementById("openPromoBtn").addEventListener("click", openPromoModal);
-document.getElementById("heroPromoBtn").addEventListener("click", openPromoModal);
-document.getElementById("closePromo").addEventListener("click", closePromoModal);
-document.getElementById("dismissPromoBtn").addEventListener("click", closePromoModal);
-promoModal.addEventListener("click", e => {
-  if (e.target === promoModal) closePromoModal();
-});
-document.getElementById("claimPromoBtn").addEventListener("click", () => {
-  closePromoModal();
-  toast("25% OFF Quaid-e-Azam Day sale applied to all items!");
-  document.getElementById("covers-gallery").scrollIntoView({ behavior: "smooth" });
-});
-
 function showCartView(viewName) {
   cartView.hidden = viewName !== "cart";
   orderForm.hidden = viewName !== "form";
@@ -2454,7 +2390,6 @@ overlay.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
-    if (promoModal.classList.contains("open")) closePromoModal();
     if (modal.classList.contains("open")) closeModal();
     if (overlay.classList.contains("open")) closeCart();
   }
@@ -2522,7 +2457,7 @@ Items:
 ${itemLines}
 
 Original: ${money(original)}
-Quaid-e-Azam Day (25% OFF): -${money(discount)}
+Storewide Discount (25% OFF): -${money(discount)}
 Final Total: ${money(finalTotal)}
 
 Customer Details:
@@ -2588,10 +2523,3 @@ renderBrandChips();
 renderModelChips();
 renderCoversGallery();
 renderAudioProducts();
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
-// Show 25% Quaid-e-Azam Day popup automatically on first open in session
-if (!sessionStorage.getItem("mobilex-quaid-promo-seen")) {
-  setTimeout(openPromoModal, 350);
-}
