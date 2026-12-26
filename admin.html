@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Customer Customization Requests | MobileX K&amp;K</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'DM Sans', sans-serif; background: #f7f5f0; color: #0b0b0b; }
+    header { background: #0b0b0b; color: #f7f5f0; padding: 22px max(6vw, 20px); border-bottom: 2px solid #c9a44c; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { margin: 0; font: 700 20px 'Space Grotesk', sans-serif; }
+    header span { color: #c9a44c; }
+    main { max-width: 960px; margin: 36px auto; padding: 0 20px; }
+    .card { background: #fff; border: 1px solid #e5e0d5; border-radius: 16px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    input { width: 100%; max-width: 320px; padding: 10px 12px; border: 1px solid #d8d3c8; border-radius: 9px; font: inherit; }
+    button { background: #c9a44c; color: #0b0b0b; border: 1px solid #b5903b; padding: 10px 18px; border-radius: 9px; font-weight: 700; cursor: pointer; margin-left: 8px; }
+    .note { font-size: 13px; color: #666; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .req-card { border: 1px solid #e5e0d5; border-radius: 12px; padding: 14px; background: #faf9f6; }
+    .req-card strong { color: #0b0b0b; }
+    .req-id { font-size: 11px; color: #9e7a28; font-weight: 700; }
+    .req-card p { margin: 6px 0; font-size: 12px; color: #444; }
+    a.dl { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: #0b0b0b; background: #c9a44c; padding: 6px 12px; border-radius: 8px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MobileX <span>K&amp;K</span> — Admin</h1>
+    <a href="index.html" style="color:#c9a44c;text-decoration:none;font-size:13px;font-weight:600;">← Back to Store</a>
+  </header>
+  <main>
+    <div class="card">
+      <h2 style="margin-top:0;font-family:'Space Grotesk',sans-serif;">Customer Customization Requests</h2>
+      <p class="note">Enter your administrator password (`ADMIN_PASSWORD` in Vercel) to access server-side requests.</p>
+      <form id="loginForm">
+        <input id="adminPass" type="password" placeholder="Admin password" required>
+        <button type="submit">Unlock Admin</button>
+      </form>
+      <p id="statusMsg" class="note" style="margin-top:12px;"></p>
+    </div>
+    <div id="requestsWrap" class="grid"></div>
+  </main>
+  <script>
+    const form = document.getElementById('loginForm');
+    const statusMsg = document.getElementById('statusMsg');
+    const wrap = document.getElementById('requestsWrap');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pw = document.getElementById('adminPass').value.trim();
+      statusMsg.textContent = 'Checking authorization...';
+      try {
+        const res = await fetch('/api/admin-custom-requests', {
+          headers: { Authorization: 'Bearer ' + pw }
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          statusMsg.textContent = data.error || 'Access denied.';
+          wrap.innerHTML = '';
+          return;
+        }
+        statusMsg.textContent = data.note || 'Authorized.';
+        wrap.innerHTML = (data.requests || []).map(r => `
+          <div class="req-card">
+            <div class="req-id">${r.requestId}</div>
+            <strong>${r.name}</strong>
+            <p>${r.phone} · ${r.brand} ${r.model}</p>
+            <p>Design: ${r.designType}</p>
+            ${r.instructions ? `<p>${r.instructions}</p>` : ''}
+            ${r.mainImage?.url ? `<a class="dl" href="${r.mainImage.url}" download>Download Original Photo</a>` : '<p>Photo not stored in cloud yet.</p>'}
+          </div>
+        `).join('');
+      } catch {
+        statusMsg.textContent = 'Could not reach /api/admin-custom-requests (deploy on Vercel with ADMIN_PASSWORD configured).';
+      }
+    });
+  </script>
+</body>
+</html>

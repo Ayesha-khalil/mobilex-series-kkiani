@@ -1,7 +1,8 @@
 const OWNER_PHONE = "03325550883";
 const OWNER_WA = "923325550883";
 const OWNER_EMAIL = "hello@mobilexkk.example";
-const PROMO_RATE = 0.25; // 25% OFF Storewide Discount
+const DELIVERY_CHARGE = 200; // Central fixed delivery charge (PKR) for Islamabad & Rawalpindi
+const SUPPORTED_CITIES = ["Islamabad", "Rawalpindi"];
 const DEFAULT_COVERS_LIMIT = 12;
 
 const brandCatalog = [
@@ -53,20 +54,6 @@ const brandCatalog = [
     tagline: "V30 Pro, V29, Y100 & Y28",
     flagshipImg: "cover-vivo-v30-pro-butterfly-floral.jpg",
     models: ["Vivo V30 Pro", "Vivo V29", "Vivo Y100", "Vivo Y28"]
-  },
-  {
-    brand: "Realme",
-    short: "Realme",
-    tagline: "12 Pro+, C67, C55 & Narzo N55",
-    flagshipImg: "cover-realme-12-pro-plus-3d-printed.svg",
-    models: ["Realme 12 Pro+", "Realme C67", "Realme C55", "Realme Narzo N55"]
-  },
-  {
-    brand: "OnePlus",
-    short: "OnePlus",
-    tagline: "OnePlus 12, Nord 4 & OnePlus 11",
-    flagshipImg: "cover-oneplus-12-shockproof.jpg",
-    models: ["OnePlus 12", "OnePlus Nord 4", "OnePlus 11"]
   }
 ];
 
@@ -1429,353 +1416,21 @@ const coverProducts = [
     "desc": "Fingerprint-resistant slim matte black cover with crisp vertical camera opening.",
     "tags": "vivo vivo vivo y28 matte black stealth matte slim y28 cover phone cover case"
   },
-  {
-    "id": 1098,
-    "name": "3D Ocean Teal & Slate Wave Dial Case",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme 12 Pro+",
-    "style": "3D Printed",
-    "price": 1749,
-    "img": "cover-realme-12-pro-plus-3d-printed.svg",
-    "fit": "cutout",
-    "badge": "3D Printed",
-    "desc": "Sculpted 3D ocean-teal waves highlighting Realme 12 Pro+'s centered golden watch-dial camera module.",
-    "tags": "realme realme realme 12 pro+ 3d printed 3d ocean teal & slate wave dial case phone cover case"
-  },
-  {
-    "id": 1099,
-    "name": "Submarine Blue Stitched Gold-Ring Leather",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme 12 Pro+",
-    "style": "Luxury Leather",
-    "price": 2199,
-    "img": "cover-realme-12-pro-plus-luxury-leather.svg",
-    "fit": "cutout",
-    "badge": "Luxury Leather",
-    "desc": "Vegan saddle leather with central stitched seam and golden bezel ring around the dial.",
-    "tags": "realme realme realme 12 pro+ luxury leather submarine blue stitched gold-ring leather phone cover case"
-  },
-  {
-    "id": 1100,
-    "name": "Chronograph Matte Black Gold-Lip Cover",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme 12 Pro+",
-    "style": "Matte Black",
-    "price": 1299,
-    "img": "cover-realme-12-pro-plus-matte-black.svg",
-    "fit": "cutout",
-    "badge": "Matte Black",
-    "desc": "Matte obsidian grip case contrasting cleanly against the fluted gold circular camera dial.",
-    "tags": "realme realme realme 12 pro+ matte black chronograph matte black gold-lip cover phone cover case"
-  },
-  {
-    "id": 1101,
-    "name": "Tactical Dial-Shield Heavy Armor",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme 12 Pro+",
-    "style": "Shockproof",
-    "price": 1849,
-    "img": "cover-realme-12-pro-plus-shockproof.svg",
-    "fit": "cutout",
-    "badge": "Shockproof",
-    "desc": "Reinforced bumper rails and elevated dial protector for ultimate camera safety.",
-    "tags": "realme realme realme 12 pro+ shockproof tactical dial-shield heavy armor phone cover case"
-  },
-  {
-    "id": 1102,
-    "name": "Oasis Sage & Terracotta Paint Case",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme C67",
-    "style": "Aesthetic Painted",
-    "price": 1349,
-    "img": "cover-realme-c67-aesthetic-painted.svg",
-    "fit": "cutout",
-    "badge": "Aesthetic Painted",
-    "desc": "Organic painted foliage tones hugging Realme C67's vertical capsule with gold accent border.",
-    "tags": "realme realme realme c67 aesthetic painted oasis sage & terracotta paint case phone cover case"
-  },
-  {
-    "id": 1103,
-    "name": "Sunburst Emerald & Gold Glitter Case",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme C67",
-    "style": "Glitter & Colorful",
-    "price": 1449,
-    "img": "cover-realme-c67-glitter-colorful.svg",
-    "fit": "cutout",
-    "badge": "Glitter & Colorful",
-    "desc": "Luminous emerald-gold glitter fade highlighting the twin circular camera caps.",
-    "tags": "realme realme realme c67 glitter & colorful sunburst emerald & gold glitter case phone cover case"
-  },
-  {
-    "id": 1104,
-    "name": "Sunny Oasis Clear Bumper Cover",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme C67",
-    "style": "Transparent",
-    "price": 999,
-    "img": "cover-realme-c67-transparent.svg",
-    "fit": "cutout",
-    "badge": "Transparent",
-    "desc": "Slim crystal clear case showcasing Realme C67's Oasis Green shimmer finish.",
-    "tags": "realme realme realme c67 transparent sunny oasis clear bumper cover phone cover case"
-  },
-  {
-    "id": 1105,
-    "name": "Honey Bear & Sunflowers Cream Cover",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme C55",
-    "style": "Cute Cartoon",
-    "price": 1349,
-    "img": "cover-realme-c55-cute-cartoon.svg",
-    "fit": "cutout",
-    "badge": "Cute Cartoon",
-    "desc": "Warm golden sunflower & honey bear print surrounding C55's twin stacked camera rings.",
-    "tags": "realme realme realme c55 cute cartoon honey bear & sunflowers cream cover phone cover case"
-  },
-  {
-    "id": 1106,
-    "name": "Amber Meadow & Monarch Butterfly Case",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme C55",
-    "style": "Butterfly & Floral",
-    "price": 1349,
-    "img": "cover-realme-c55-butterfly-floral.svg",
-    "fit": "cutout",
-    "badge": "Butterfly & Floral",
-    "desc": "Sunlit orange monarch butterflies and wildflowers tailored for C55's dual discs.",
-    "tags": "realme realme realme c55 butterfly & floral amber meadow & monarch butterfly case phone cover case"
-  },
-  {
-    "id": 1107,
-    "name": "Sunshower Rugged Bumper Armor",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme C55",
-    "style": "Shockproof",
-    "price": 1699,
-    "img": "cover-realme-c55-shockproof.svg",
-    "fit": "cutout",
-    "badge": "Shockproof",
-    "desc": "Heavy-duty shock-absorbing corners and dual circular ring guards.",
-    "tags": "realme realme realme c55 shockproof sunshower rugged bumper armor phone cover case"
-  },
-  {
-    "id": 1108,
-    "name": "Prime Matte Charcoal Slim Case",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme Narzo N55",
-    "style": "Matte Black",
-    "price": 1199,
-    "img": "cover-realme-narzo-n55-matte-black.svg",
-    "fit": "cutout",
-    "badge": "Matte Black",
-    "desc": "Smooth anti-fingerprint matte black cover matching Narzo N55's glossy twin camera strip.",
-    "tags": "realme realme realme narzo n55 matte black prime matte charcoal slim case phone cover case"
-  },
-  {
-    "id": 1109,
-    "name": "3D Carbon-Rib Slate Blue Case",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme Narzo N55",
-    "style": "3D Printed",
-    "price": 1599,
-    "img": "cover-realme-narzo-n55-3d-printed.svg",
-    "fit": "cutout",
-    "badge": "3D Printed",
-    "desc": "3D-printed diagonal grip ribs offering reliable control during gaming and daily use.",
-    "tags": "realme realme realme narzo n55 3d printed 3d carbon-rib slate blue case phone cover case"
-  },
-  {
-    "id": 1110,
-    "name": "Midnight Blue Galaxy Sparkle Cover",
-    "category": "Phone Covers",
-    "brand": "Realme",
-    "model": "Realme Narzo N55",
-    "style": "Glitter & Colorful",
-    "price": 1449,
-    "img": "cover-realme-narzo-n55-glitter-colorful.svg",
-    "fit": "cutout",
-    "badge": "Glitter & Colorful",
-    "desc": "Deep cosmic navy glitter stars shining across a durable flexible bumper.",
-    "tags": "realme realme realme narzo n55 glitter & colorful midnight blue galaxy sparkle cover phone cover case"
-  },
-  {
-    "id": 1111,
-    "name": "Carbon Kevlar Emerald-Line Armor Case",
-    "category": "Phone Covers",
-    "brand": "OnePlus",
-    "model": "OnePlus 12",
-    "style": "Shockproof",
-    "price": 1999,
-    "img": "cover-oneplus-12-shockproof.jpg",
-    "fit": "cutout",
-    "badge": "Shockproof",
-    "desc": "Tactical carbon-weave shockproof shell with corner air-cushions and OnePlus 12's signature offset circular bezel.",
-    "tags": "oneplus oneplus oneplus 12 shockproof carbon kevlar emerald-line armor case phone cover case"
-  },
-  {
-    "id": 1112,
-    "name": "Flowy Emerald Stitched Leather Case",
-    "category": "Phone Covers",
-    "brand": "OnePlus",
-    "model": "OnePlus 12",
-    "style": "Luxury Leather",
-    "price": 2199,
-    "img": "cover-oneplus-12-luxury-leather.svg",
-    "fit": "cutout",
-    "badge": "Luxury Leather",
-    "desc": "Supple emerald-toned stitched leather crafted around the Hasselblad circular hinge module.",
-    "tags": "oneplus oneplus oneplus 12 luxury leather flowy emerald stitched leather case phone cover case"
-  },
-  {
-    "id": 1113,
-    "name": "Sandstone Matte Black Classic Cover",
-    "category": "Phone Covers",
-    "brand": "OnePlus",
-    "model": "OnePlus 12",
-    "style": "Matte Black",
-    "price": 1349,
-    "img": "cover-oneplus-12-matte-black.svg",
-    "fit": "cutout",
-    "badge": "Matte Black",
-    "desc": "Iconic fine-grain sandstone matte black texture with raised metallic circular lens ring.",
-    "tags": "oneplus oneplus oneplus 12 matte black sandstone matte black classic cover phone cover case"
-  },
-  {
-    "id": 1114,
-    "name": "Jade & Charcoal Marble Ink Case",
-    "category": "Phone Covers",
-    "brand": "OnePlus",
-    "model": "OnePlus 12",
-    "style": "Aesthetic Painted",
-    "price": 1499,
-    "img": "cover-oneplus-12-aesthetic-painted.svg",
-    "fit": "cutout",
-    "badge": "Aesthetic Painted",
-    "desc": "Fluid emerald-jade and charcoal marble swirls flowing around the circular Hasselblad dial.",
-    "tags": "oneplus oneplus oneplus 12 aesthetic painted jade & charcoal marble ink case phone cover case"
-  },
-  {
-    "id": 1115,
-    "name": "Unibody Silver Clear Hybrid Case",
-    "category": "Phone Covers",
-    "brand": "OnePlus",
-    "model": "OnePlus Nord 4",
-    "style": "Transparent",
-    "price": 1099,
-    "img": "cover-oneplus-nord-4-transparent.svg",
-    "fit": "cutout",
-    "badge": "Transparent",
-    "desc": "Crystal clear back highlighting Nord 4's distinctive horizontal top-bar dual-camera layout.",
-    "tags": "oneplus oneplus oneplus nord 4 transparent unibody silver clear hybrid case phone cover case"
-  },
-  {
-    "id": 1116,
-    "name": "3D Brushed-Stripe Titanium Gray Case",
-    "category": "Phone Covers",
-    "brand": "OnePlus",
-    "model": "OnePlus Nord 4",
-    "style": "3D Printed",
-    "price": 1649,
-    "img": "cover-oneplus-nord-4-3d-printed.svg",
-    "fit": "cutout",
-    "badge": "3D Printed",
-    "desc": "3D-printed micro-groove vertical lines echoing Nord 4's aluminum unibody aesthetic.",
-    "tags": "oneplus oneplus oneplus nord 4 3d printed 3d brushed-stripe titanium gray case phone cover case"
-  },
-  {
-    "id": 1117,
-    "name": "Silver Frost & Mint Prism Sparkle Case",
-    "category": "Phone Covers",
-    "brand": "OnePlus",
-    "model": "OnePlus Nord 4",
-    "style": "Glitter & Colorful",
-    "price": 1449,
-    "img": "cover-oneplus-nord-4-glitter-colorful.svg",
-    "fit": "cutout",
-    "badge": "Glitter & Colorful",
-    "desc": "Cool mint-silver holographic glitter accents framed cleanly beneath the horizontal camera bar.",
-    "tags": "oneplus oneplus oneplus nord 4 glitter & colorful silver frost & mint prism sparkle case phone cover case"
-  },
-  {
-    "id": 1118,
-    "name": "Eternal Garden Blue Butterfly Case",
-    "category": "Phone Covers",
-    "brand": "OnePlus",
-    "model": "OnePlus 11",
-    "style": "Butterfly & Floral",
-    "price": 1399,
-    "img": "cover-oneplus-11-butterfly-floral.svg",
-    "fit": "cutout",
-    "badge": "Butterfly & Floral",
-    "desc": "Painterly cerulean butterflies & white blossoms flowing around OnePlus 11's circular lens dial.",
-    "tags": "oneplus oneplus oneplus 11 butterfly & floral eternal garden blue butterfly case phone cover case"
-  },
-  {
-    "id": 1119,
-    "name": "Astro Bear & Saturn Starry Cover",
-    "category": "Phone Covers",
-    "brand": "OnePlus",
-    "model": "OnePlus 11",
-    "style": "Cute Cartoon",
-    "price": 1399,
-    "img": "cover-oneplus-11-cute-cartoon.svg",
-    "fit": "cutout",
-    "badge": "Cute Cartoon",
-    "desc": "Playful space-helmet bear floating among golden stars and ringed planets.",
-    "tags": "oneplus oneplus oneplus 11 cute cartoon astro bear & saturn starry cover phone cover case"
-  },
-  {
-    "id": 1120,
-    "name": "Titan Obsidian Circle-Guard Armor",
-    "category": "Phone Covers",
-    "brand": "OnePlus",
-    "model": "OnePlus 11",
-    "style": "Shockproof",
-    "price": 1799,
-    "img": "cover-oneplus-11-shockproof.svg",
-    "fit": "cutout",
-    "badge": "Shockproof",
-    "desc": "Reinforced circular chrome-lip guard with rugged shock-absorbing outer bumpers.",
-    "tags": "oneplus oneplus oneplus 11 shockproof titan obsidian circle-guard armor phone cover case"
-  }
 ];
 
 const audioProducts = [
-  // Earbuds & Audio (15 items)
-  { id: 201, name: "Stealth Pro ANC Wireless Earbuds", category: "Earbuds & Audio", price: 8999, img: "earbuds-anc.jpg", fit: "cover", badge: "ANC", desc: "Active noise cancellation, quad-mic clear calls, and compact matte graphite charging pod.", tags: "earbuds anc noise cancelling pro wireless bluetooth pods" },
-  { id: 202, name: "Trio Pods TWS Collection", category: "Earbuds & Audio", price: 5499, img: "earbuds-tws.jpg", fit: "cover", badge: "Best Seller", desc: "Compact true wireless earbuds with snap-on protective case and rich everyday bass.", tags: "earbuds tws wireless bluetooth pods audio" },
-  { id: 203, name: "Pro Wireless Earbuds (White)", category: "Earbuds & Audio", price: 6499, img: "earbuds-white.jpg", fit: "cover", badge: "Popular", desc: "Soft silicone ear-tip fit, instant pairing, and pocket-sized fast-charge case.", tags: "earbuds airpods pro wireless white bluetooth" },
-  { id: 204, name: "Classic White Wireless Pods", category: "Earbuds & Audio", price: 4299, img: "earbuds-pods.jpg", fit: "cover", badge: "Lightweight", desc: "Half-in-ear wireless pods for comfortable all-day calls, music, and podcasts.", tags: "earbuds pods airpods wireless light white" },
-  { id: 205, name: "Everyday AirPods Edition", category: "Earbuds & Audio", price: 4999, img: "dj-apple-airpods.webp", fit: "cutout", badge: "Wireless", desc: "Clean wireless stem earbuds delivering balanced stereo sound and long standby.", tags: "earbuds airpods wireless charging case" },
-  { id: 206, name: "Matte Over-Ear ANC Headphones", category: "Earbuds & Audio", price: 15999, img: "headphones-3.jpg", fit: "cover", badge: "Studio ANC", desc: "Soft cushioned matte over-ear headphones with deep noise cancelling and 30h battery.", tags: "headphones sony anc wireless over ear bluetooth" },
-  { id: 207, name: "Minimalist Wireless Headphones", category: "Earbuds & Audio", price: 12999, img: "headphones-4.jpg", fit: "cover", badge: "Over-Ear", desc: "Balanced crisp audio in a lightweight matte graphite finish for desk or travel.", tags: "headphones wireless over ear matte desk" },
-  { id: 208, name: "Plush Bass Studio Headphones", category: "Earbuds & Audio", price: 10999, img: "handsfree-2.jpg", fit: "cover", badge: "Deep Bass", desc: "Wrap-around padded earcups tuned for punchy low-end and immersive movies.", tags: "headphones headset studio bass over ear" },
-  { id: 209, name: "Classic Foldable Headphones", category: "Earbuds & Audio", price: 7999, img: "headphones-1.jpg", fit: "cover", badge: "Foldable", desc: "Wireless + AUX foldable headphones built for comfortable daily commuting.", tags: "headphones foldable wireless bluetooth black" },
-  { id: 210, name: "Brushed Alloy Wired Headphones", category: "Earbuds & Audio", price: 11499, img: "headphones-2.jpg", fit: "cover", badge: "Hi-Fi Wired", desc: "Aluminum earcups with warm brown leather headband and detachable braided audio cord.", tags: "headphones wired hifi studio alloy leather" },
-  { id: 211, name: "Max Silver Over-Ear Headphones", category: "Earbuds & Audio", price: 18999, img: "dj-apple-airpods-max-silver.webp", fit: "cutout", badge: "Flagship", desc: "Anodized silver over-ear headphones with breathable mesh headband & spatial audio.", tags: "headphones airpods max silver over ear flagship" },
-  { id: 212, name: "Portable Bluetooth Speaker", category: "Earbuds & Audio", price: 6999, img: "speaker-1.jpg", fit: "cover", badge: "Water-Ready", desc: "Punchy 360° bass in a durable woven fabric cylinder built for indoor & outdoor use.", tags: "speaker bluetooth portable jbl bass wireless" },
-  { id: 213, name: "Studio Bookshelf Audio Speaker", category: "Earbuds & Audio", price: 9499, img: "speaker-2.jpg", fit: "cover", badge: "Room Audio", desc: "Warm balanced acoustics for desktop setups, bedrooms, and casual studio listening.", tags: "speaker studio bookshelf audio desktop" },
-  { id: 214, name: "Mini Smart Speaker (Slate Grey)", category: "Earbuds & Audio", price: 7499, img: "dj-apple-homepod-mini-cosmic-grey.webp", fit: "cutout", badge: "Compact", desc: "Compact fabric sphere smart speaker with crisp vocals and room-filling sound.", tags: "speaker smart homepod mini grey wireless" },
-  { id: 215, name: "Echo Plus 360° Smart Speaker", category: "Earbuds & Audio", price: 8999, img: "dj-amazon-echo-plus.webp", fit: "cutout", badge: "Smart Audio", desc: "Cylindrical smart speaker with clear voice pickup and rich omnidirectional sound.", tags: "speaker echo plus smart bluetooth" },
+  // Earbuds & In-Ear Earbuds (5 items)
+  { id: 201, name: "Stealth Pro ANC Wireless Earbuds", category: "Earbuds", price: 8999, img: "earbuds-anc.jpg", fit: "cover", badge: "ANC", desc: "Active noise cancellation, quad-mic clear calls, and compact matte graphite charging pod.", tags: "earbuds in-ear anc noise cancelling pro wireless bluetooth pods" },
+  { id: 202, name: "Trio Pods TWS Collection", category: "Earbuds", price: 5499, img: "earbuds-tws.jpg", fit: "cover", badge: "Best Seller", desc: "Compact true wireless earbuds with snap-on protective case and rich everyday bass.", tags: "earbuds in-ear tws wireless bluetooth pods audio" },
+  { id: 203, name: "Pro Wireless Earbuds (White)", category: "Earbuds", price: 6499, img: "earbuds-white.jpg", fit: "cover", badge: "Popular", desc: "Soft silicone ear-tip fit, instant pairing, and pocket-sized fast-charge case.", tags: "earbuds in-ear airpods pro wireless white bluetooth" },
+  { id: 204, name: "Classic White Wireless Pods", category: "Earbuds", price: 4299, img: "earbuds-pods.jpg", fit: "cover", badge: "Lightweight", desc: "Half-in-ear wireless pods for comfortable all-day calls, music, and podcasts.", tags: "earbuds in-ear pods airpods wireless light white" },
+  { id: 205, name: "Everyday AirPods Edition", category: "Earbuds", price: 4999, img: "dj-apple-airpods.webp", fit: "cutout", badge: "Wireless", desc: "Clean wireless stem earbuds delivering balanced stereo sound and long standby.", tags: "earbuds in-ear airpods wireless charging case" },
 
   // Handsfree & Neckbands (4 items)
-  { id: 301, name: "Classic 3.5mm Wired Handsfree", category: "Handsfree", price: 999, img: "handsfree-1.jpg", fit: "cover", badge: "3.5mm Jack", desc: "Clear inline microphone, balanced vocals, and tangle-resistant daily cable.", tags: "handsfree handfree wired 3.5mm earphone mic" },
-  { id: 302, name: "Type-C DAC Wired Handsfree", category: "Handsfree", price: 1699, img: "handsfree-1.jpg", fit: "cover", badge: "Type-C", desc: "Built-in digital audio chip for Samsung, Xiaomi & USB-C smartphones with strong bass.", tags: "handsfree handfree type-c usb-c wired earphone" },
-  { id: 303, name: "Lightning Wired Handsfree", category: "Handsfree", price: 1899, img: "handsfree-1.jpg", fit: "cover", badge: "iPhone", desc: "Direct Lightning plug wired earphones with volume buttons and crisp call mic.", tags: "handsfree handfree lightning iphone wired" },
-  { id: 304, name: "Flex Magnetic Wireless Neckband", category: "Handsfree", price: 3499, img: "dj-beats-flex-wireless-earphones.webp", fit: "cutout", badge: "Wireless", desc: "Flexible everyday neckband earphones with magnetic snap buds and 12h+ playback.", tags: "handsfree handfree neckband beats flex wireless earphones" }
+  { id: 301, name: "Classic 3.5mm Wired Handsfree", category: "Handsfree", price: 999, img: "handsfree-1.jpg", fit: "cover", badge: "3.5mm Jack", desc: "Clear inline microphone, balanced vocals, and tangle-resistant daily cable.", tags: "handsfree handfree wired 3.5mm earphone in-ear mic" },
+  { id: 302, name: "Type-C DAC Wired Handsfree", category: "Handsfree", price: 1699, img: "handsfree-1.jpg", fit: "cover", badge: "Type-C", desc: "Built-in digital audio chip for Samsung, Xiaomi & USB-C smartphones with strong bass.", tags: "handsfree handfree type-c usb-c wired earphone in-ear" },
+  { id: 303, name: "Lightning Wired Handsfree", category: "Handsfree", price: 1899, img: "handsfree-1.jpg", fit: "cover", badge: "iPhone", desc: "Direct Lightning plug wired earphones with volume buttons and crisp call mic.", tags: "handsfree handfree lightning iphone wired in-ear" },
+  { id: 304, name: "Flex Magnetic Wireless Neckband", category: "Handsfree", price: 3499, img: "dj-beats-flex-wireless-earphones.webp", fit: "cutout", badge: "Wireless", desc: "Flexible everyday neckband earphones with magnetic snap buds and 12h+ playback.", tags: "handsfree handfree neckband beats flex wireless earphones in-ear" }
 ];
 
 const products = [...coverProducts, ...audioProducts];
@@ -1800,7 +1455,6 @@ let modalProductId = null;
 let lastOrderMessage = "";
 
 const money = n => "Rs. " + Number(n).toLocaleString("en-PK");
-const salePrice = price => Math.round(price * (1 - PROMO_RATE));
 
 // Cover Gallery Elements
 const brandCollectionsEl = document.getElementById("brandCollections");
@@ -1846,7 +1500,7 @@ function showCartView(viewName) {
 
 /** Populate the quick-jump model selector with all 9 brands and 37 models. */
 function initQuickModelSelect() {
-  let html = `<option value="">Quick jump to any model (37 models)...</option>`;
+  let html = `<option value="">Quick jump to any model (30 models)...</option>`;
   brandCatalog.forEach(entry => {
     html += `<optgroup label="${entry.brand}">`;
     entry.models.forEach(model => {
@@ -1932,7 +1586,7 @@ function renderModelChips() {
     }
     if (activeStyle !== "All") parts.push(activeStyle);
     if (activePrice !== "All") {
-      const priceLabel = activePrice === "under-1000" ? "Under Rs. 1,000" : activePrice === "1000-1300" ? "Rs. 1,000 – Rs. 1,300" : "Above Rs. 1,300";
+      const priceLabel = activePrice === "under-1300" ? "Under Rs. 1,300" : activePrice === "1300-1700" ? "Rs. 1,300 – Rs. 1,700" : "Above Rs. 1,700";
       parts.push(priceLabel);
     }
     selectedFitText.textContent = `Showing compatible phone covers: ${parts.join(" · ")}`;
@@ -1943,9 +1597,8 @@ function renderModelChips() {
   syncQuickModelSelect();
 }
 
-/** Build a product card for either a model-specific phone cover or an audio/handsfree product. */
+/** Build a product card for either a model-specific phone cover or an earbuds/handsfree product. */
 function renderProductCard(p) {
-  const discounted = salePrice(p.price);
   const isCover = p.category === "Phone Covers";
   const compatMarkup = isCover
     ? `<div class="product-compat-row"><span class="compat-brand-pill">${p.brand}</span><span class="compat-model-pill">${p.model}</span></div><p class="product-style-line">${p.style} Cover</p>`
@@ -1955,7 +1608,6 @@ function renderProductCard(p) {
     <article class="product-card">
       <div class="product-photo ${p.fit === "cutout" ? "cutout" : ""}" data-preview="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">
         ${p.badge ? `<span class="badge-tag">${p.badge}</span>` : ""}
-        <span class="badge-sale">-25%</span>
         <img src="${p.img}" alt="${isCover ? `${p.model} ${p.name}` : p.name}" loading="lazy">
         <span class="zoom-hint" aria-hidden="true">⤢</span>
       </div>
@@ -1964,8 +1616,7 @@ function renderProductCard(p) {
       <p class="product-desc">${p.desc}</p>
       <div class="product-bottom">
         <div class="price-group">
-          <span class="price">${money(discounted)}</span>
-          <del class="price-old">${money(p.price)}</del>
+          <span class="price">${money(p.price)}</span>
         </div>
         <div class="card-actions">
           <button class="quick-view-btn" type="button" data-preview="${p.id}">Quick View</button>
@@ -1978,10 +1629,9 @@ function renderProductCard(p) {
 
 function matchesPriceRange(price, rangeKey) {
   if (rangeKey === "All") return true;
-  const sp = salePrice(price);
-  if (rangeKey === "under-1000") return sp < 1000;
-  if (rangeKey === "1000-1300") return sp >= 1000 && sp <= 1300;
-  if (rangeKey === "above-1300") return sp > 1300;
+  if (rangeKey === "under-1300") return price < 1300;
+  if (rangeKey === "1300-1700") return price >= 1300 && price <= 1700;
+  if (rangeKey === "above-1700") return price > 1700;
   return true;
 }
 
@@ -2012,9 +1662,9 @@ function renderCoversGallery() {
   });
 
   if (coverSort === "price-asc") {
-    matched = [...matched].sort((a, b) => salePrice(a.price) - salePrice(b.price));
+    matched = [...matched].sort((a, b) => a.price - b.price);
   } else if (coverSort === "price-desc") {
-    matched = [...matched].sort((a, b) => salePrice(b.price) - salePrice(a.price));
+    matched = [...matched].sort((a, b) => b.price - a.price);
   } else if (activeBrand === "All" && activeStyle === "All" && activePrice === "All" && !term) {
     matched = getShowcaseOrderedCovers(matched);
   }
@@ -2056,12 +1706,12 @@ function renderAudioProducts() {
     return matchCategory && (!term || hay.includes(term));
   });
 
-  const label = activeAudioCategory === "AllAudio" ? "Earbuds, Headphones, Speakers & Handsfree" : activeAudioCategory;
+  const label = activeAudioCategory === "AllAudio" ? "Earbuds & Handsfree" : activeAudioCategory;
   resultCount.textContent = `Showing ${shown.length} ${shown.length === 1 ? "product" : "products"} in ${label}`;
 
   grid.innerHTML = shown.length
     ? shown.map(renderProductCard).join("")
-    : `<p class="empty-state">No audio products matched your search. Try "earbuds", "ANC", "speaker", or "handsfree".</p>`;
+    : `<p class="empty-state">No products matched your search. Try "earbuds", "TWS", "ANC", or "handsfree".</p>`;
 }
 
 function selectCoverBrand(brand, model = "All") {
@@ -2118,10 +1768,10 @@ function saveCart() {
 }
 
 function cartTotals() {
-  const original = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const finalTotal = cart.reduce((sum, item) => sum + salePrice(item.price) * item.qty, 0);
-  const discount = original - finalTotal;
-  return { original, discount, finalTotal };
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const delivery = cart.length > 0 ? DELIVERY_CHARGE : 0;
+  const finalTotal = subtotal + delivery;
+  return { subtotal, delivery, finalTotal };
 }
 
 /** Resolve current root-level image and fit style for a cart item. */
@@ -2135,19 +1785,30 @@ function resolveCartMedia(item) {
 
 function renderCart() {
   const count = cart.reduce((sum, item) => sum + item.qty, 0);
-  const { original, discount, finalTotal } = cartTotals();
+  const { subtotal, delivery, finalTotal } = cartTotals();
 
   document.getElementById("cartCount").textContent = count;
   const labelEl = document.getElementById("cartItemsLabel");
   if (labelEl) labelEl.textContent = `(${count})`;
-  document.getElementById("cartOriginal").textContent = money(original);
-  document.getElementById("cartDiscount").textContent = `- ${money(discount)}`;
-  document.getElementById("cartSubtotal").textContent = money(finalTotal);
-  document.getElementById("orderDiscount").textContent = `- ${money(discount)}`;
+  document.getElementById("cartSubtotal").textContent = money(subtotal);
+  const cartDeliveryEl = document.getElementById("cartDelivery");
+  if (cartDeliveryEl) cartDeliveryEl.textContent = money(delivery);
+  const cartFinalEl = document.getElementById("cartFinalTotal");
+  if (cartFinalEl) cartFinalEl.textContent = money(finalTotal);
+
+  const orderSubtotalEl = document.getElementById("orderSubtotal");
+  if (orderSubtotalEl) orderSubtotalEl.textContent = money(subtotal);
+  const orderDeliveryEl = document.getElementById("orderDelivery");
+  if (orderDeliveryEl) orderDeliveryEl.textContent = money(delivery);
   document.getElementById("orderTotal").textContent = money(finalTotal);
 
+  const citySelectEl = document.getElementById("custCity");
+  const orderCityDisplayEl = document.getElementById("orderCityDisplay");
+  if (orderCityDisplayEl) {
+    orderCityDisplayEl.textContent = citySelectEl && citySelectEl.value ? citySelectEl.value : "Select city";
+  }
+
   document.getElementById("cartItems").innerHTML = cart.length ? cart.map((item, idx) => {
-    const unitFinal = salePrice(item.price);
     const { img: thumbImg, fit: thumbFit } = resolveCartMedia(item);
     return `
     <div class="cart-item">
@@ -2155,7 +1816,7 @@ function renderCart() {
       <div class="cart-item-info">
         <strong>${item.name}</strong>
         ${item.model ? `<span class="cart-item-meta">${item.model}</span>` : ""}
-        <small>${money(unitFinal)} <del>${money(item.price)}</del> × ${item.qty}</small>
+        <small>${money(item.price)} × ${item.qty}</small>
       </div>
       <div class="cart-controls">
         <button class="qty-btn" data-qty-dec="${idx}" aria-label="Decrease quantity">−</button>
@@ -2195,8 +1856,7 @@ function openModal(id) {
   document.getElementById("modalCategory").textContent = `${p.category}${p.style ? ` · ${p.style}` : ""}`;
   document.getElementById("modalTitle").textContent = p.name;
   document.getElementById("modalDesc").textContent = p.desc;
-  document.getElementById("modalOldPrice").textContent = money(p.price);
-  document.getElementById("modalPrice").textContent = money(salePrice(p.price));
+  document.getElementById("modalPrice").textContent = money(p.price);
 
   if (p.category === "Phone Covers") {
     modalCompatWrap.hidden = false;
@@ -2409,8 +2069,18 @@ document.getElementById("backToCartBtn").addEventListener("click", () => {
   showCartView("cart");
 });
 
-// Submit Order Form → Save Order + Confirmation Screen with Message Links to 03325550883
-orderForm.addEventListener("submit", e => {
+const custCityEl = document.getElementById("custCity");
+if (custCityEl) {
+  custCityEl.addEventListener("change", () => {
+    const orderCityDisplayEl = document.getElementById("orderCityDisplay");
+    if (orderCityDisplayEl) {
+      orderCityDisplayEl.textContent = custCityEl.value || "Select city";
+    }
+  });
+}
+
+// Submit Order Form → Save Order + Automatically Notify Owner via Meta WhatsApp Business Cloud API
+orderForm.addEventListener("submit", async e => {
   e.preventDefault();
   if (!cart.length) {
     formError.textContent = "Your cart is empty.";
@@ -2421,66 +2091,131 @@ orderForm.addEventListener("submit", e => {
   const name = document.getElementById("custName").value.trim();
   const phone = document.getElementById("custPhone").value.trim();
   const email = document.getElementById("custEmail").value.trim();
+  const city = document.getElementById("custCity").value.trim();
+  const area = document.getElementById("custArea").value.trim();
   const address = document.getElementById("custAddress").value.trim();
   const note = document.getElementById("custNote").value.trim();
 
-  if (!name || !phone || !email || !address) {
-    formError.textContent = "Please fill in your name, phone number, email, and delivery address.";
+  if (!name || !phone || !email || !city || !area || !address) {
+    formError.textContent = "Please fill in your name, mobile number, email, city, area/sector, and complete house address.";
+    formError.hidden = false;
+    return;
+  }
+  if (!SUPPORTED_CITIES.includes(city)) {
+    formError.textContent = "Delivery is currently limited to Islamabad and Rawalpindi only.";
     formError.hidden = false;
     return;
   }
   formError.hidden = true;
 
+  const submitBtn = document.getElementById("submitOrderBtn");
+  const prevBtnText = submitBtn ? submitBtn.textContent : "";
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Confirming order...";
+  }
+
   const orderId = "MXK-" + Math.floor(100000 + Math.random() * 900000);
-  const { original, discount, finalTotal } = cartTotals();
-  const itemLines = cart.map(x => `• ${x.name}${x.model ? ` [${x.model}]` : ""} x ${x.qty} — ${money(salePrice(x.price) * x.qty)}`).join("\n");
+  const orderDate = new Date().toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short" });
+  const { subtotal, delivery, finalTotal } = cartTotals();
+  const itemsSnapshot = cart.map(x => ({ ...x }));
+  const itemLines = itemsSnapshot.map(x => {
+    const lines = [x.name];
+    if (x.model) lines.push(`Model: ${x.model}`);
+    lines.push(`Qty: ${x.qty}`);
+    lines.push(`Price: ${money(x.price)} (Subtotal: ${money(x.price * x.qty)})`);
+    return lines.join("\n");
+  }).join("\n\n");
 
   const orderRecord = {
     orderId,
+    orderDate,
+    paymentMethod: "Cash on Delivery",
     createdAt: new Date().toISOString(),
-    customer: { name, phone, email, address, note },
-    items: cart,
-    originalTotal: original,
-    discount,
-    total: finalTotal
+    customer: { name, phone, email, city, area, address, note },
+    items: itemsSnapshot,
+    subtotal,
+    deliveryCharge: delivery,
+    total: finalTotal,
+    notificationStatus: "pending"
   };
+
+  let notificationResult = { ok: false, status: "offline", error: "Notification endpoint unavailable" };
+  try {
+    const res = await fetch("/api/order-notification", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(orderRecord)
+    });
+    const data = await res.json().catch(() => ({}));
+    notificationResult = { ok: res.ok && Boolean(data.ok), status: data.status || (res.ok ? "sent" : "failed"), error: data.error || "" };
+  } catch (err) {
+    notificationResult = { ok: false, status: "offline", error: err?.message || "Network error" };
+  }
+
+  orderRecord.notificationStatus = notificationResult.status;
 
   const savedOrders = JSON.parse(localStorage.getItem("mobilex-orders") || "[]");
   savedOrders.push(orderRecord);
   localStorage.setItem("mobilex-orders", JSON.stringify(savedOrders));
 
   lastOrderMessage =
-`MobileX K&K — Order Confirmation
-Order ID: ${orderId}
+`NEW ORDER - MOBILEX K&K
 
-Items:
+Order ID: ${orderId}
+Customer: ${name}
+Phone: ${phone}
+City: ${city}
+Area / Sector: ${area}
+Address: ${address}${note ? `\nInstructions: ${note}` : ""}
+
+Products:
 ${itemLines}
 
-Original: ${money(original)}
-Storewide Discount (25% OFF): -${money(discount)}
-Final Total: ${money(finalTotal)}
+Subtotal: ${money(subtotal)}
+Delivery Charges (${city}): ${money(delivery)}
+Final Payable Amount: ${money(finalTotal)}
+Payment Method: Cash on Delivery
 
-Customer Details:
-Name: ${name}
-Phone: ${phone}
-Email: ${email}
-Address: ${address}${note ? `\nNote: ${note}` : ""}
-
-Please confirm my order (${OWNER_PHONE}).`;
+NEW ORDER RECEIVED.`;
 
   document.getElementById("confirmOrderId").textContent = orderId;
   document.getElementById("confirmSummary").textContent = lastOrderMessage;
+
+  const confirmTitleEl = document.getElementById("confirmTitle");
+  const confirmSubEl = document.getElementById("confirmSub");
+  if (notificationResult.ok && (notificationResult.status === "sent" || notificationResult.status === "duplicate_skipped")) {
+    if (confirmTitleEl) confirmTitleEl.textContent = "Order Confirmed!";
+    if (confirmSubEl) {
+      confirmSubEl.textContent = `Your order has been saved and an automatic WhatsApp notification was sent to +${OWNER_WA}.`;
+    }
+    toast(`Order ${orderId} confirmed & WhatsApp notification sent!`);
+  } else {
+    if (confirmTitleEl) confirmTitleEl.textContent = "Order Saved";
+    if (confirmSubEl) {
+      const reason =
+        notificationResult.status === "not_configured"
+          ? "Automatic WhatsApp Cloud API credentials are not configured yet on Vercel."
+          : "Automatic WhatsApp notification could not be confirmed.";
+      confirmSubEl.textContent = `Your order is saved. ${reason} You can also tap Send via WhatsApp (+${OWNER_WA}) below as a backup.`;
+    }
+    toast(`Order ${orderId} saved (WhatsApp API pending)`);
+  }
 
   const encMsg = encodeURIComponent(lastOrderMessage);
   document.getElementById("sendSmsBtn").href = `sms:${OWNER_PHONE}?body=${encMsg}`;
   document.getElementById("sendWaBtn").href = `https://wa.me/${OWNER_WA}?text=${encMsg}`;
   document.getElementById("sendEmailBtn").href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(`MobileX K&K Order ${orderId}`)}&body=${encMsg}`;
 
+  if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.textContent = prevBtnText || "Confirm Order ✓";
+  }
+
   cart = [];
   saveCart();
   orderForm.reset();
   showCartView("confirm");
-  toast(`Order ${orderId} confirmed!`);
 });
 
 document.getElementById("copyOrderBtn").addEventListener("click", async () => {
@@ -2523,3 +2258,189 @@ renderBrandChips();
 renderModelChips();
 renderCoversGallery();
 renderAudioProducts();
+
+// =======================================
+// Customize Your Phone Cover Feature
+// =======================================
+const CC_ALLOWED_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+const CC_MAX_BYTES = 5 * 1024 * 1024;
+let ccMainFileMeta = null;
+let ccRefFileMeta = null;
+
+function bindCustomUpload(inputId, previewId, imgId, nameId, removeBtnId, onUpdate) {
+  const inputEl = document.getElementById(inputId);
+  const previewEl = document.getElementById(previewId);
+  const imgEl = document.getElementById(imgId);
+  const nameEl = document.getElementById(nameId);
+  const removeBtn = document.getElementById(removeBtnId);
+  const errEl = document.getElementById("ccError");
+  if (!inputEl || !previewEl || !imgEl || !nameEl || !removeBtn) return;
+
+  const clearFile = () => {
+    inputEl.value = "";
+    imgEl.src = "";
+    nameEl.textContent = "";
+    previewEl.hidden = true;
+    onUpdate(null);
+  };
+
+  inputEl.addEventListener("change", () => {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) {
+      clearFile();
+      return;
+    }
+    if (!CC_ALLOWED_TYPES.includes(file.type.toLowerCase())) {
+      errEl.textContent = "Please upload a valid JPG, JPEG, PNG, or WebP image.";
+      errEl.hidden = false;
+      clearFile();
+      return;
+    }
+    if (file.size > CC_MAX_BYTES) {
+      errEl.textContent = "Image file must be 5 MB or smaller.";
+      errEl.hidden = false;
+      clearFile();
+      return;
+    }
+    errEl.hidden = true;
+    const reader = new FileReader();
+    reader.onload = () => {
+      imgEl.src = String(reader.result);
+      nameEl.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
+      previewEl.hidden = false;
+      onUpdate({ name: file.name, type: file.type, size: file.size });
+    };
+    reader.readAsDataURL(file);
+  });
+
+  removeBtn.addEventListener("click", clearFile);
+
+  const dropzone = inputEl.closest(".upload-dropzone");
+  if (dropzone) {
+    ["dragenter", "dragover"].forEach(evt => {
+      dropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach(evt => {
+      dropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+      });
+    });
+    dropzone.addEventListener("drop", e => {
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length) {
+        inputEl.files = files;
+        inputEl.dispatchEvent(new Event("change"));
+      }
+    });
+  }
+}
+
+bindCustomUpload("ccMainImage", "ccMainPreview", "ccMainPreviewImg", "ccMainPreviewName", "ccRemoveMainBtn", meta => { ccMainFileMeta = meta; });
+bindCustomUpload("ccRefImage", "ccRefPreview", "ccRefPreviewImg", "ccRefPreviewName", "ccRemoveRefBtn", meta => { ccRefFileMeta = meta; });
+
+const customizeFormEl = document.getElementById("customizeForm");
+if (customizeFormEl) {
+  customizeFormEl.addEventListener("submit", async e => {
+    e.preventDefault();
+    const errEl = document.getElementById("ccError");
+    const resultEl = document.getElementById("ccResult");
+    const resultTitleEl = document.getElementById("ccResultTitle");
+    const resultTextEl = document.getElementById("ccResultText");
+    const waBtnEl = document.getElementById("ccWaBtn");
+    const submitBtn = document.getElementById("ccSubmitBtn");
+
+    const name = document.getElementById("ccName").value.trim();
+    const phone = document.getElementById("ccPhone").value.trim();
+    const brand = document.getElementById("ccBrand").value.trim();
+    const model = document.getElementById("ccModel").value.trim();
+    const designType = document.getElementById("ccDesignType").value.trim();
+    const colors = document.getElementById("ccColors").value.trim();
+    const customText = document.getElementById("ccText").value.trim();
+    const instructions = document.getElementById("ccInstructions").value.trim();
+
+    if (!name || !phone || !brand || !model || !designType || !ccMainFileMeta) {
+      errEl.textContent = "Please fill in all required fields and upload your main picture.";
+      errEl.hidden = false;
+      resultEl.hidden = true;
+      return;
+    }
+    errEl.hidden = true;
+
+    const requestId = "MXK-C" + Math.floor(100000 + Math.random() * 900000);
+    const payload = {
+      requestId,
+      createdAt: new Date().toISOString(),
+      name,
+      phone,
+      brand,
+      model,
+      designType,
+      colors,
+      customText,
+      instructions,
+      mainImage: ccMainFileMeta,
+      refImage: ccRefFileMeta
+    };
+
+    const prevText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting request...";
+
+    let apiRes = { ok: false, storageStatus: "not_configured", whatsappStatus: "offline" };
+    try {
+      const res = await fetch("/api/custom-cover-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      apiRes = { ok: res.ok && Boolean(data.ok), ...data };
+    } catch {
+      apiRes = { ok: false, storageStatus: "not_configured", whatsappStatus: "offline" };
+    }
+
+    // Save request metadata locally as well
+    const saved = JSON.parse(localStorage.getItem("mobilex-custom-requests") || "[]");
+    saved.push({ ...payload, storageStatus: apiRes.storageStatus, whatsappStatus: apiRes.whatsappStatus });
+    localStorage.setItem("mobilex-custom-requests", JSON.stringify(saved));
+
+    const waLines = [
+      "CUSTOM COVER REQUEST - MOBILEX K&K",
+      "",
+      `Request ID: ${requestId}`,
+      `Customer: ${name}`,
+      `Phone: ${phone}`,
+      `Brand: ${brand}`,
+      `Exact Model: ${model}`,
+      `Design Type: ${designType}`,
+      colors ? `Preferred Colours: ${colors}` : null,
+      customText ? `Custom Text: ${customText}` : null,
+      instructions ? `Instructions: ${instructions}` : null,
+      `Main Photo Selected: ${ccMainFileMeta.name}`,
+      ccRefFileMeta ? `Reference Photo Selected: ${ccRefFileMeta.name}` : null,
+      "",
+      "Price confirmed after design review.",
+      "Delivery: Islamabad / Rawalpindi (Rs. 200)."
+    ].filter(Boolean).join("\n");
+
+    waBtnEl.href = `https://wa.me/${OWNER_WA}?text=${encodeURIComponent(waLines)}`;
+    resultEl.hidden = false;
+
+    if (apiRes.whatsappStatus === "sent") {
+      resultTitleEl.textContent = `Request Saved (${requestId})`;
+      resultTextEl.textContent = "Your customization request details were sent automatically to +923325550883. Please note: persistent cloud image storage is pending configuration, so you may also attach your photo in WhatsApp if needed.";
+      toast(`Customization request ${requestId} sent!`);
+    } else {
+      resultTitleEl.textContent = `Request Saved (${requestId})`;
+      resultTextEl.textContent = "Your request details are saved. Automatic WhatsApp delivery and cloud image storage are not configured yet on Vercel — tap the button below to share your request and photo directly on WhatsApp (+923325550883).";
+      toast(`Request ${requestId} saved — ready for WhatsApp.`);
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = prevText;
+  });
+}
