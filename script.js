@@ -1,5 +1,5 @@
-const OWNER_PHONE = "03325550883";
-const OWNER_WA = "923325550883";
+const OWNER_PHONE = "03170501579";
+const OWNER_WA = "923170501579";
 const OWNER_EMAIL = "hello@mobilexkk.example";
 const DELIVERY_CHARGE = 200; // Central fixed delivery charge (PKR) for Islamabad & Rawalpindi
 const SUPPORTED_CITIES = ["Islamabad", "Rawalpindi"];
@@ -2222,7 +2222,7 @@ document.getElementById("copyOrderBtn").addEventListener("click", async () => {
   if (!lastOrderMessage) return;
   try {
     await navigator.clipboard.writeText(lastOrderMessage);
-    toast("Order message copied! Paste and send to 03325550883");
+    toast("Order message copied! Paste and send to 0317 0501579");
   } catch {
     toast("Copy not supported — please select & copy the box above");
   }
@@ -2432,11 +2432,11 @@ if (customizeFormEl) {
 
     if (apiRes.whatsappStatus === "sent") {
       resultTitleEl.textContent = `Request Saved (${requestId})`;
-      resultTextEl.textContent = "Your customization request details were sent automatically to +923325550883. Please note: persistent cloud image storage is pending configuration, so you may also attach your photo in WhatsApp if needed.";
+      resultTextEl.textContent = "Your customization request details were sent automatically to +923170501579. Please note: persistent cloud image storage is pending configuration, so you may also attach your photo in WhatsApp if needed.";
       toast(`Customization request ${requestId} sent!`);
     } else {
       resultTitleEl.textContent = `Request Saved (${requestId})`;
-      resultTextEl.textContent = "Your request details are saved. Automatic WhatsApp delivery and cloud image storage are not configured yet on Vercel — tap the button below to share your request and photo directly on WhatsApp (+923325550883).";
+      resultTextEl.textContent = "Your request details are saved. Automatic WhatsApp delivery and cloud image storage are not configured yet on Vercel — tap the button below to share your request and photo directly on WhatsApp (+923170501579).";
       toast(`Request ${requestId} saved — ready for WhatsApp.`);
     }
 

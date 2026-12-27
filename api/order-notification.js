@@ -1,5 +1,6 @@
-// Vercel Serverless Function: Automatic WhatsApp Order Notification
-// Uses the official Meta WhatsApp Business Cloud API.
+import { sendAdminEmail, escapeHtml } from "./_email.js";
+
+// Vercel Serverless Function: Automatic Order Notification (Email + Meta WhatsApp Business Cloud API)
 // Credentials MUST be configured via Vercel Environment Variables (never hardcoded).
 
 const DELIVERY_CHARGE = 200; // Central fixed delivery charge (PKR)
@@ -127,22 +128,57 @@ export default async function handler(req, res) {
 
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
   const accessToken = process.env.WHATSAPP_ACCESS_TOKEN;
-  const recipient = (process.env.WHATSAPP_RECIPIENT_NUMBER || "923325550883").replace(/[^\d]/g, "");
+  const recipient = (process.env.WHATSAPP_RECIPIENT_NUMBER || "923170501579").replace(/[^\d]/g, "");
   const apiVersion = process.env.WHATSAPP_API_VERSION || "v21.0";
   const templateName = process.env.WHATSAPP_TEMPLATE_NAME;
   const templateLang = process.env.WHATSAPP_TEMPLATE_LANG || "en_US";
 
+  const messageText = buildOrderText(order);
+
+  // 1. Automatic Admin Email Notification via Resend
+  const subtotal = order.items.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 0), 0);
+  const delivery = DELIVERY_CHARGE;
+  const finalTotal = subtotal + delivery;
+  const emailResult = await sendAdminEmail({
+    dedupeKey: `order:${order.orderId}`,
+    subject: "New Order Received - MobileX K&K",
+    replyTo: order.customer.email || undefined,
+    text: `${messageText}\nCustomer Email: ${order.customer.email || "Not provided"}\nOrder Date: ${order.orderDate || new Date().toLocaleString("en-PK")}`,
+    html: `<div style="font-family:sans-serif;max-width:600px;border:1px solid #e5e0d5;border-radius:12px;overflow:hidden">
+      <div style="background:#0b0b0b;color:#c9a44c;padding:18px 22px"><strong>New Order Received - MobileX K&amp;K</strong></div>
+      <div style="padding:20px 22px;color:#141519;font-size:14px;line-height:1.6">
+        <p><strong>Order ID:</strong> ${escapeHtml(order.orderId)}<br>
+        <strong>Order Date:</strong> ${escapeHtml(order.orderDate || new Date().toLocaleString("en-PK"))}<br>
+        <strong>Payment Method:</strong> ${escapeHtml(order.paymentMethod || "Cash on Delivery")}</p>
+        <p><strong>Customer:</strong> ${escapeHtml(order.customer.name)}<br>
+        <strong>Phone:</strong> ${escapeHtml(order.customer.phone)}<br>
+        <strong>Email:</strong> ${escapeHtml(order.customer.email || "Not provided")}<br>
+        <strong>City:</strong> ${escapeHtml(order.customer.city)}<br>
+        <strong>Area / Sector:</strong> ${escapeHtml(order.customer.area)}<br>
+        <strong>Address:</strong> ${escapeHtml(order.customer.address)}</p>
+        <pre style="background:#f7f5f0;padding:12px;border-radius:8px;white-space:pre-wrap;font-family:inherit">${escapeHtml(messageText)}</pre>
+        <p><strong>Subtotal:</strong> ${formatMoney(subtotal)}<br>
+        <strong>Delivery (${escapeHtml(order.customer.city)}):</strong> ${formatMoney(delivery)}<br>
+        <strong>Final Payable Amount:</strong> ${formatMoney(finalTotal)}</p>
+      </div>
+    </div>`,
+  });
+
   if (!phoneNumberId || !accessToken) {
-    return res.status(503).json({
-      ok: false,
-      status: "not_configured",
+    return res.status(emailResult.ok ? 200 : 503).json({
+      ok: emailResult.ok,
+      status: emailResult.ok ? "email_sent_wa_not_configured" : "not_configured",
       orderId: order.orderId,
-      error:
-        "WhatsApp Business Cloud API credentials are not configured. Set WHATSAPP_PHONE_NUMBER_ID and WHATSAPP_ACCESS_TOKEN in Vercel environment variables.",
+      emailStatus: emailResult.status,
+      emailMessageId: emailResult.messageId || null,
+      emailError: emailResult.error || null,
+      whatsappStatus: "not_configured",
+      error: emailResult.ok
+        ? null
+        : "Neither WhatsApp Cloud API nor Email (RESEND_API_KEY) credentials are configured in Vercel.",
     });
   }
 
-  const messageText = buildOrderText(order);
   const endpoint = `https://graph.facebook.com/${apiVersion}/${phoneNumberId}/messages`;
 
   const payload = templateName
@@ -178,10 +214,14 @@ export default async function handler(req, res) {
   const result = await sendWithRetry(endpoint, accessToken, payload);
 
   if (!result.ok) {
-    return res.status(result.status || 502).json({
-      ok: false,
-      status: "failed",
+    return res.status(emailResult.ok ? 200 : (result.status || 502)).json({
+      ok: emailResult.ok,
+      status: emailResult.ok ? "email_sent_wa_failed" : "failed",
       orderId: order.orderId,
+      emailStatus: emailResult.status,
+      emailMessageId: emailResult.messageId || null,
+      emailError: emailResult.error || null,
+      whatsappStatus: "failed",
       error: result.error,
     });
   }
@@ -193,5 +233,8 @@ export default async function handler(req, res) {
     orderId: order.orderId,
     recipient: `+${recipient}`,
     messageId: result.data?.messages?.[0]?.id || null,
+    emailStatus: emailResult.status,
+    emailMessageId: emailResult.messageId || null,
+    emailError: emailResult.error || null,
   });
 }

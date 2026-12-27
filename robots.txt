@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /api/
+
+Sitemap: https://mobilex-series-kkiani-mqu7.vercel.app/sitemap.xml

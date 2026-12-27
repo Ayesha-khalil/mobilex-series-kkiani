@@ -1,5 +1,7 @@
-// Vercel Serverless Function: Custom Phone Cover Request + WhatsApp Cloud API Notification
-// Never hardcode credentials. Configure WHATSAPP_* variables (and optional BLOB_READ_WRITE_TOKEN) in Vercel.
+import { sendAdminEmail, escapeHtml } from "./_email.js";
+
+// Vercel Serverless Function: Custom Phone Cover Request (Email + WhatsApp Cloud API)
+// Never hardcode credentials. Configure RESEND_API_KEY, WHATSAPP_*, and optional BLOB_READ_WRITE_TOKEN in Vercel.
 
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -79,26 +81,51 @@ export default async function handler(req, res) {
 
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
   const accessToken = process.env.WHATSAPP_ACCESS_TOKEN;
-  const recipient = (process.env.WHATSAPP_RECIPIENT_NUMBER || "923325550883").replace(/[^\d]/g, "");
+  const recipient = (process.env.WHATSAPP_RECIPIENT_NUMBER || "923170501579").replace(/[^\d]/g, "");
   const apiVersion = process.env.WHATSAPP_API_VERSION || "v21.0";
 
   let whatsappStatus = "not_configured";
   let whatsappError = "";
 
+  const customMessageText = buildCustomMessage({
+    requestId,
+    name,
+    phone,
+    brand,
+    model,
+    designType,
+    colors,
+    customText,
+    instructions,
+    mainImage,
+    refImage,
+  });
+
+  // 1. Automatic Admin Email Notification via Resend
+  const emailResult = await sendAdminEmail({
+    dedupeKey: `custom:${requestId}`,
+    subject: "New Custom Phone Cover Request - MobileX K&K",
+    text: `${customMessageText}\nSubmission Date: ${new Date().toLocaleString("en-PK")}\nStorage Status: ${storageStatus}`,
+    html: `<div style="font-family:sans-serif;max-width:600px;border:1px solid #e5e0d5;border-radius:12px;overflow:hidden">
+      <div style="background:#0b0b0b;color:#c9a44c;padding:18px 22px"><strong>New Custom Phone Cover Request - MobileX K&amp;K</strong></div>
+      <div style="padding:20px 22px;color:#141519;font-size:14px;line-height:1.6">
+        <p><strong>Request ID:</strong> ${escapeHtml(requestId)}<br>
+        <strong>Submitted:</strong> ${escapeHtml(new Date().toLocaleString("en-PK"))}</p>
+        <p><strong>Customer:</strong> ${escapeHtml(name)}<br>
+        <strong>WhatsApp / Phone:</strong> ${escapeHtml(phone)}<br>
+        <strong>Brand &amp; Model:</strong> ${escapeHtml(brand)} — ${escapeHtml(model)}<br>
+        <strong>Design Type:</strong> ${escapeHtml(designType)}<br>
+        <strong>Preferred Colours:</strong> ${escapeHtml(colors || "Not specified")}<br>
+        <strong>Custom Text:</strong> ${escapeHtml(customText || "None")}<br>
+        <strong>Instructions:</strong> ${escapeHtml(instructions || "None")}</p>
+        <p><strong>Main Photo:</strong> ${escapeHtml(mainImage.name)}${mainImage.url ? ` — <a href="${escapeHtml(mainImage.url)}">Preview / Download</a>` : " (cloud storage not configured yet)"}<br>
+        ${refImage?.name ? `<strong>Reference Image:</strong> ${escapeHtml(refImage.name)}${refImage.url ? ` — <a href="${escapeHtml(refImage.url)}">Preview / Download</a>` : " (cloud storage not configured yet)"}` : ""}</p>
+      </div>
+    </div>`,
+  });
+
   if (phoneNumberId && accessToken) {
-    const messageText = buildCustomMessage({
-      requestId,
-      name,
-      phone,
-      brand,
-      model,
-      designType,
-      colors,
-      customText,
-      instructions,
-      mainImage,
-      refImage,
-    });
+    const messageText = customMessageText;
 
     try {
       const response = await fetch(`https://graph.facebook.com/${apiVersion}/${phoneNumberId}/messages`, {
@@ -133,6 +160,9 @@ export default async function handler(req, res) {
     ok: true,
     requestId,
     storageStatus,
+    emailStatus: emailResult.status,
+    emailMessageId: emailResult.messageId || null,
+    emailError: emailResult.error || null,
     whatsappStatus,
     whatsappError,
     recipient: `+${recipient}`,
