@@ -2140,7 +2140,7 @@ orderForm.addEventListener("submit", async e => {
     notificationStatus: "pending"
   };
 
-  let notificationResult = { ok: false, status: "offline", error: "Notification endpoint unavailable" };
+  let notificationResult = { ok: false, status: "offline", emailStatus: "offline", whatsappStatus: "offline", error: "Notification endpoint unavailable" };
   try {
     const res = await fetch("/api/order-notification", {
       method: "POST",
@@ -2148,12 +2148,19 @@ orderForm.addEventListener("submit", async e => {
       body: JSON.stringify(orderRecord)
     });
     const data = await res.json().catch(() => ({}));
-    notificationResult = { ok: res.ok && Boolean(data.ok), status: data.status || (res.ok ? "sent" : "failed"), error: data.error || "" };
+    notificationResult = {
+      ok: res.ok && Boolean(data.ok),
+      status: data.status || (res.ok ? "sent" : "failed"),
+      emailStatus: data.emailStatus || "failed",
+      whatsappStatus: data.whatsappStatus || (data.status === "sent" ? "sent" : "failed"),
+      error: data.error || data.emailError || ""
+    };
   } catch (err) {
-    notificationResult = { ok: false, status: "offline", error: err?.message || "Network error" };
+    notificationResult = { ok: false, status: "offline", emailStatus: "offline", whatsappStatus: "offline", error: err?.message || "Network error" };
   }
 
   orderRecord.notificationStatus = notificationResult.status;
+  orderRecord.emailStatus = notificationResult.emailStatus;
 
   const savedOrders = JSON.parse(localStorage.getItem("mobilex-orders") || "[]");
   savedOrders.push(orderRecord);
@@ -2184,22 +2191,24 @@ NEW ORDER RECEIVED.`;
 
   const confirmTitleEl = document.getElementById("confirmTitle");
   const confirmSubEl = document.getElementById("confirmSub");
-  if (notificationResult.ok && (notificationResult.status === "sent" || notificationResult.status === "duplicate_skipped")) {
+  const emailSent = notificationResult.emailStatus === "sent" || notificationResult.emailStatus === "duplicate_skipped";
+  const waSent = notificationResult.whatsappStatus === "sent" || notificationResult.whatsappStatus === "duplicate_skipped";
+
+  if (emailSent || waSent) {
     if (confirmTitleEl) confirmTitleEl.textContent = "Order Confirmed!";
+    const channels = [];
+    if (emailSent) channels.push("order email sent to MobileX K&K");
+    if (waSent) channels.push(`WhatsApp sent to +${OWNER_WA}`);
     if (confirmSubEl) {
-      confirmSubEl.textContent = `Your order has been saved and an automatic WhatsApp notification was sent to +${OWNER_WA}.`;
+      confirmSubEl.textContent = `Your order has been saved (${channels.join(" & ")}).${!waSent ? ` You can also tap Send via WhatsApp (+${OWNER_WA}) below.` : ""}`;
     }
-    toast(`Order ${orderId} confirmed & WhatsApp notification sent!`);
+    toast(`Order ${orderId} confirmed!`);
   } else {
     if (confirmTitleEl) confirmTitleEl.textContent = "Order Saved";
     if (confirmSubEl) {
-      const reason =
-        notificationResult.status === "not_configured"
-          ? "Automatic WhatsApp Cloud API credentials are not configured yet on Vercel."
-          : "Automatic WhatsApp notification could not be confirmed.";
-      confirmSubEl.textContent = `Your order is saved. ${reason} You can also tap Send via WhatsApp (+${OWNER_WA}) below as a backup.`;
+      confirmSubEl.textContent = `Your order is saved, but automatic email/WhatsApp delivery could not be confirmed (${notificationResult.error || "API not configured"}). Please tap Send via WhatsApp (+${OWNER_WA}) or Send Order SMS below.`;
     }
-    toast(`Order ${orderId} saved (WhatsApp API pending)`);
+    toast(`Order ${orderId} saved (notification pending)`);
   }
 
   const encMsg = encodeURIComponent(lastOrderMessage);

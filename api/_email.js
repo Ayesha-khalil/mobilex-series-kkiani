@@ -13,7 +13,10 @@ export async function sendAdminEmail({ dedupeKey, subject, text, html, replyTo }
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const adminEmail = process.env.ADMIN_EMAIL || "ayeshakhalil880@gmail.com";
+  const adminEmail =
+    process.env.ORDER_NOTIFICATION_EMAIL ||
+    process.env.ADMIN_EMAIL ||
+    "ayeshakhalil880@gmail.com";
   const fromEmail = process.env.RESEND_FROM_EMAIL || "MobileX K&K <onboarding@resend.dev>";
 
   if (!apiKey) {
