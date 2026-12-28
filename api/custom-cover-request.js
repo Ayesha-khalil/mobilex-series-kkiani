@@ -1,7 +1,7 @@
 import { sendAdminEmail, escapeHtml } from "./_email.js";
 
-// Vercel Serverless Function: Custom Phone Cover Request (Email + WhatsApp Cloud API)
-// Never hardcode credentials. Configure RESEND_API_KEY, WHATSAPP_*, and optional BLOB_READ_WRITE_TOKEN in Vercel.
+// Vercel Serverless Function: Custom Phone Cover Request (Brevo Email + WhatsApp Cloud API)
+// Never hardcode credentials. Configure BREVO_API_KEY, WHATSAPP_*, and optional BLOB_READ_WRITE_TOKEN in Vercel.
 
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -101,7 +101,7 @@ export default async function handler(req, res) {
     refImage,
   });
 
-  // 1. Automatic Admin Email Notification via Resend
+  // 1. Automatic Admin Email Notification via Brevo
   const emailResult = await sendAdminEmail({
     dedupeKey: `custom:${requestId}`,
     subject: "New Custom Phone Cover Request - MobileX K&K",

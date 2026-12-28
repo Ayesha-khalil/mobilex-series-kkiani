@@ -1,7 +1,7 @@
 import { sendAdminEmail, escapeHtml } from "./_email.js";
 import { PRODUCT_CATALOG } from "./_catalog.js";
 
-// Vercel Serverless Function: Automatic Order Notification (Resend Email + Meta WhatsApp Cloud API)
+// Vercel Serverless Function: Automatic Order Notification (Brevo Email + Meta WhatsApp Cloud API)
 // Credentials MUST be configured via Vercel Environment Variables (never hardcoded).
 
 const DELIVERY_CHARGE = 200; // Central fixed delivery charge (PKR)
@@ -262,7 +262,7 @@ export default async function handler(req, res) {
   const messageText = buildOrderText(normalizedOrder, computed);
   const messageHtml = buildOrderHtml(normalizedOrder, computed);
 
-  // 1. Automatic Admin Email Notification via Resend
+  // 1. Automatic Admin Email Notification via Brevo
   const emailResult = await sendAdminEmail({
     dedupeKey: `order:${order.orderId}`,
     subject: "New Order Received - MobileX K&K",
@@ -294,7 +294,7 @@ export default async function handler(req, res) {
       whatsappStatus: "not_configured",
       error: emailResult.ok
         ? null
-        : emailResult.error || "Email (RESEND_API_KEY) and WhatsApp credentials are not configured in Vercel.",
+        : emailResult.error || "Email (BREVO_API_KEY) and WhatsApp credentials are not configured in Vercel.",
     });
   }
 

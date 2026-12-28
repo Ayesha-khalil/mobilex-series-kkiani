@@ -1,4 +1,4 @@
-// Shared Resend transactional email helper for MobileX K&K Vercel Serverless Functions.
+// Shared Brevo Transactional Email helper for MobileX K&K Vercel Serverless Functions.
 // Credentials MUST be configured via Vercel Environment Variables (never hardcoded).
 
 const sentEmailKeys = new Set();
@@ -12,45 +12,49 @@ export async function sendAdminEmail({ dedupeKey, subject, text, html, replyTo }
     };
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.BREVO_API_KEY;
   const adminEmail =
     process.env.ORDER_NOTIFICATION_EMAIL ||
     process.env.ADMIN_EMAIL ||
     "ayeshakhalil880@gmail.com";
-  const fromEmail = process.env.RESEND_FROM_EMAIL || "MobileX K&K <onboarding@resend.dev>";
+  const senderEmail = process.env.BREVO_SENDER_EMAIL || "ayeshakhalil880@gmail.com";
+  const senderName = process.env.BREVO_SENDER_NAME || "MobileX K&K";
 
   if (!apiKey) {
-    console.warn(`[email] Not configured for ${dedupeKey || subject}: missing RESEND_API_KEY`);
+    console.warn(`[email] Brevo not configured for ${dedupeKey || "notification"}: missing BREVO_API_KEY`);
     return {
       ok: false,
       status: "not_configured",
-      error: "Email service is not configured. Set RESEND_API_KEY (and optionally RESEND_FROM_EMAIL) in Vercel environment variables.",
+      error: "Email service is not configured. Set BREVO_API_KEY in Vercel environment variables.",
     };
   }
 
   try {
     const payload = {
-      from: fromEmail,
-      to: [adminEmail],
+      sender: { name: senderName, email: senderEmail },
+      to: [{ email: adminEmail, name: "MobileX K&K Admin" }],
       subject,
-      text,
-      html,
+      htmlContent: html,
+      textContent: text,
     };
-    if (replyTo) payload.reply_to = replyTo;
+    if (replyTo) {
+      payload.replyTo = { email: replyTo };
+    }
 
-    const response = await fetch("https://api.resend.com/emails", {
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${apiKey}`,
+        "api-key": apiKey,
         "Content-Type": "application/json",
+        Accept: "application/json",
       },
       body: JSON.stringify(payload),
     });
 
     const data = await response.json().catch(() => ({}));
-    if (!response.ok || !data?.id) {
-      const errMsg = data?.message || data?.error || `Resend HTTP ${response.status}`;
-      console.error(`[email] Failed for ${dedupeKey || subject}:`, errMsg);
+    if (!response.ok || !data?.messageId) {
+      const errMsg = data?.message || data?.code || `Brevo HTTP ${response.status}`;
+      console.error(`[email] Brevo failed for ${dedupeKey || "notification"}:`, errMsg);
       return {
         ok: false,
         status: "failed",
@@ -59,16 +63,16 @@ export async function sendAdminEmail({ dedupeKey, subject, text, html, replyTo }
     }
 
     if (dedupeKey) sentEmailKeys.add(dedupeKey);
-    console.log(`[email] Sent ${dedupeKey || subject} -> ${adminEmail} (id: ${data.id})`);
+    console.log(`[email] Brevo sent ${dedupeKey || "notification"} (id: ${data.messageId})`);
     return {
       ok: true,
       status: "sent",
       recipient: adminEmail,
-      messageId: data.id,
+      messageId: data.messageId,
     };
   } catch (err) {
-    const errMsg = err?.message || "Network error contacting email provider";
-    console.error(`[email] Exception for ${dedupeKey || subject}:`, errMsg);
+    const errMsg = err?.message || "Network error contacting Brevo email API";
+    console.error(`[email] Brevo exception for ${dedupeKey || "notification"}:`, errMsg);
     return {
       ok: false,
       status: "failed",
