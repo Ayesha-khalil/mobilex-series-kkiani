@@ -1585,10 +1585,10 @@ function syncQuickModelSelect() {
 }
 
 // Temporarily visible brands in "Covers tailored to your exact phone."
-// Other brand data (Samsung Galaxy, Vivo, Xiaomi / Redmi, Oppo) is preserved below for future restoration.
-const VISIBLE_BRAND_NAMES = new Set(["Apple iPhone", "Infinix", "Tecno"]);
+// Other brand data (Vivo, Xiaomi / Redmi, Oppo) is preserved below for future restoration.
+const VISIBLE_BRAND_NAMES = new Set(["Apple iPhone", "Samsung Galaxy", "Infinix", "Tecno"]);
 
-/** Render the active Brand Collection showcase cards (Apple iPhone, Infinix & Tecno). */
+/** Render the active Brand Collection showcase cards (Apple iPhone, Samsung Galaxy, Infinix & Tecno). */
 function renderBrandCollections() {
   if (!brandCollectionsEl) return;
   const visibleBrands = brandCatalog.filter(entry => VISIBLE_BRAND_NAMES.has(entry.brand));
@@ -1597,6 +1597,11 @@ function renderBrandCollections() {
       img: "butterfly-3d-group.jpg",
       badge: "8 models · Rs. 599",
       tagline: "3D Butterfly iPhone Case — Hot Pink, Black, Burgundy & Coffee"
+    },
+    "Samsung Galaxy": {
+      img: "samsung-a18-group.jpg",
+      badge: "3 colours · Rs. 599",
+      tagline: "Samsung Galaxy A18 — Black, Purple & Maroon"
     },
     "Infinix": {
       img: "infinix-hot-60i-cartoon-group.jpg",
@@ -2069,6 +2074,11 @@ if (brandCollectionsEl) {
     }
     if (brand === "Tecno") {
       const el = document.getElementById("tecno-spark-40-4g");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (brand === "Samsung Galaxy") {
+      const el = document.getElementById("samsung-galaxy-a18");
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
@@ -3017,5 +3027,134 @@ syncStoreConfig();
     const color = SPARK40_CASES.find(c => c.id === activeColorId);
     if (!color) return;
     addToCart(color, `Tecno — Tecno Spark 40 4G (${color.colorName})`);
+  });
+})();
+
+// =======================================
+// Samsung Galaxy A18 Showcase
+// (Frontend-only addition — uses existing cart, Quick View & catalog IDs 9112–9114)
+// =======================================
+(function initSamsungA18Showcase() {
+  const A18_CASES = [
+    {
+      id: 9112,
+      name: "Samsung Galaxy A18 3D Cartoon Cover (Black)",
+      colorName: "Black",
+      category: "Phone Covers",
+      brand: "Samsung Galaxy",
+      model: "Samsung Galaxy A18",
+      style: "Butterfly & Floral",
+      price: 599,
+      img: "samsung-a18-black.jpg",
+      fit: "cover",
+      badge: "Black",
+      desc: "Stylish black protective phone cover tailored for Samsung Galaxy A18 with detailed raised 3D accent design, rhinestone-framed camera cutout, and soft matte grip."
+    },
+    {
+      id: 9113,
+      name: "Samsung Galaxy A18 3D Cartoon Cover (Purple / Lavender)",
+      colorName: "Purple / Lavender",
+      category: "Phone Covers",
+      brand: "Samsung Galaxy",
+      model: "Samsung Galaxy A18",
+      style: "Butterfly & Floral",
+      price: 599,
+      img: "samsung-a18-purple.jpg",
+      fit: "cover",
+      badge: "Purple / Lavender",
+      desc: "Stylish purple lavender protective phone cover tailored for Samsung Galaxy A18 with detailed raised 3D accent design, rhinestone-framed camera cutout, and soft matte grip."
+    },
+    {
+      id: 9114,
+      name: "Samsung Galaxy A18 3D Cartoon Cover (Maroon / Burgundy)",
+      colorName: "Maroon / Burgundy",
+      category: "Phone Covers",
+      brand: "Samsung Galaxy",
+      model: "Samsung Galaxy A18",
+      style: "Butterfly & Floral",
+      price: 599,
+      img: "samsung-a18-maroon.jpg",
+      fit: "cover",
+      badge: "Maroon / Burgundy",
+      desc: "Stylish maroon burgundy protective phone cover tailored for Samsung Galaxy A18 with detailed raised 3D accent design, rhinestone-framed camera cutout, and soft matte grip."
+    }
+  ];
+
+  A18_CASES.forEach(item => {
+    if (!products.some(p => p.id === item.id)) {
+      products.push(item);
+    }
+  });
+
+  const mainImage = document.getElementById("a18MainImage");
+  const selectedTitle = document.getElementById("a18SelectedTitle");
+  const selectedColorName = document.getElementById("a18SelectedColorName");
+  const swatchesWrap = document.getElementById("a18Swatches");
+  const thumbsWrap = document.getElementById("a18Thumbs");
+  const quickViewBtn = document.getElementById("a18QuickViewBtn");
+  const addBtn = document.getElementById("a18AddToCartBtn");
+  if (!mainImage || !addBtn) return;
+
+  let activeColorId = 9112;
+
+  function selectA18Color(id, showImage = true) {
+    const color = A18_CASES.find(c => c.id === Number(id));
+    if (!color) return;
+    activeColorId = color.id;
+    if (showImage) {
+      mainImage.src = color.img;
+      mainImage.alt = color.name;
+    }
+    if (selectedTitle) selectedTitle.textContent = color.name;
+    if (selectedColorName) selectedColorName.textContent = color.colorName;
+    if (swatchesWrap) {
+      swatchesWrap.querySelectorAll(".bf-swatch").forEach(btn => {
+        const isActive = Number(btn.dataset.a18Color) === color.id;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+    if (thumbsWrap) {
+      thumbsWrap.querySelectorAll(".butterfly-thumb").forEach(btn => {
+        btn.classList.toggle("active", showImage && Number(btn.dataset.a18View) === color.id);
+      });
+    }
+  }
+
+  if (swatchesWrap) {
+    swatchesWrap.addEventListener("click", e => {
+      const btn = e.target.closest("[data-a18-color]");
+      if (!btn) return;
+      selectA18Color(btn.dataset.a18Color, true);
+    });
+  }
+
+  if (thumbsWrap) {
+    thumbsWrap.addEventListener("click", e => {
+      const btn = e.target.closest("[data-a18-view]");
+      if (!btn) return;
+      const view = btn.dataset.a18View;
+      if (view === "group") {
+        mainImage.src = "samsung-a18-group.jpg";
+        mainImage.alt = "Samsung Galaxy A18 3D Cartoon Cover in Purple / Lavender, Black, and Maroon / Burgundy";
+        thumbsWrap.querySelectorAll(".butterfly-thumb").forEach(t => {
+          t.classList.toggle("active", t.dataset.a18View === "group");
+        });
+        return;
+      }
+      selectA18Color(view, true);
+    });
+  }
+
+  if (quickViewBtn) {
+    quickViewBtn.addEventListener("click", () => {
+      openModal(activeColorId);
+    });
+  }
+
+  addBtn.addEventListener("click", () => {
+    const color = A18_CASES.find(c => c.id === activeColorId);
+    if (!color) return;
+    addToCart(color, `Samsung Galaxy — Samsung Galaxy A18 (${color.colorName})`);
   });
 })();

@@ -967,5 +967,29 @@ export const PRODUCT_CATALOG = {
     "brand": "Tecno",
     "model": "Tecno Spark 40 4G (Brown / Coffee)",
     "category": "Phone Covers"
+  },
+  "9112": {
+    "id": 9112,
+    "name": "Samsung Galaxy A18 3D Cartoon Cover (Black)",
+    "price": 599,
+    "brand": "Samsung Galaxy",
+    "model": "Samsung Galaxy A18 (Black)",
+    "category": "Phone Covers"
+  },
+  "9113": {
+    "id": 9113,
+    "name": "Samsung Galaxy A18 3D Cartoon Cover (Purple / Lavender)",
+    "price": 599,
+    "brand": "Samsung Galaxy",
+    "model": "Samsung Galaxy A18 (Purple / Lavender)",
+    "category": "Phone Covers"
+  },
+  "9114": {
+    "id": 9114,
+    "name": "Samsung Galaxy A18 3D Cartoon Cover (Maroon / Burgundy)",
+    "price": 599,
+    "brand": "Samsung Galaxy",
+    "model": "Samsung Galaxy A18 (Maroon / Burgundy)",
+    "category": "Phone Covers"
   }
 };
