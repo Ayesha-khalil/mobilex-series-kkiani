@@ -3,6 +3,26 @@
     {
       "source": "/admin",
       "destination": "/admin.html"
+    },
+    {
+      "source": "/3d-butterfly-iphone-cases",
+      "destination": "/3d-butterfly-iphone-cases.html"
+    },
+    {
+      "source": "/infinix-hot-60i-covers",
+      "destination": "/infinix-hot-60i-covers.html"
+    },
+    {
+      "source": "/tecno-spark-40-4g-covers",
+      "destination": "/tecno-spark-40-4g-covers.html"
+    },
+    {
+      "source": "/samsung-galaxy-a18-covers",
+      "destination": "/samsung-galaxy-a18-covers.html"
+    },
+    {
+      "source": "/earbuds-and-chargers",
+      "destination": "/earbuds-and-chargers.html"
     }
   ]
 }
