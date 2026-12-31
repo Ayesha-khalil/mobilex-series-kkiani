@@ -1584,23 +1584,42 @@ function syncQuickModelSelect() {
     activeBrand !== "All" && activeModel !== "All" ? `${activeBrand}||${activeModel}` : "";
 }
 
-/** Render the 9 Brand Collection showcase cards. */
+// Temporarily visible brands in "Covers tailored to your exact phone."
+// Other brand data (Samsung Galaxy, Tecno, Vivo, Xiaomi / Redmi, Oppo) is preserved below for future restoration.
+const VISIBLE_BRAND_NAMES = new Set(["Apple iPhone", "Infinix"]);
+
+/** Render the active Brand Collection showcase cards (Apple iPhone & Infinix). */
 function renderBrandCollections() {
   if (!brandCollectionsEl) return;
-  brandCollectionsEl.innerHTML = brandCatalog.map(entry => {
-    const coverCount = coverProducts.filter(p => p.brand === entry.brand).length;
-    const isActive = activeBrand === entry.brand;
+  const visibleBrands = brandCatalog.filter(entry => VISIBLE_BRAND_NAMES.has(entry.brand));
+  const brandMeta = {
+    "Apple iPhone": {
+      img: "butterfly-3d-group.jpg",
+      badge: "7 models · Rs. 599",
+      tagline: "3D Butterfly iPhone Case — Hot Pink, Black, Burgundy & Coffee"
+    },
+    "Infinix": {
+      img: "infinix-hot-60i-cartoon-group.jpg",
+      badge: "3 colours · Rs. 599",
+      tagline: "Infinix Hot 60i — Black, Pink & Maroon"
+    }
+  };
+  brandCollectionsEl.innerHTML = visibleBrands.map(entry => {
+    const meta = brandMeta[entry.brand] || {};
+    const imgSrc = meta.img || entry.flagshipImg;
+    const pillText = meta.badge || `${entry.models.length} models`;
+    const descText = meta.tagline || entry.tagline;
     return `
-      <button class="brand-collection-card ${isActive ? "active" : ""}" type="button" data-collection-brand="${entry.brand}">
+      <button class="brand-collection-card" type="button" data-collection-brand="${entry.brand}">
         <div class="brand-collection-thumb">
-          <img src="${entry.flagshipImg}" alt="${entry.brand} phone covers" loading="lazy">
+          <img src="${imgSrc}" alt="${entry.brand} phone covers" loading="lazy">
         </div>
         <div class="brand-collection-meta">
           <div class="brand-collection-top">
             <strong>${entry.brand}</strong>
-            <span class="brand-count-pill">${entry.models.length} models · ${coverCount}</span>
+            <span class="brand-count-pill">${pillText}</span>
           </div>
-          <small>${entry.tagline}</small>
+          <small>${descText}</small>
         </div>
       </button>
     `;
@@ -2027,15 +2046,22 @@ document.getElementById("cartItems").addEventListener("click", e => {
   }
 });
 
-// Brand Collections click
+// Brand Collections click — jump straight to the matching featured product section
 if (brandCollectionsEl) {
   brandCollectionsEl.addEventListener("click", e => {
     const card = e.target.closest("[data-collection-brand]");
     if (!card) return;
     const brand = card.dataset.collectionBrand;
-    selectCoverBrand(activeBrand === brand && activeModel === "All" ? "All" : brand);
-    const finderEl = document.getElementById("coverFinder");
-    if (finderEl) finderEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (brand === "Apple iPhone") {
+      const el = document.getElementById("butterfly-cases");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (brand === "Infinix") {
+      const el = document.getElementById("infinix-hot-60i");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
   });
 }
 
