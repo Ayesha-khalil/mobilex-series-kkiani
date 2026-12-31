@@ -58,7 +58,7 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mobilex-series-kkiani-mqu7.vercel.app/" },
-          { "@type": "ListItem", "position": 2, "name": "Phone Covers", "item": "https://mobilex-series-kkiani-mqu7.vercel.app/#covers-gallery" },
+          { "@type": "ListItem", "position": 2, "name": "Phone Covers", "item": "https://mobilex-series-kkiani-mqu7.vercel.app/#butterfly-cases" },
           { "@type": "ListItem", "position": 3, "name": "Wireless Earbuds", "item": "https://mobilex-series-kkiani-mqu7.vercel.app/#shop" }
         ]
       }
@@ -89,7 +89,7 @@
     <nav id="mainNav">
       <a href="#home">Home</a>
       <a href="#categories">Categories</a>
-      <a href="#covers-gallery">Phone Covers</a>
+      <a href="#butterfly-cases">Phone Covers</a>
       <a href="#shop">Audio &amp; Shop</a>
       <a href="#about">About</a>
       <a href="#contact">Order / Contact</a>
@@ -108,7 +108,7 @@
         <p class="hero-description">Explore precision-fitted phone covers for iPhone, Samsung, Infinix, Tecno, Redmi &amp; more — alongside wireless earbuds, mobile charging adapters, and fast Type-C charging leads with WhatsApp order confirmation.</p>
 
         <div class="hero-actions">
-          <a class="button button-gold" href="#covers-gallery" data-jump-category="Phone Covers">Browse phone covers <span>↗</span></a>
+          <a class="button button-gold" href="#butterfly-cases" data-jump-category="Phone Covers">Browse phone covers <span>↗</span></a>
           <a class="button button-outline-light" href="#shop" data-jump-category="AllAudio">Explore earbuds &amp; chargers</a>
         </div>
 
@@ -329,107 +329,6 @@
       </div>
     </section>
 
-    <!-- Dedicated Phone Covers Gallery Section -->
-    <section class="covers-gallery-section section-wrap" id="covers-gallery">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">PHONE COVERS GALLERY · 7 BRAND COLLECTIONS</p>
-          <h2>Covers tailored to <span>your exact phone.</span></h2>
-        </div>
-        <p class="section-note">Select a brand collection and exact phone model to browse compatible covers with model-specific cutouts.</p>
-      </div>
-
-      <div class="brand-collections-grid" id="brandCollections" aria-label="Phone Brand Collections"></div>
-
-      <div class="cover-finder" id="coverFinder">
-        <div class="finder-header">
-          <div>
-            <p class="finder-kicker">PHONE COVER FINDER</p>
-            <h3>Filter by brand, exact model, design &amp; price</h3>
-          </div>
-          <div class="finder-header-actions">
-            <select id="quickModelSelect" class="quick-model-select" aria-label="Quick select phone model">
-              <option value="">Quick jump to any model...</option>
-            </select>
-            <button class="finder-reset" id="resetFinder" type="button" hidden>Clear filters</button>
-          </div>
-        </div>
-
-        <div class="finder-step">
-          <span class="step-badge">1</span>
-          <div class="step-content">
-            <span class="sub-label">Select phone brand</span>
-            <div class="brand-chips" id="brandChips"></div>
-          </div>
-        </div>
-
-        <div class="finder-step" id="modelStep" hidden>
-          <span class="step-badge">2</span>
-          <div class="step-content">
-            <span class="sub-label" id="modelStepLabel">Select exact phone model</span>
-            <div class="model-chips" id="modelChips"></div>
-          </div>
-        </div>
-
-        <div class="finder-step">
-          <span class="step-badge" id="styleStepNum">2</span>
-          <div class="step-content">
-            <span class="sub-label">Choose cover design</span>
-            <div class="style-chips" id="styleChips">
-              <button class="chip active" type="button" data-style="All">All Designs</button>
-              <button class="chip" type="button" data-style="Aesthetic Painted">Aesthetic Painted</button>
-              <button class="chip" type="button" data-style="Butterfly & Floral">Butterfly &amp; Floral</button>
-              <button class="chip" type="button" data-style="Transparent">Transparent</button>
-              <button class="chip" type="button" data-style="Matte Black">Matte Black</button>
-              <button class="chip" type="button" data-style="Luxury Leather">Luxury Leather</button>
-              <button class="chip" type="button" data-style="Cute Cartoon">Cute Cartoon</button>
-              <button class="chip" type="button" data-style="3D Printed">3D Printed</button>
-              <button class="chip" type="button" data-style="Shockproof">Shockproof</button>
-              <button class="chip" type="button" data-style="Glitter & Colorful">Glitter &amp; Colorful</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="finder-step">
-          <span class="step-badge" id="priceStepNum">3</span>
-          <div class="step-content">
-            <span class="sub-label">Filter by price &amp; search</span>
-            <div class="gallery-controls-row">
-              <div class="price-chips" id="priceChips">
-                <button class="chip active" type="button" data-price="All">All Prices</button>
-                <button class="chip" type="button" data-price="under-1300">Under Rs. 1,300</button>
-                <button class="chip" type="button" data-price="1300-1700">Rs. 1,300 – Rs. 1,700</button>
-                <button class="chip" type="button" data-price="above-1700">Above Rs. 1,700</button>
-              </div>
-              <div class="gallery-search-sort">
-                <label class="search-box compact">
-                  <span>⌕</span>
-                  <input id="coverSearchInput" type="search" placeholder="Search S24 Ultra, Note 40, butterfly, leather..." aria-label="Search phone covers">
-                </label>
-                <select id="coverSortSelect" class="sort-select" aria-label="Sort phone covers">
-                  <option value="featured">Sort: Featured</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                </select>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="selected-fit-banner" id="selectedFitBanner" hidden>
-          <span class="fit-dot"></span>
-          <span id="selectedFitText"></span>
-        </div>
-      </div>
-
-      <p class="result-count" id="coverResultCount"></p>
-      <div class="product-grid" id="coversGrid"></div>
-      <div class="gallery-load-more" id="coversLoadMoreWrap" hidden>
-        <button class="button button-outline-dark" id="loadMoreCoversBtn" type="button">Show more covers</button>
-        <button class="button button-dark" id="showAllCoversBtn" type="button">Show all covers</button>
-      </div>
-    </section>
-
     <section class="shop-section section-wrap" id="shop">
       <div class="section-heading">
         <div>
@@ -481,7 +380,7 @@
           <h2>Covers, earbuds &amp;<br><span>fast chargers in one place.</span></h2>
           <p>Match your favorite aesthetic, matte, puffer, slide-shield, leather, or MagSafe phone cover with crisp wireless earbuds, mobile adapters, and fast Type-C charging leads.</p>
           <div class="banner-actions">
-            <a class="button button-light" href="#covers-gallery" data-jump-category="Phone Covers">Shop phone covers <span>↗</span></a>
+            <a class="button button-light" href="#butterfly-cases" data-jump-category="Phone Covers">Shop phone covers <span>↗</span></a>
             <a class="button button-outline-light" href="#shop" data-jump-category="Mobile Adapters">Shop adapters</a>
           </div>
         </div>

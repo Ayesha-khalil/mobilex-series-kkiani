@@ -1565,6 +1565,7 @@ function showCartView(viewName) {
 
 /** Populate the quick-jump model selector with all 9 brands and 37 models. */
 function initQuickModelSelect() {
+  if (!quickModelSelect) return;
   let html = `<option value="">Quick jump to any model (30 models)...</option>`;
   brandCatalog.forEach(entry => {
     html += `<optgroup label="${entry.brand}">`;
@@ -1578,12 +1579,14 @@ function initQuickModelSelect() {
 }
 
 function syncQuickModelSelect() {
+  if (!quickModelSelect) return;
   quickModelSelect.value =
     activeBrand !== "All" && activeModel !== "All" ? `${activeBrand}||${activeModel}` : "";
 }
 
 /** Render the 9 Brand Collection showcase cards. */
 function renderBrandCollections() {
+  if (!brandCollectionsEl) return;
   brandCollectionsEl.innerHTML = brandCatalog.map(entry => {
     const coverCount = coverProducts.filter(p => p.brand === entry.brand).length;
     const isActive = activeBrand === entry.brand;
@@ -1605,6 +1608,7 @@ function renderBrandCollections() {
 }
 
 function renderBrandChips() {
+  if (!brandChipsEl) return;
   const buttons = [
     `<button class="brand-chip ${activeBrand === "All" ? "active" : ""}" type="button" data-brand="All">All Brands <small>(${coverProducts.length})</small></button>`
   ];
@@ -1618,6 +1622,7 @@ function renderBrandChips() {
 }
 
 function renderModelChips() {
+  if (!modelStep || !modelChipsEl) return;
   if (activeBrand === "All") {
     modelStep.hidden = true;
     styleStepNum.textContent = "2";
@@ -1725,7 +1730,8 @@ function getShowcaseOrderedCovers(list) {
 }
 
 function renderCoversGallery() {
-  const term = coverSearchInput.value.toLowerCase().trim();
+  if (!coversGrid) return;
+  const term = coverSearchInput ? coverSearchInput.value.toLowerCase().trim() : "";
   let matched = coverProducts.filter(p => {
     if (activeBrand !== "All" && p.brand !== activeBrand) return false;
     if (activeModel !== "All" && p.model !== activeModel) return false;
@@ -1811,8 +1817,8 @@ function resetCoverFilters() {
   activeStyle = "All";
   activePrice = "All";
   coverSort = "featured";
-  coverSearchInput.value = "";
-  coverSortSelect.value = "featured";
+  if (coverSearchInput) coverSearchInput.value = "";
+  if (coverSortSelect) coverSortSelect.value = "featured";
   coverVisibleLimit = DEFAULT_COVERS_LIMIT;
   document.querySelectorAll("#styleChips .chip").forEach(c => c.classList.toggle("active", c.dataset.style === "All"));
   document.querySelectorAll("#priceChips .chip").forEach(c => c.classList.toggle("active", c.dataset.price === "All"));
@@ -1995,7 +2001,7 @@ function bindProductGridEvents(containerEl) {
   });
 }
 
-bindProductGridEvents(coversGrid);
+if (coversGrid) bindProductGridEvents(coversGrid);
 bindProductGridEvents(grid);
 
 // Cart quantity & remove
@@ -2022,78 +2028,101 @@ document.getElementById("cartItems").addEventListener("click", e => {
 });
 
 // Brand Collections click
-brandCollectionsEl.addEventListener("click", e => {
-  const card = e.target.closest("[data-collection-brand]");
-  if (!card) return;
-  const brand = card.dataset.collectionBrand;
-  selectCoverBrand(activeBrand === brand && activeModel === "All" ? "All" : brand);
-  document.getElementById("coverFinder").scrollIntoView({ behavior: "smooth", block: "nearest" });
-});
+if (brandCollectionsEl) {
+  brandCollectionsEl.addEventListener("click", e => {
+    const card = e.target.closest("[data-collection-brand]");
+    if (!card) return;
+    const brand = card.dataset.collectionBrand;
+    selectCoverBrand(activeBrand === brand && activeModel === "All" ? "All" : brand);
+    const finderEl = document.getElementById("coverFinder");
+    if (finderEl) finderEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+}
 
 // Cover Finder: Brand, Exact Model, Style, Price, Quick Model, Sort, Search
-brandChipsEl.addEventListener("click", e => {
-  const chip = e.target.closest("[data-brand]");
-  if (chip) selectCoverBrand(chip.dataset.brand);
-});
+if (brandChipsEl) {
+  brandChipsEl.addEventListener("click", e => {
+    const chip = e.target.closest("[data-brand]");
+    if (chip) selectCoverBrand(chip.dataset.brand);
+  });
+}
 
-modelChipsEl.addEventListener("click", e => {
-  const chip = e.target.closest("[data-model]");
-  if (!chip) return;
-  activeModel = chip.dataset.model;
-  renderModelChips();
-  renderCoversGallery();
-});
+if (modelChipsEl) {
+  modelChipsEl.addEventListener("click", e => {
+    const chip = e.target.closest("[data-model]");
+    if (!chip) return;
+    activeModel = chip.dataset.model;
+    renderModelChips();
+    renderCoversGallery();
+  });
+}
 
-quickModelSelect.addEventListener("change", () => {
-  const val = quickModelSelect.value;
-  if (!val) {
-    selectCoverBrand("All");
-    return;
-  }
-  const [brand, model] = val.split("||");
-  selectCoverBrand(brand, model);
-});
+if (quickModelSelect) {
+  quickModelSelect.addEventListener("change", () => {
+    const val = quickModelSelect.value;
+    if (!val) {
+      selectCoverBrand("All");
+      return;
+    }
+    const [brand, model] = val.split("||");
+    selectCoverBrand(brand, model);
+  });
+}
 
-document.getElementById("styleChips").addEventListener("click", e => {
-  const chip = e.target.closest("[data-style]");
-  if (!chip) return;
-  activeStyle = chip.dataset.style;
-  document.querySelectorAll("#styleChips .chip").forEach(c => c.classList.toggle("active", c === chip));
-  renderModelChips();
-  renderCoversGallery();
-});
+const styleChipsEl = document.getElementById("styleChips");
+if (styleChipsEl) {
+  styleChipsEl.addEventListener("click", e => {
+    const chip = e.target.closest("[data-style]");
+    if (!chip) return;
+    activeStyle = chip.dataset.style;
+    document.querySelectorAll("#styleChips .chip").forEach(c => c.classList.toggle("active", c === chip));
+    renderModelChips();
+    renderCoversGallery();
+  });
+}
 
-document.getElementById("priceChips").addEventListener("click", e => {
-  const chip = e.target.closest("[data-price]");
-  if (!chip) return;
-  activePrice = chip.dataset.price;
-  document.querySelectorAll("#priceChips .chip").forEach(c => c.classList.toggle("active", c === chip));
-  renderModelChips();
-  renderCoversGallery();
-});
+const priceChipsEl = document.getElementById("priceChips");
+if (priceChipsEl) {
+  priceChipsEl.addEventListener("click", e => {
+    const chip = e.target.closest("[data-price]");
+    if (!chip) return;
+    activePrice = chip.dataset.price;
+    document.querySelectorAll("#priceChips .chip").forEach(c => c.classList.toggle("active", c === chip));
+    renderModelChips();
+    renderCoversGallery();
+  });
+}
 
-coverSortSelect.addEventListener("change", () => {
-  coverSort = coverSortSelect.value;
-  renderModelChips();
-  renderCoversGallery();
-});
+if (coverSortSelect) {
+  coverSortSelect.addEventListener("change", () => {
+    coverSort = coverSortSelect.value;
+    renderModelChips();
+    renderCoversGallery();
+  });
+}
 
-coverSearchInput.addEventListener("input", () => {
-  renderModelChips();
-  renderCoversGallery();
-});
+if (coverSearchInput) {
+  coverSearchInput.addEventListener("input", () => {
+    renderModelChips();
+    renderCoversGallery();
+  });
+}
 
-resetFinderBtn.addEventListener("click", resetCoverFilters);
+if (resetFinderBtn) resetFinderBtn.addEventListener("click", resetCoverFilters);
 
-loadMoreCoversBtn.addEventListener("click", () => {
-  coverVisibleLimit += 12;
-  renderCoversGallery();
-});
+if (loadMoreCoversBtn) {
+  loadMoreCoversBtn.addEventListener("click", () => {
+    coverVisibleLimit += 12;
+    renderCoversGallery();
+  });
+}
 
-showAllCoversBtn.addEventListener("click", () => {
-  coverVisibleLimit = coverProducts.length;
-  renderCoversGallery();
-});
+if (showAllCoversBtn) {
+  showAllCoversBtn.addEventListener("click", () => {
+    coverVisibleLimit = coverProducts.length;
+    renderCoversGallery();
+  });
+}
 
 // Earbuds, Adapters & Type-C Leads Filters & Search
 document.getElementById("filters").addEventListener("click", e => {
@@ -2147,7 +2176,8 @@ document.querySelectorAll("[data-jump-category]").forEach(el => {
   el.addEventListener("click", () => {
     const cat = el.dataset.jumpCategory;
     if (cat === "Phone Covers") {
-      document.getElementById("covers-gallery").scrollIntoView({ behavior: "smooth" });
+      const targetEl = document.getElementById("butterfly-cases");
+      if (targetEl) targetEl.scrollIntoView({ behavior: "smooth" });
     } else {
       setAudioCategory(cat);
       document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
