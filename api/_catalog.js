@@ -879,5 +879,69 @@ export const PRODUCT_CATALOG = {
     "brand": "Vivo",
     "model": "Vivo Y28",
     "category": "Phone Covers"
+  },
+  "9101": {
+    "id": 9101,
+    "name": "3D Butterfly iPhone Case — Hot Pink",
+    "price": 599,
+    "brand": "Apple iPhone",
+    "model": "iPhone 11, iPhone 13, iPhone 13 Pro Max, iPhone 14, iPhone 14 Pro Max, iPhone 15, iPhone 15 Pro Max",
+    "category": "Phone Covers"
+  },
+  "9102": {
+    "id": 9102,
+    "name": "3D Butterfly iPhone Case — Black",
+    "price": 599,
+    "brand": "Apple iPhone",
+    "model": "iPhone 11, iPhone 13, iPhone 13 Pro Max, iPhone 14, iPhone 14 Pro Max, iPhone 15, iPhone 15 Pro Max",
+    "category": "Phone Covers"
+  },
+  "9103": {
+    "id": 9103,
+    "name": "3D Butterfly iPhone Case — Burgundy",
+    "price": 599,
+    "brand": "Apple iPhone",
+    "model": "iPhone 11, iPhone 13, iPhone 13 Pro Max, iPhone 14, iPhone 14 Pro Max, iPhone 15, iPhone 15 Pro Max",
+    "category": "Phone Covers"
+  },
+  "9104": {
+    "id": 9104,
+    "name": "3D Butterfly iPhone Case — Dark Brown / Coffee",
+    "price": 599,
+    "brand": "Apple iPhone",
+    "model": "iPhone 11, iPhone 13, iPhone 13 Pro Max, iPhone 14, iPhone 14 Pro Max, iPhone 15, iPhone 15 Pro Max",
+    "category": "Phone Covers"
+  },
+  "9105": {
+    "id": 9105,
+    "name": "Infinix Hot 60i",
+    "price": 599,
+    "brand": "Infinix",
+    "model": "Infinix Hot 60i",
+    "category": "Phone Covers"
+  },
+  "9106": {
+    "id": 9106,
+    "name": "Infinix Hot 60i — Black",
+    "price": 599,
+    "brand": "Infinix",
+    "model": "Infinix Hot 60i (Black)",
+    "category": "Phone Covers"
+  },
+  "9107": {
+    "id": 9107,
+    "name": "Infinix Hot 60i — Pink",
+    "price": 599,
+    "brand": "Infinix",
+    "model": "Infinix Hot 60i (Pink)",
+    "category": "Phone Covers"
+  },
+  "9108": {
+    "id": 9108,
+    "name": "Infinix Hot 60i — Maroon",
+    "price": 599,
+    "brand": "Infinix",
+    "model": "Infinix Hot 60i (Maroon)",
+    "category": "Phone Covers"
   }
 };

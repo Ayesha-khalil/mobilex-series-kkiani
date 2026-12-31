@@ -9,9 +9,9 @@ const brandCatalog = [
   {
     brand: "Apple iPhone",
     short: "iPhone",
-    tagline: "iPhone 16 Pro Max, 16, 15 Pro Max, 14 Pro & 13",
-    flagshipImg: "cover-apple-iphone-16-pro-max-matte-black.jpg",
-    models: ["iPhone 16 Pro Max", "iPhone 16", "iPhone 15 Pro Max", "iPhone 14 Pro", "iPhone 13"]
+    tagline: "iPhone 11, 13, 13 Pro Max, 14, 14 Pro Max, 15 & 15 Pro Max",
+    flagshipImg: "butterfly-3d-group.jpg",
+    models: ["iPhone 11", "iPhone 13", "iPhone 13 Pro Max", "iPhone 14", "iPhone 14 Pro Max", "iPhone 15", "iPhone 15 Pro Max"]
   },
   {
     brand: "Samsung Galaxy",
@@ -23,9 +23,9 @@ const brandCatalog = [
   {
     brand: "Infinix",
     short: "Infinix",
-    tagline: "Note 40, Hot 40, Hot 50 & Zero 30",
+    tagline: "Note 40, Hot 40, Hot 50, Hot 60i & Zero 30",
     flagshipImg: "cover-infinix-note-40-cute-cartoon.jpg",
-    models: ["Infinix Note 40", "Infinix Hot 40", "Infinix Hot 50", "Infinix Zero 30"]
+    models: ["Infinix Note 40", "Infinix Hot 40", "Infinix Hot 50", "Infinix Hot 60i", "Infinix Zero 30"]
   },
   {
     brand: "Tecno",
@@ -59,102 +59,158 @@ const brandCatalog = [
 
 const coverProducts = [
   {
+    "id": 9105,
+    "name": "Infinix Hot 60i",
+    "category": "Phone Covers",
+    "brand": "Infinix",
+    "model": "Infinix Hot 60i",
+    "style": "Cute Cartoon",
+    "price": 599,
+    "img": "infinix-hot-60i-cartoon-group.jpg",
+    "fit": "cover",
+    "badge": "All 3 Colours",
+    "desc": "Colourful 3D cartoon soft silicone phone covers for Infinix Hot 60i in Black, Pink, and Maroon with raised camera protection.",
+    "tags": "infinix infinix hot 60i hot 60i cartoon cute black pink maroon phone cover case"
+  },
+  {
+    "id": 9106,
+    "name": "Infinix Hot 60i — Black",
+    "category": "Phone Covers",
+    "brand": "Infinix",
+    "model": "Infinix Hot 60i",
+    "style": "Cute Cartoon",
+    "price": 599,
+    "img": "infinix-hot-60i-black.jpg",
+    "fit": "cover",
+    "badge": "Black",
+    "desc": "Black 3D cartoon soft silicone phone cover for Infinix Hot 60i with white heart dots and raised camera protection.",
+    "tags": "infinix infinix hot 60i hot 60i black cartoon cute phone cover case"
+  },
+  {
+    "id": 9107,
+    "name": "Infinix Hot 60i — Pink",
+    "category": "Phone Covers",
+    "brand": "Infinix",
+    "model": "Infinix Hot 60i",
+    "style": "Cute Cartoon",
+    "price": 599,
+    "img": "infinix-hot-60i-pink.jpg",
+    "fit": "cover",
+    "badge": "Pink",
+    "desc": "Hot pink 3D cartoon soft silicone phone cover for Infinix Hot 60i with white heart dots and raised camera protection.",
+    "tags": "infinix infinix hot 60i hot 60i pink hot pink cartoon cute phone cover case"
+  },
+  {
+    "id": 9108,
+    "name": "Infinix Hot 60i — Maroon",
+    "category": "Phone Covers",
+    "brand": "Infinix",
+    "model": "Infinix Hot 60i",
+    "style": "Cute Cartoon",
+    "price": 599,
+    "img": "infinix-hot-60i-maroon.jpg",
+    "fit": "cover",
+    "badge": "Maroon",
+    "desc": "Maroon 3D cartoon soft silicone phone cover for Infinix Hot 60i with white heart dots and raised camera protection.",
+    "tags": "infinix infinix hot 60i hot 60i maroon burgundy wine cartoon cute phone cover case"
+  },
+  {
     "id": 1001,
     "name": "Stealth MagSafe Matte Black Case",
     "category": "Phone Covers",
     "brand": "Apple iPhone",
-    "model": "iPhone 16 Pro Max",
+    "model": "iPhone 11",
     "style": "Matte Black",
     "price": 1399,
     "img": "cover-apple-iphone-16-pro-max-matte-black.jpg",
     "fit": "cutout",
     "badge": "Matte Black",
-    "desc": "Tactile matte obsidian finish with subtle built-in MagSafe alignment ring and raised titanium camera lip.",
-    "tags": "apple iphone iphone iphone 16 pro max matte black stealth magsafe matte black case phone cover case"
+    "desc": "Tactile matte obsidian finish with subtle built-in MagSafe alignment ring and raised camera lip.",
+    "tags": "apple iphone iphone iphone 11 matte black stealth magsafe matte black case phone cover case"
   },
   {
     "id": 1002,
     "name": "Saddle Espresso MagSafe Leather Cover",
     "category": "Phone Covers",
     "brand": "Apple iPhone",
-    "model": "iPhone 16 Pro Max",
+    "model": "iPhone 13 Pro Max",
     "style": "Luxury Leather",
     "price": 2199,
     "img": "cover-iphone-16-pro-max-luxury-leather.svg",
     "fit": "cutout",
     "badge": "Luxury Leather",
     "desc": "Full-grain pebbled leather shell with stitched perimeter and precision metallic camera bezel.",
-    "tags": "apple iphone iphone iphone 16 pro max luxury leather saddle espresso magsafe leather cover phone cover case"
+    "tags": "apple iphone iphone iphone 13 pro max luxury leather saddle espresso magsafe leather cover phone cover case"
   },
   {
     "id": 1003,
     "name": "Twilight Monarch Floral Clear Case",
     "category": "Phone Covers",
     "brand": "Apple iPhone",
-    "model": "iPhone 16 Pro Max",
+    "model": "iPhone 13 Pro Max",
     "style": "Butterfly & Floral",
     "price": 1499,
     "img": "cover-iphone-16-pro-max-butterfly-floral.svg",
     "fit": "cutout",
     "badge": "Butterfly & Floral",
     "desc": "Iridescent lavender butterfly and cherry blossom artwork over shock-absorbing clear bumpers.",
-    "tags": "apple iphone iphone iphone 16 pro max butterfly & floral twilight monarch floral clear case phone cover case"
+    "tags": "apple iphone iphone iphone 13 pro max butterfly & floral twilight monarch floral clear case phone cover case"
   },
   {
     "id": 1004,
     "name": "Crystal Titanium Edge Clear Cover",
     "category": "Phone Covers",
     "brand": "Apple iPhone",
-    "model": "iPhone 16 Pro Max",
+    "model": "iPhone 14 Pro Max",
     "style": "Transparent",
     "price": 1199,
     "img": "cover-iphone-16-pro-max-transparent.svg",
     "fit": "cutout",
     "badge": "Transparent",
-    "desc": "Anti-yellowing optical clear polycarbonate shell showcasing Desert & Black Titanium rails.",
-    "tags": "apple iphone iphone iphone 16 pro max transparent crystal titanium edge clear cover phone cover case"
+    "desc": "Anti-yellowing optical clear polycarbonate shell showcasing original iPhone finish and rails.",
+    "tags": "apple iphone iphone iphone 14 pro max transparent crystal titanium edge clear cover phone cover case"
   },
   {
     "id": 1005,
     "name": "Cobalt & Cream Abstract Wave Case",
     "category": "Phone Covers",
     "brand": "Apple iPhone",
-    "model": "iPhone 16",
+    "model": "iPhone 15",
     "style": "Aesthetic Painted",
     "price": 1449,
     "img": "cover-iphone-16-aesthetic-painted.svg",
     "fit": "cutout",
     "badge": "Aesthetic Painted",
-    "desc": "Painterly ultramarine, terracotta, and warm ivory fluid strokes around vertical dual-lens pill cutout.",
-    "tags": "apple iphone iphone iphone 16 aesthetic painted cobalt & cream abstract wave case phone cover case"
+    "desc": "Painterly ultramarine, terracotta, and warm ivory fluid strokes around precision dual-lens cutout.",
+    "tags": "apple iphone iphone iphone 15 aesthetic painted cobalt & cream abstract wave case phone cover case"
   },
   {
     "id": 1006,
     "name": "Aurora Stardust Iridescent Glitter Case",
     "category": "Phone Covers",
     "brand": "Apple iPhone",
-    "model": "iPhone 16",
+    "model": "iPhone 15",
     "style": "Glitter & Colorful",
     "price": 1549,
     "img": "cover-iphone-16-glitter-colorful.svg",
     "fit": "cutout",
     "badge": "Glitter & Colorful",
     "desc": "Sparkling multi-angle galaxy shimmer flakes suspended in a slim anti-shock frame.",
-    "tags": "apple iphone iphone iphone 16 glitter & colorful aurora stardust iridescent glitter case phone cover case"
+    "tags": "apple iphone iphone iphone 15 glitter & colorful aurora stardust iridescent glitter case phone cover case"
   },
   {
     "id": 1007,
     "name": "Cloudy Shiba & Star Pastel Cover",
     "category": "Phone Covers",
     "brand": "Apple iPhone",
-    "model": "iPhone 16",
+    "model": "iPhone 15",
     "style": "Cute Cartoon",
     "price": 1499,
     "img": "cover-iphone-16-cute-cartoon.svg",
     "fit": "cutout",
     "badge": "Cute Cartoon",
     "desc": "Adorable smiling shiba pup and fluffy pastel clouds printed on soft-touch matte silicone.",
-    "tags": "apple iphone iphone iphone 16 cute cartoon cloudy shiba & star pastel cover phone cover case"
+    "tags": "apple iphone iphone iphone 15 cute cartoon cloudy shiba & star pastel cover phone cover case"
   },
   {
     "id": 1008,
@@ -203,42 +259,42 @@ const coverProducts = [
     "name": "Deep Violet Meadow Butterfly Case",
     "category": "Phone Covers",
     "brand": "Apple iPhone",
-    "model": "iPhone 14 Pro",
+    "model": "iPhone 14",
     "style": "Butterfly & Floral",
     "price": 1399,
     "img": "cover-iphone-14-pro-butterfly-floral.svg",
     "fit": "cutout",
     "badge": "Butterfly & Floral",
     "desc": "Botanical purple daisies and layered violet butterflies with raised scratch-free lens border.",
-    "tags": "apple iphone iphone iphone 14 pro butterfly & floral deep violet meadow butterfly case phone cover case"
+    "tags": "apple iphone iphone iphone 14 butterfly & floral deep violet meadow butterfly case phone cover case"
   },
   {
     "id": 1012,
     "name": "Frost Clear Bumper MagSafe Case",
     "category": "Phone Covers",
     "brand": "Apple iPhone",
-    "model": "iPhone 14 Pro",
+    "model": "iPhone 14",
     "style": "Transparent",
     "price": 1099,
     "img": "cover-iphone-14-pro-transparent.svg",
     "fit": "cutout",
     "badge": "Transparent",
-    "desc": "Ultra-clear hybrid backplate designed to spotlight Deep Purple & Space Black finishes.",
-    "tags": "apple iphone iphone iphone 14 pro transparent frost clear bumper magsafe case phone cover case"
+    "desc": "Ultra-clear hybrid backplate designed to spotlight your original iPhone 14 finish.",
+    "tags": "apple iphone iphone iphone 14 transparent frost clear bumper magsafe case phone cover case"
   },
   {
     "id": 1013,
     "name": "Rose Champagne Confetti Sparkle Cover",
     "category": "Phone Covers",
     "brand": "Apple iPhone",
-    "model": "iPhone 14 Pro",
+    "model": "iPhone 14 Pro Max",
     "style": "Glitter & Colorful",
     "price": 1499,
     "img": "cover-iphone-14-pro-glitter-colorful.svg",
     "fit": "cutout",
     "badge": "Glitter & Colorful",
     "desc": "Shimmering rose-gold foil flakes and holographic sparkle bursts with cushioned edges.",
-    "tags": "apple iphone iphone iphone 14 pro glitter & colorful rose champagne confetti sparkle cover phone cover case"
+    "tags": "apple iphone iphone iphone 14 pro max glitter & colorful rose champagne confetti sparkle cover phone cover case"
   },
   {
     "id": 1014,
@@ -1503,8 +1559,8 @@ function showCartView(viewName) {
   orderConfirm.hidden = viewName !== "confirm";
   document.getElementById("cartTitle").innerHTML =
     viewName === "form" ? "Order details" :
-    viewName === "confirm" ? "Order confirmed" :
-    `Your cart <span id="cartItemsLabel">(${cart.reduce((s, i) => s + i.qty, 0)})</span>`;
+      viewName === "confirm" ? "Order confirmed" :
+        `Your cart <span id="cartItemsLabel">(${cart.reduce((s, i) => s + i.qty, 0)})</span>`;
 }
 
 /** Populate the quick-jump model selector with all 9 brands and 37 models. */
@@ -2232,7 +2288,7 @@ orderForm.addEventListener("submit", async e => {
   localStorage.setItem("mobilex-orders", JSON.stringify(savedOrders));
 
   lastOrderMessage =
-`NEW ORDER - MOBILEX K&K
+    `NEW ORDER - MOBILEX K&K
 
 Order ID: ${orderId}
 Customer: ${name}
@@ -2468,9 +2524,11 @@ syncStoreConfig();
 (function initButterflyCollection() {
   const BUTTERFLY_MODELS = [
     "iPhone 11",
+    "iPhone 13",
     "iPhone 13 Pro Max",
     "iPhone 14",
     "iPhone 14 Pro Max",
+    "iPhone 15",
     "iPhone 15 Pro Max"
   ];
 
@@ -2685,5 +2743,83 @@ syncStoreConfig();
       e.preventDefault();
       openModal(Number(previewEl.dataset.bfPreview));
     }
+  });
+})();
+
+// =======================================
+// Infinix Hot 60i Interactive Colour Selector
+// (Frontend-only addition — uses existing cart & catalog IDs 9106–9108)
+// =======================================
+(function initInfinixHot60iShowcase() {
+  const HOT60I_COLORS = [
+    { id: 9106, colorName: "Black", img: "infinix-hot-60i-black.jpg" },
+    { id: 9107, colorName: "Pink", img: "infinix-hot-60i-pink.jpg" },
+    { id: 9108, colorName: "Maroon", img: "infinix-hot-60i-maroon.jpg" }
+  ];
+
+  const mainImage = document.getElementById("hot60iMainImage");
+  const selectedTitle = document.getElementById("hot60iSelectedTitle");
+  const selectedColorName = document.getElementById("hot60iSelectedColorName");
+  const swatchesWrap = document.getElementById("hot60iSwatches");
+  const thumbsWrap = document.getElementById("hot60iThumbs");
+  const addBtn = document.getElementById("hot60iAddToCartBtn");
+  if (!mainImage || !addBtn) return;
+
+  let activeColorId = 9106;
+
+  function selectHot60iColor(id, showImage = true) {
+    const color = HOT60I_COLORS.find(c => c.id === Number(id));
+    if (!color) return;
+    activeColorId = color.id;
+    if (showImage) {
+      mainImage.src = color.img;
+      mainImage.alt = `Infinix Hot 60i — ${color.colorName}`;
+    }
+    if (selectedTitle) selectedTitle.textContent = `Infinix Hot 60i — ${color.colorName}`;
+    if (selectedColorName) selectedColorName.textContent = color.colorName;
+    if (swatchesWrap) {
+      swatchesWrap.querySelectorAll(".bf-swatch").forEach(btn => {
+        const isActive = Number(btn.dataset.hot60iColor) === color.id;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+    if (thumbsWrap) {
+      thumbsWrap.querySelectorAll(".butterfly-thumb").forEach(btn => {
+        btn.classList.toggle("active", showImage && Number(btn.dataset.hot60iView) === color.id);
+      });
+    }
+  }
+
+  if (swatchesWrap) {
+    swatchesWrap.addEventListener("click", e => {
+      const btn = e.target.closest("[data-hot60i-color]");
+      if (!btn) return;
+      selectHot60iColor(btn.dataset.hot60iColor, true);
+    });
+  }
+
+  if (thumbsWrap) {
+    thumbsWrap.addEventListener("click", e => {
+      const btn = e.target.closest("[data-hot60i-view]");
+      if (!btn) return;
+      const view = btn.dataset.hot60iView;
+      if (view === "group") {
+        mainImage.src = "infinix-hot-60i-cartoon-group.jpg";
+        mainImage.alt = "Infinix Hot 60i cartoon phone cases in Black, Pink, and Maroon";
+        thumbsWrap.querySelectorAll(".butterfly-thumb").forEach(t => {
+          t.classList.toggle("active", t.dataset.hot60iView === "group");
+        });
+        return;
+      }
+      selectHot60iColor(view, true);
+    });
+  }
+
+  addBtn.addEventListener("click", () => {
+    const color = HOT60I_COLORS.find(c => c.id === activeColorId);
+    const product = products.find(p => p.id === activeColorId);
+    if (!color || !product) return;
+    addToCart(product, `Infinix — Infinix Hot 60i (${color.colorName})`);
   });
 })();
