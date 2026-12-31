@@ -52,12 +52,23 @@ function computeAuthoritativeOrder(items, store) {
   return { verifiedItems, subtotal, delivery, finalTotal };
 }
 
+function splitModelAndColour(modelStr) {
+  const raw = String(modelStr || "").trim();
+  const match = raw.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  if (match) {
+    return { model: match[1].trim(), colour: match[2].trim() };
+  }
+  return { model: raw, colour: "" };
+}
+
 function buildOrderText(order, computed) {
   const { verifiedItems, subtotal, delivery, finalTotal } = computed;
   const itemLines = verifiedItems
     .map((item) => {
+      const { model, colour } = splitModelAndColour(item.model);
       const lines = [item.name];
-      if (item.model) lines.push(`Model: ${item.model}`);
+      if (model) lines.push(`Model: ${model}`);
+      if (colour) lines.push(`Colour: ${colour}`);
       lines.push(`Qty: ${item.qty}`);
       lines.push(`Unit Price: ${formatMoney(item.unitPrice)} (Subtotal: ${formatMoney(item.lineTotal)})`);
       return lines.join("\n");
@@ -93,16 +104,20 @@ function buildOrderHtml(order, computed) {
   const { verifiedItems, subtotal, delivery, finalTotal } = computed;
   const rowsHtml = verifiedItems
     .map(
-      (item) => `
+      (item) => {
+        const { model, colour } = splitModelAndColour(item.model);
+        return `
       <tr>
         <td style="padding:10px 8px;border-bottom:1px solid #e8e4da;color:#141519;">
           <strong>${escapeHtml(item.name)}</strong>
-          ${item.model ? `<div style="font-size:12px;color:#666157;margin-top:2px;">Model: ${escapeHtml(item.model)}</div>` : ""}
+          ${model ? `<div style="font-size:12px;color:#666157;margin-top:2px;">Model: ${escapeHtml(model)}</div>` : ""}
+          ${colour ? `<div style="font-size:12px;color:#666157;margin-top:2px;">Colour: ${escapeHtml(colour)}</div>` : ""}
         </td>
         <td style="padding:10px 8px;border-bottom:1px solid #e8e4da;text-align:center;color:#141519;">${item.qty}</td>
         <td style="padding:10px 8px;border-bottom:1px solid #e8e4da;text-align:right;color:#141519;white-space:nowrap;">${formatMoney(item.unitPrice)}</td>
         <td style="padding:10px 8px;border-bottom:1px solid #e8e4da;text-align:right;font-weight:700;color:#0b0b0b;white-space:nowrap;">${formatMoney(item.lineTotal)}</td>
-      </tr>`
+      </tr>`;
+      }
     )
     .join("");
 
