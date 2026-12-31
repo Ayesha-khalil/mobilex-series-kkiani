@@ -885,7 +885,7 @@ export const PRODUCT_CATALOG = {
     "name": "3D Butterfly iPhone Case — Hot Pink",
     "price": 599,
     "brand": "Apple iPhone",
-    "model": "iPhone 11, iPhone 13, iPhone 13 Pro Max, iPhone 14, iPhone 14 Pro Max, iPhone 15, iPhone 15 Pro Max",
+    "model": "iPhone 11, iPhone 12, iPhone 13, iPhone 13 Pro Max, iPhone 14, iPhone 14 Pro Max, iPhone 15, iPhone 15 Pro Max",
     "category": "Phone Covers"
   },
   "9102": {
@@ -893,7 +893,7 @@ export const PRODUCT_CATALOG = {
     "name": "3D Butterfly iPhone Case — Black",
     "price": 599,
     "brand": "Apple iPhone",
-    "model": "iPhone 11, iPhone 13, iPhone 13 Pro Max, iPhone 14, iPhone 14 Pro Max, iPhone 15, iPhone 15 Pro Max",
+    "model": "iPhone 11, iPhone 12, iPhone 13, iPhone 13 Pro Max, iPhone 14, iPhone 14 Pro Max, iPhone 15, iPhone 15 Pro Max",
     "category": "Phone Covers"
   },
   "9103": {
@@ -901,7 +901,7 @@ export const PRODUCT_CATALOG = {
     "name": "3D Butterfly iPhone Case — Burgundy",
     "price": 599,
     "brand": "Apple iPhone",
-    "model": "iPhone 11, iPhone 13, iPhone 13 Pro Max, iPhone 14, iPhone 14 Pro Max, iPhone 15, iPhone 15 Pro Max",
+    "model": "iPhone 11, iPhone 12, iPhone 13, iPhone 13 Pro Max, iPhone 14, iPhone 14 Pro Max, iPhone 15, iPhone 15 Pro Max",
     "category": "Phone Covers"
   },
   "9104": {
@@ -909,7 +909,7 @@ export const PRODUCT_CATALOG = {
     "name": "3D Butterfly iPhone Case — Dark Brown / Coffee",
     "price": 599,
     "brand": "Apple iPhone",
-    "model": "iPhone 11, iPhone 13, iPhone 13 Pro Max, iPhone 14, iPhone 14 Pro Max, iPhone 15, iPhone 15 Pro Max",
+    "model": "iPhone 11, iPhone 12, iPhone 13, iPhone 13 Pro Max, iPhone 14, iPhone 14 Pro Max, iPhone 15, iPhone 15 Pro Max",
     "category": "Phone Covers"
   },
   "9105": {
@@ -942,6 +942,30 @@ export const PRODUCT_CATALOG = {
     "price": 599,
     "brand": "Infinix",
     "model": "Infinix Hot 60i (Maroon)",
+    "category": "Phone Covers"
+  },
+  "9109": {
+    "id": 9109,
+    "name": "Tecno Spark 40 4G – Tom & Jerry 3D Case (Black)",
+    "price": 599,
+    "brand": "Tecno",
+    "model": "Tecno Spark 40 4G (Black)",
+    "category": "Phone Covers"
+  },
+  "9110": {
+    "id": 9110,
+    "name": "Tecno Spark 40 4G – Tom & Jerry 3D Case (Pink)",
+    "price": 599,
+    "brand": "Tecno",
+    "model": "Tecno Spark 40 4G (Pink)",
+    "category": "Phone Covers"
+  },
+  "9111": {
+    "id": 9111,
+    "name": "Tecno Spark 40 4G – Tom & Jerry 3D Case (Brown / Coffee)",
+    "price": 599,
+    "brand": "Tecno",
+    "model": "Tecno Spark 40 4G (Brown / Coffee)",
     "category": "Phone Covers"
   }
 };

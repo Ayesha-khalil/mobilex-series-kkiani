@@ -9,9 +9,9 @@ const brandCatalog = [
   {
     brand: "Apple iPhone",
     short: "iPhone",
-    tagline: "iPhone 11, 13, 13 Pro Max, 14, 14 Pro Max, 15 & 15 Pro Max",
+    tagline: "iPhone 11, 12, 13, 13 Pro Max, 14, 14 Pro Max, 15 & 15 Pro Max",
     flagshipImg: "butterfly-3d-group.jpg",
-    models: ["iPhone 11", "iPhone 13", "iPhone 13 Pro Max", "iPhone 14", "iPhone 14 Pro Max", "iPhone 15", "iPhone 15 Pro Max"]
+    models: ["iPhone 11", "iPhone 12", "iPhone 13", "iPhone 13 Pro Max", "iPhone 14", "iPhone 14 Pro Max", "iPhone 15", "iPhone 15 Pro Max"]
   },
   {
     brand: "Samsung Galaxy",
@@ -1585,23 +1585,28 @@ function syncQuickModelSelect() {
 }
 
 // Temporarily visible brands in "Covers tailored to your exact phone."
-// Other brand data (Samsung Galaxy, Tecno, Vivo, Xiaomi / Redmi, Oppo) is preserved below for future restoration.
-const VISIBLE_BRAND_NAMES = new Set(["Apple iPhone", "Infinix"]);
+// Other brand data (Samsung Galaxy, Vivo, Xiaomi / Redmi, Oppo) is preserved below for future restoration.
+const VISIBLE_BRAND_NAMES = new Set(["Apple iPhone", "Infinix", "Tecno"]);
 
-/** Render the active Brand Collection showcase cards (Apple iPhone & Infinix). */
+/** Render the active Brand Collection showcase cards (Apple iPhone, Infinix & Tecno). */
 function renderBrandCollections() {
   if (!brandCollectionsEl) return;
   const visibleBrands = brandCatalog.filter(entry => VISIBLE_BRAND_NAMES.has(entry.brand));
   const brandMeta = {
     "Apple iPhone": {
       img: "butterfly-3d-group.jpg",
-      badge: "7 models · Rs. 599",
+      badge: "8 models · Rs. 599",
       tagline: "3D Butterfly iPhone Case — Hot Pink, Black, Burgundy & Coffee"
     },
     "Infinix": {
       img: "infinix-hot-60i-cartoon-group.jpg",
       badge: "3 colours · Rs. 599",
       tagline: "Infinix Hot 60i — Black, Pink & Maroon"
+    },
+    "Tecno": {
+      img: "tecno-spark-40-4g-group.jpg",
+      badge: "3 colours · Rs. 599",
+      tagline: "Tecno Spark 40 4G — Tom & Jerry 3D Case"
     }
   };
   brandCollectionsEl.innerHTML = visibleBrands.map(entry => {
@@ -2059,6 +2064,11 @@ if (brandCollectionsEl) {
     }
     if (brand === "Infinix") {
       const el = document.getElementById("infinix-hot-60i");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    if (brand === "Tecno") {
+      const el = document.getElementById("tecno-spark-40-4g");
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
@@ -2580,6 +2590,7 @@ syncStoreConfig();
 (function initButterflyCollection() {
   const BUTTERFLY_MODELS = [
     "iPhone 11",
+    "iPhone 12",
     "iPhone 13",
     "iPhone 13 Pro Max",
     "iPhone 14",
@@ -2601,7 +2612,7 @@ syncStoreConfig();
       price: 599,
       img: "butterfly-3d-hot-pink.jpg",
       fit: "cover",
-      desc: "Bright hot pink matte silicone case with raised 3D floral butterfly accent, white outline frame, and protective raised camera ring. Compatible with iPhone 11, 13 Pro Max, 14, 14 Pro Max, and 15 Pro Max."
+      desc: "Bright hot pink matte silicone case with raised 3D floral butterfly accent, white outline frame, and protective raised camera ring. Compatible with iPhone 11, 12, 13, 13 Pro Max, 14, 14 Pro Max, 15, and 15 Pro Max."
     },
     {
       id: 9102,
@@ -2615,7 +2626,7 @@ syncStoreConfig();
       price: 599,
       img: "butterfly-3d-black.jpg",
       fit: "cover",
-      desc: "Classic black matte silicone case with raised 3D floral butterfly accent, white outline frame, and protective raised camera ring. Compatible with iPhone 11, 13 Pro Max, 14, 14 Pro Max, and 15 Pro Max."
+      desc: "Classic black matte silicone case with raised 3D floral butterfly accent, white outline frame, and protective raised camera ring. Compatible with iPhone 11, 12, 13, 13 Pro Max, 14, 14 Pro Max, 15, and 15 Pro Max."
     },
     {
       id: 9103,
@@ -2629,7 +2640,7 @@ syncStoreConfig();
       price: 599,
       img: "butterfly-3d-burgundy.jpg",
       fit: "cover",
-      desc: "Deep burgundy wine matte silicone case with raised 3D floral butterfly accent, pink outline frame, and protective raised camera ring. Compatible with iPhone 11, 13 Pro Max, 14, 14 Pro Max, and 15 Pro Max."
+      desc: "Deep burgundy wine matte silicone case with raised 3D floral butterfly accent, pink outline frame, and protective raised camera ring. Compatible with iPhone 11, 12, 13, 13 Pro Max, 14, 14 Pro Max, 15, and 15 Pro Max."
     },
     {
       id: 9104,
@@ -2643,7 +2654,7 @@ syncStoreConfig();
       price: 599,
       img: "butterfly-3d-coffee.jpg",
       fit: "cover",
-      desc: "Dark brown coffee matte silicone case with raised 3D floral butterfly accent, white outline frame, and protective raised camera ring. Compatible with iPhone 11, 13 Pro Max, 14, 14 Pro Max, and 15 Pro Max."
+      desc: "Dark brown coffee matte silicone case with raised 3D floral butterfly accent, white outline frame, and protective raised camera ring. Compatible with iPhone 11, 12, 13, 13 Pro Max, 14, 14 Pro Max, 15, and 15 Pro Max."
     }
   ];
 
@@ -2877,5 +2888,134 @@ syncStoreConfig();
     const product = products.find(p => p.id === activeColorId);
     if (!color || !product) return;
     addToCart(product, `Infinix — Infinix Hot 60i (${color.colorName})`);
+  });
+})();
+
+// =======================================
+// Tecno Spark 40 4G Tom & Jerry 3D Case Showcase
+// (Frontend-only addition — uses existing cart, Quick View & catalog IDs 9109–9111)
+// =======================================
+(function initTecnoSpark40Showcase() {
+  const SPARK40_CASES = [
+    {
+      id: 9109,
+      name: "Tecno Spark 40 4G – Tom & Jerry 3D Case (Black)",
+      colorName: "Black",
+      category: "Phone Covers",
+      brand: "Tecno",
+      model: "Tecno Spark 40 4G",
+      style: "Cute Cartoon",
+      price: 599,
+      img: "tecno-spark-40-4g-black.jpg",
+      fit: "cover",
+      badge: "Black",
+      desc: "Premium soft silicone protective phone cover featuring raised 3D Tom & Jerry cartoon characters, stylish detailing and protective camera cutouts, specially designed for Tecno Spark 40 4G."
+    },
+    {
+      id: 9110,
+      name: "Tecno Spark 40 4G – Tom & Jerry 3D Case (Pink)",
+      colorName: "Pink",
+      category: "Phone Covers",
+      brand: "Tecno",
+      model: "Tecno Spark 40 4G",
+      style: "Cute Cartoon",
+      price: 599,
+      img: "tecno-spark-40-4g-pink.jpg",
+      fit: "cover",
+      badge: "Pink",
+      desc: "Premium soft silicone protective phone cover featuring raised 3D Tom & Jerry cartoon characters, stylish detailing and protective camera cutouts, specially designed for Tecno Spark 40 4G."
+    },
+    {
+      id: 9111,
+      name: "Tecno Spark 40 4G – Tom & Jerry 3D Case (Brown / Coffee)",
+      colorName: "Brown / Coffee",
+      category: "Phone Covers",
+      brand: "Tecno",
+      model: "Tecno Spark 40 4G",
+      style: "Cute Cartoon",
+      price: 599,
+      img: "tecno-spark-40-4g-coffee.jpg",
+      fit: "cover",
+      badge: "Brown / Coffee",
+      desc: "Premium soft silicone protective phone cover featuring raised 3D Tom & Jerry cartoon characters, stylish detailing and protective camera cutouts, specially designed for Tecno Spark 40 4G."
+    }
+  ];
+
+  SPARK40_CASES.forEach(item => {
+    if (!products.some(p => p.id === item.id)) {
+      products.push(item);
+    }
+  });
+
+  const mainImage = document.getElementById("spark40MainImage");
+  const selectedTitle = document.getElementById("spark40SelectedTitle");
+  const selectedColorName = document.getElementById("spark40SelectedColorName");
+  const swatchesWrap = document.getElementById("spark40Swatches");
+  const thumbsWrap = document.getElementById("spark40Thumbs");
+  const quickViewBtn = document.getElementById("spark40QuickViewBtn");
+  const addBtn = document.getElementById("spark40AddToCartBtn");
+  if (!mainImage || !addBtn) return;
+
+  let activeColorId = 9109;
+
+  function selectSpark40Color(id, showImage = true) {
+    const color = SPARK40_CASES.find(c => c.id === Number(id));
+    if (!color) return;
+    activeColorId = color.id;
+    if (showImage) {
+      mainImage.src = color.img;
+      mainImage.alt = color.name;
+    }
+    if (selectedTitle) selectedTitle.textContent = color.name;
+    if (selectedColorName) selectedColorName.textContent = color.colorName;
+    if (swatchesWrap) {
+      swatchesWrap.querySelectorAll(".bf-swatch").forEach(btn => {
+        const isActive = Number(btn.dataset.spark40Color) === color.id;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+    if (thumbsWrap) {
+      thumbsWrap.querySelectorAll(".butterfly-thumb").forEach(btn => {
+        btn.classList.toggle("active", showImage && Number(btn.dataset.spark40View) === color.id);
+      });
+    }
+  }
+
+  if (swatchesWrap) {
+    swatchesWrap.addEventListener("click", e => {
+      const btn = e.target.closest("[data-spark40-color]");
+      if (!btn) return;
+      selectSpark40Color(btn.dataset.spark40Color, true);
+    });
+  }
+
+  if (thumbsWrap) {
+    thumbsWrap.addEventListener("click", e => {
+      const btn = e.target.closest("[data-spark40-view]");
+      if (!btn) return;
+      const view = btn.dataset.spark40View;
+      if (view === "group") {
+        mainImage.src = "tecno-spark-40-4g-group.jpg";
+        mainImage.alt = "Tecno Spark 40 4G Tom and Jerry 3D cases in Black, Pink, and Brown / Coffee";
+        thumbsWrap.querySelectorAll(".butterfly-thumb").forEach(t => {
+          t.classList.toggle("active", t.dataset.spark40View === "group");
+        });
+        return;
+      }
+      selectSpark40Color(view, true);
+    });
+  }
+
+  if (quickViewBtn) {
+    quickViewBtn.addEventListener("click", () => {
+      openModal(activeColorId);
+    });
+  }
+
+  addBtn.addEventListener("click", () => {
+    const color = SPARK40_CASES.find(c => c.id === activeColorId);
+    if (!color) return;
+    addToCart(color, `Tecno — Tecno Spark 40 4G (${color.colorName})`);
   });
 })();
