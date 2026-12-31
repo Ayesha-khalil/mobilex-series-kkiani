@@ -1426,11 +1426,17 @@ const audioProducts = [
   { id: 204, name: "Classic White Wireless Pods", category: "Earbuds", price: 4299, img: "earbuds-pods.jpg", fit: "cover", badge: "Lightweight", desc: "Half-in-ear wireless pods for comfortable all-day calls, music, and podcasts.", tags: "earbuds in-ear pods airpods wireless light white" },
   { id: 205, name: "Everyday AirPods Edition", category: "Earbuds", price: 4999, img: "dj-apple-airpods.webp", fit: "cutout", badge: "Wireless", desc: "Clean wireless stem earbuds delivering balanced stereo sound and long standby.", tags: "earbuds in-ear airpods wireless charging case" },
 
-  // Handsfree & Neckbands (4 items)
-  { id: 301, name: "Classic 3.5mm Wired Handsfree", category: "Handsfree", price: 999, img: "handsfree-1.jpg", fit: "cover", badge: "3.5mm Jack", desc: "Clear inline microphone, balanced vocals, and tangle-resistant daily cable.", tags: "handsfree handfree wired 3.5mm earphone in-ear mic" },
-  { id: 302, name: "Type-C DAC Wired Handsfree", category: "Handsfree", price: 1699, img: "handsfree-1.jpg", fit: "cover", badge: "Type-C", desc: "Built-in digital audio chip for Samsung, Xiaomi & USB-C smartphones with strong bass.", tags: "handsfree handfree type-c usb-c wired earphone in-ear" },
-  { id: 303, name: "Lightning Wired Handsfree", category: "Handsfree", price: 1899, img: "handsfree-1.jpg", fit: "cover", badge: "iPhone", desc: "Direct Lightning plug wired earphones with volume buttons and crisp call mic.", tags: "handsfree handfree lightning iphone wired in-ear" },
-  { id: 304, name: "Flex Magnetic Wireless Neckband", category: "Handsfree", price: 3499, img: "dj-beats-flex-wireless-earphones.webp", fit: "cutout", badge: "Wireless", desc: "Flexible everyday neckband earphones with magnetic snap buds and 12h+ playback.", tags: "handsfree handfree neckband beats flex wireless earphones in-ear" }
+  // Mobile Adapters (5 items)
+  { id: 301, name: "20W PD Type-C Wall Adapter", category: "Mobile Adapters", price: 1899, img: "adapter-type-c-20w.svg", fit: "cutout", badge: "Type-C", desc: "Compact 20W Power Delivery Type-C wall adapter with built-in surge and temperature protection.", tags: "mobile adapter type-c pd 20w fast charger wall adapter" },
+  { id: 302, name: "18W Quick Charge USB-A Adapter", category: "Mobile Adapters", price: 1499, img: "adapter-usb-a-18w.svg", fit: "cutout", badge: "USB-A", desc: "Reliable 18W USB-A quick charging adapter compatible with everyday USB-A charging leads.", tags: "mobile adapter usb-a 18w quick charge wall charger" },
+  { id: 303, name: "33W GaN Fast Charging Adapter", category: "Mobile Adapters", price: 2799, img: "adapter-fast-gan-33w.svg", fit: "cutout", badge: "Fast Charge", desc: "High-efficiency 33W GaN fast charging adapter with Type-C and USB-A ports for rapid power.", tags: "mobile adapter fast charging 33w gan dual port type-c usb-a" },
+  { id: 304, name: "Samsung 25W Super Fast Adapter", category: "Mobile Adapters", price: 2499, img: "adapter-samsung-25w.svg", fit: "cutout", badge: "Samsung", desc: "25W USB-C Super Fast Charging adapter tuned for Samsung Galaxy S-series and A-series phones.", tags: "mobile adapter samsung 25w super fast charging type-c galaxy" },
+  { id: 305, name: "Universal Dual-Port Mobile Adapter", category: "Mobile Adapters", price: 1999, img: "adapter-universal-dual.svg", fit: "cutout", badge: "Universal", desc: "Universal dual-port travel adapter featuring both Type-C and USB-A outputs for two devices.", tags: "mobile adapter universal dual port type-c usb-a travel charger" },
+
+  // Type-C Charging Leads (3 items — Type-C ONLY)
+  { id: 401, name: "USB-A to Type-C Charging Lead (1m)", category: "Type-C Charging Leads", price: 699, img: "lead-usb-a-to-type-c.svg", fit: "cutout", badge: "USB-A to C", desc: "Durable 1-meter USB-A to Type-C charging and data sync lead with reinforced strain relief.", tags: "type-c charging lead cable usb-a to type-c fast charge" },
+  { id: 402, name: "Type-C to Type-C PD Lead (1.2m)", category: "Type-C Charging Leads", price: 1099, img: "lead-type-c-to-type-c.svg", fit: "cutout", badge: "Type-C to C", desc: "High-speed 60W Power Delivery Type-C to Type-C charging lead for modern Android and iPhone 15/16.", tags: "type-c charging lead cable type-c to type-c pd fast charge" },
+  { id: 403, name: "Braided Fast Charging Type-C Lead", category: "Type-C Charging Leads", price: 1299, img: "lead-fast-type-c-braided.svg", fit: "cutout", badge: "Fast Type-C", desc: "Gold-braided tangle-free fast charging Type-C to Type-C lead built for heavy daily bending.", tags: "type-c charging lead cable fast charging braided type-c" }
 ];
 
 const products = [...coverProducts, ...audioProducts];
@@ -1440,7 +1446,7 @@ let cart = JSON.parse(localStorage.getItem("mobilex-cart") || "[]").filter(item 
   products.some(p => p.id === item.id)
 );
 
-// Audio/Handsfree Shop state
+// Accessories Shop state
 let activeAudioCategory = "AllAudio";
 
 // Phone Covers Gallery state
@@ -1476,10 +1482,13 @@ const coversLoadMoreWrap = document.getElementById("coversLoadMoreWrap");
 const loadMoreCoversBtn = document.getElementById("loadMoreCoversBtn");
 const showAllCoversBtn = document.getElementById("showAllCoversBtn");
 
-// Audio/Handsfree Store Elements
+// Accessories Store Elements
 const grid = document.getElementById("productGrid");
 const resultCount = document.getElementById("resultCount");
 const searchInput = document.getElementById("searchInput");
+const shopMinPriceInput = document.getElementById("shopMinPrice");
+const shopMaxPriceInput = document.getElementById("shopMaxPrice");
+const resetShopPriceBtn = document.getElementById("resetShopPrice");
 
 // Cart drawer views
 const overlay = document.getElementById("cartOverlay");
@@ -1597,26 +1606,31 @@ function renderModelChips() {
   syncQuickModelSelect();
 }
 
-/** Build a product card for either a model-specific phone cover or an earbuds/handsfree product. */
+/** Build a product card for either a model-specific phone cover or an accessory product. */
 function renderProductCard(p) {
-  const isCover = p.category === "Phone Covers";
+  const isCover = p.category === "Phone Covers" || p.category === "Mobile Covers";
+  const effectivePrice = p.salePrice && Number(p.salePrice) > 0 && Number(p.salePrice) < Number(p.price)
+    ? Number(p.salePrice)
+    : Number(p.price);
+  const hasSale = effectivePrice < Number(p.price);
   const compatMarkup = isCover
-    ? `<div class="product-compat-row"><span class="compat-brand-pill">${p.brand}</span><span class="compat-model-pill">${p.model}</span></div><p class="product-style-line">${p.style} Cover</p>`
+    ? `<div class="product-compat-row">${p.brand ? `<span class="compat-brand-pill">${p.brand}</span>` : ""}${p.model ? `<span class="compat-model-pill">${p.model}</span>` : ""}</div>${p.style ? `<p class="product-style-line">${p.style} Cover</p>` : ""}`
     : `<p class="product-category">${p.category}</p>`;
 
   return `
     <article class="product-card">
       <div class="product-photo ${p.fit === "cutout" ? "cutout" : ""}" data-preview="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">
         ${p.badge ? `<span class="badge-tag">${p.badge}</span>` : ""}
-        <img src="${p.img}" alt="${isCover ? `${p.model} ${p.name}` : p.name}" loading="lazy">
+        <img src="${p.img}" alt="${isCover && p.model ? `${p.model} ${p.name}` : p.name}" loading="lazy">
         <span class="zoom-hint" aria-hidden="true">⤢</span>
       </div>
       ${compatMarkup}
       <h3>${p.name}</h3>
-      <p class="product-desc">${p.desc}</p>
+      <p class="product-desc">${p.desc || ""}</p>
       <div class="product-bottom">
         <div class="price-group">
-          <span class="price">${money(p.price)}</span>
+          <span class="price">${money(effectivePrice)}</span>
+          ${hasSale ? `<del class="price-old">${money(p.price)}</del>` : ""}
         </div>
         <div class="card-actions">
           <button class="quick-view-btn" type="button" data-preview="${p.id}">Quick View</button>
@@ -1635,10 +1649,12 @@ function matchesPriceRange(price, rangeKey) {
   return true;
 }
 
-/** Order unfiltered showcase covers so flagship photos and all 9 brands appear first. */
+/** Order unfiltered showcase covers so newly added admin covers, flagship photos, and all brands appear first. */
 function getShowcaseOrderedCovers(list) {
-  const realPhotos = list.filter(p => p.img.endsWith(".jpg"));
-  const rest = list.filter(p => !p.img.endsWith(".jpg"));
+  const adminAdded = list.filter(p => p.isAdminAdded || Number(p.id) > 1000000000);
+  const builtIn = list.filter(p => !p.isAdminAdded && Number(p.id) <= 1000000000);
+  const realPhotos = builtIn.filter(p => p.img.endsWith(".jpg"));
+  const rest = builtIn.filter(p => !p.img.endsWith(".jpg"));
   const interleaved = [];
   const byBrand = brandCatalog.map(b => rest.filter(p => p.brand === b.brand));
   const maxLen = Math.max(0, ...byBrand.map(a => a.length));
@@ -1647,7 +1663,9 @@ function getShowcaseOrderedCovers(list) {
       if (arr[i]) interleaved.push(arr[i]);
     });
   }
-  return [...realPhotos, ...interleaved];
+  const knownBrands = new Set(brandCatalog.map(b => b.brand));
+  const otherCovers = rest.filter(p => !knownBrands.has(p.brand));
+  return [...adminAdded, ...realPhotos, ...interleaved, ...otherCovers];
 }
 
 function renderCoversGallery() {
@@ -1700,18 +1718,25 @@ function setAudioCategory(cat) {
 
 function renderAudioProducts() {
   const term = searchInput.value.toLowerCase().trim();
+  const minVal = shopMinPriceInput && shopMinPriceInput.value !== "" ? Number(shopMinPriceInput.value) : null;
+  const maxVal = shopMaxPriceInput && shopMaxPriceInput.value !== "" ? Number(shopMaxPriceInput.value) : null;
+  const hasPriceFilter = minVal !== null || maxVal !== null;
+  if (resetShopPriceBtn) resetShopPriceBtn.hidden = !hasPriceFilter;
+
   const shown = audioProducts.filter(p => {
     const matchCategory = activeAudioCategory === "AllAudio" || p.category === activeAudioCategory;
+    const matchMin = minVal === null || p.price >= minVal;
+    const matchMax = maxVal === null || p.price <= maxVal;
     const hay = `${p.name} ${p.category} ${p.desc} ${p.tags}`.toLowerCase();
-    return matchCategory && (!term || hay.includes(term));
+    return matchCategory && matchMin && matchMax && (!term || hay.includes(term));
   });
 
-  const label = activeAudioCategory === "AllAudio" ? "Earbuds & Handsfree" : activeAudioCategory;
+  const label = activeAudioCategory === "AllAudio" ? "Earbuds, Mobile Adapters & Type-C Charging Leads" : activeAudioCategory;
   resultCount.textContent = `Showing ${shown.length} ${shown.length === 1 ? "product" : "products"} in ${label}`;
 
   grid.innerHTML = shown.length
     ? shown.map(renderProductCard).join("")
-    : `<p class="empty-state">No products matched your search. Try "earbuds", "TWS", "ANC", or "handsfree".</p>`;
+    : `<p class="empty-state">No products matched your filters. Try adjusting the price range or search term.</p>`;
 }
 
 function selectCoverBrand(brand, model = "All") {
@@ -2014,13 +2039,53 @@ showAllCoversBtn.addEventListener("click", () => {
   renderCoversGallery();
 });
 
-// Audio & Handsfree Filters & Search
+// Earbuds, Adapters & Type-C Leads Filters & Search
 document.getElementById("filters").addEventListener("click", e => {
   const btn = e.target.closest("[data-category]");
   if (btn) setAudioCategory(btn.dataset.category);
 });
 
 searchInput.addEventListener("input", renderAudioProducts);
+
+const shopPriceChipsEl = document.getElementById("shopPriceChips");
+if (shopPriceChipsEl) {
+  shopPriceChipsEl.addEventListener("click", e => {
+    const chip = e.target.closest("[data-shop-price]");
+    if (!chip) return;
+    shopPriceChipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
+    const range = chip.dataset.shopPrice;
+    if (range === "All") {
+      if (shopMinPriceInput) shopMinPriceInput.value = "";
+      if (shopMaxPriceInput) shopMaxPriceInput.value = "";
+    } else {
+      const [lo, hi] = range.split("-");
+      if (shopMinPriceInput) shopMinPriceInput.value = lo;
+      if (shopMaxPriceInput) shopMaxPriceInput.value = Number(hi) >= 999999 ? "" : hi;
+    }
+    renderAudioProducts();
+  });
+}
+
+[shopMinPriceInput, shopMaxPriceInput].forEach(inp => {
+  if (!inp) return;
+  inp.addEventListener("input", () => {
+    if (shopPriceChipsEl) {
+      shopPriceChipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.shopPrice === "All" && !shopMinPriceInput.value && !shopMaxPriceInput.value));
+    }
+    renderAudioProducts();
+  });
+});
+
+if (resetShopPriceBtn) {
+  resetShopPriceBtn.addEventListener("click", () => {
+    if (shopMinPriceInput) shopMinPriceInput.value = "";
+    if (shopMaxPriceInput) shopMaxPriceInput.value = "";
+    if (shopPriceChipsEl) {
+      shopPriceChipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.shopPrice === "All"));
+    }
+    renderAudioProducts();
+  });
+}
 
 document.querySelectorAll("[data-jump-category]").forEach(el => {
   el.addEventListener("click", () => {
@@ -2268,188 +2333,357 @@ renderModelChips();
 renderCoversGallery();
 renderAudioProducts();
 
-// =======================================
-// Customize Your Phone Cover Feature
-// =======================================
-const CC_ALLOWED_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
-const CC_MAX_BYTES = 5 * 1024 * 1024;
-let ccMainFileMeta = null;
-let ccRefFileMeta = null;
+/** Sync admin-managed products, categories, and homepage content from /api/store-config. */
+async function syncStoreConfig() {
+  try {
+    const res = await fetch("/api/store-config", { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json().catch(() => null);
+    if (!data || !data.ok) return;
 
-function bindCustomUpload(inputId, previewId, imgId, nameId, removeBtnId, onUpdate) {
-  const inputEl = document.getElementById(inputId);
-  const previewEl = document.getElementById(previewId);
-  const imgEl = document.getElementById(imgId);
-  const nameEl = document.getElementById(nameId);
-  const removeBtn = document.getElementById(removeBtnId);
-  const errEl = document.getElementById("ccError");
-  if (!inputEl || !previewEl || !imgEl || !nameEl || !removeBtn) return;
+    const deletedIds = new Set((data.products?.deleted || []).map(Number));
+    const updatedMap = data.products?.updated || {};
+    const addedList = Array.isArray(data.products?.added) ? data.products.added : [];
 
-  const clearFile = () => {
-    inputEl.value = "";
-    imgEl.src = "";
-    nameEl.textContent = "";
-    previewEl.hidden = true;
-    onUpdate(null);
-  };
-
-  inputEl.addEventListener("change", () => {
-    const file = inputEl.files && inputEl.files[0];
-    if (!file) {
-      clearFile();
-      return;
-    }
-    if (!CC_ALLOWED_TYPES.includes(file.type.toLowerCase())) {
-      errEl.textContent = "Please upload a valid JPG, JPEG, PNG, or WebP image.";
-      errEl.hidden = false;
-      clearFile();
-      return;
-    }
-    if (file.size > CC_MAX_BYTES) {
-      errEl.textContent = "Image file must be 5 MB or smaller.";
-      errEl.hidden = false;
-      clearFile();
-      return;
-    }
-    errEl.hidden = true;
-    const reader = new FileReader();
-    reader.onload = () => {
-      imgEl.src = String(reader.result);
-      nameEl.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
-      previewEl.hidden = false;
-      onUpdate({ name: file.name, type: file.type, size: file.size });
-    };
-    reader.readAsDataURL(file);
-  });
-
-  removeBtn.addEventListener("click", clearFile);
-
-  const dropzone = inputEl.closest(".upload-dropzone");
-  if (dropzone) {
-    ["dragenter", "dragover"].forEach(evt => {
-      dropzone.addEventListener(evt, e => {
-        e.preventDefault();
-        dropzone.classList.add("dragover");
-      });
-    });
-    ["dragleave", "drop"].forEach(evt => {
-      dropzone.addEventListener(evt, e => {
-        e.preventDefault();
-        dropzone.classList.remove("dragover");
-      });
-    });
-    dropzone.addEventListener("drop", e => {
-      const files = e.dataTransfer && e.dataTransfer.files;
-      if (files && files.length) {
-        inputEl.files = files;
-        inputEl.dispatchEvent(new Event("change"));
+    // Apply updates & deletions to coverProducts and audioProducts
+    const applyOverrides = arr => {
+      const next = [];
+      for (const item of arr) {
+        if (deletedIds.has(item.id)) continue;
+        const ov = updatedMap[item.id] ? { ...item, ...updatedMap[item.id] } : item;
+        if (ov.available === false) continue;
+        next.push(ov);
       }
-    });
+      return next;
+    };
+
+    const nextCovers = applyOverrides(coverProducts);
+    const nextAudio = applyOverrides(audioProducts);
+
+    for (const item of addedList) {
+      if (item.available === false || item.status === "inactive") continue;
+      if (item.category === "Phone Covers" || item.category === "Mobile Covers") nextCovers.unshift(item);
+      else nextAudio.unshift(item);
+    }
+
+    coverProducts.length = 0;
+    coverProducts.push(...nextCovers);
+    audioProducts.length = 0;
+    audioProducts.push(...nextAudio);
+    products.length = 0;
+    products.push(...coverProducts, ...audioProducts);
+
+    // Sync custom categories into #categories & #filters
+    const addedCats = Array.isArray(data.categories?.added) ? data.categories.added : [];
+    const deletedCats = new Set(data.categories?.deleted || []);
+    const updatedCats = data.categories?.updated || {};
+
+    const catGrid = document.querySelector(".category-cards");
+    const filterWrap = document.getElementById("filters");
+    if (catGrid) {
+      catGrid.querySelectorAll("[data-jump-category]").forEach(btn => {
+        const key = btn.dataset.jumpCategory;
+        if (deletedCats.has(key)) {
+          btn.remove();
+          return;
+        }
+        const ov = updatedCats[key];
+        if (ov) {
+          const img = btn.querySelector("img");
+          const strong = btn.querySelector("strong");
+          const small = btn.querySelector("small");
+          if (ov.img && img) img.src = ov.img;
+          if (ov.name && strong) strong.textContent = ov.name;
+          if (ov.desc && small) small.textContent = ov.desc;
+        }
+      });
+
+      for (const c of addedCats) {
+        if (deletedCats.has(c.name) || deletedCats.has(c.id)) continue;
+        if (!catGrid.querySelector(`[data-jump-category="${c.name}"]`)) {
+          const btn = document.createElement("button");
+          btn.className = "cat-card";
+          btn.type = "button";
+          btn.dataset.jumpCategory = c.name;
+          btn.innerHTML = `<img src="${c.img || "earbuds-anc.jpg"}" alt="${c.name}"><div><strong>${c.name}</strong><small>${c.desc || "Explore collection"}</small></div>`;
+          btn.addEventListener("click", () => {
+            setAudioCategory(c.name);
+            document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+          });
+          catGrid.appendChild(btn);
+        }
+        if (filterWrap && !filterWrap.querySelector(`[data-category="${c.name}"]`)) {
+          const fbtn = document.createElement("button");
+          fbtn.className = "filter";
+          fbtn.dataset.category = c.name;
+          fbtn.textContent = c.name;
+          filterWrap.insertBefore(fbtn, filterWrap.lastElementChild);
+        }
+      }
+    }
+
+    // Apply homepage text/banner overrides if set in Admin
+    const hp = data.homepage || {};
+    if (hp.heroTitle) {
+      const h1 = document.querySelector(".hero-copy h1");
+      if (h1) h1.textContent = hp.heroTitle;
+    }
+    if (hp.heroDescription) {
+      const desc = document.querySelector(".hero-description");
+      if (desc) desc.textContent = hp.heroDescription;
+    }
+    if (hp.heroImage) {
+      const heroImg = document.querySelector(".hero-photo-frame img");
+      if (heroImg) heroImg.src = hp.heroImage;
+    }
+    if (hp.bannerTitle) {
+      const bh2 = document.querySelector(".feature-banner h2");
+      if (bh2) bh2.textContent = hp.bannerTitle;
+    }
+    if (hp.bannerDescription) {
+      const bp = document.querySelector(".feature-banner .banner-copy p:not(.eyebrow)");
+      if (bp) bp.textContent = hp.bannerDescription;
+    }
+    if (hp.bannerImage) {
+      const bImg = document.querySelector(".banner-photo img");
+      if (bImg) bImg.src = hp.bannerImage;
+    }
+
+    renderBrandCollections();
+    renderBrandChips();
+    renderModelChips();
+    renderCoversGallery();
+    renderAudioProducts();
+  } catch {
+    // Storefront works normally with built-in catalog if config API is unreachable
   }
 }
 
-bindCustomUpload("ccMainImage", "ccMainPreview", "ccMainPreviewImg", "ccMainPreviewName", "ccRemoveMainBtn", meta => { ccMainFileMeta = meta; });
-bindCustomUpload("ccRefImage", "ccRefPreview", "ccRefPreviewImg", "ccRefPreviewName", "ccRemoveRefBtn", meta => { ccRefFileMeta = meta; });
+syncStoreConfig();
 
-const customizeFormEl = document.getElementById("customizeForm");
-if (customizeFormEl) {
-  customizeFormEl.addEventListener("submit", async e => {
-    e.preventDefault();
-    const errEl = document.getElementById("ccError");
-    const resultEl = document.getElementById("ccResult");
-    const resultTitleEl = document.getElementById("ccResultTitle");
-    const resultTextEl = document.getElementById("ccResultText");
-    const waBtnEl = document.getElementById("ccWaBtn");
-    const submitBtn = document.getElementById("ccSubmitBtn");
+// =======================================
+// 3D Butterfly iPhone Cases Collection
+// (Frontend-only addition — uses existing cart & Quick View modal)
+// =======================================
+(function initButterflyCollection() {
+  const BUTTERFLY_MODELS = [
+    "iPhone 11",
+    "iPhone 13 Pro Max",
+    "iPhone 14",
+    "iPhone 14 Pro Max",
+    "iPhone 15 Pro Max"
+  ];
 
-    const name = document.getElementById("ccName").value.trim();
-    const phone = document.getElementById("ccPhone").value.trim();
-    const brand = document.getElementById("ccBrand").value.trim();
-    const model = document.getElementById("ccModel").value.trim();
-    const designType = document.getElementById("ccDesignType").value.trim();
-    const colors = document.getElementById("ccColors").value.trim();
-    const customText = document.getElementById("ccText").value.trim();
-    const instructions = document.getElementById("ccInstructions").value.trim();
+  const BUTTERFLY_CASES = [
+    {
+      id: 9101,
+      name: "3D Butterfly iPhone Case — Hot Pink",
+      colorName: "Hot Pink",
+      hex: "#e93c74",
+      category: "Phone Covers",
+      brand: "Apple iPhone",
+      model: BUTTERFLY_MODELS.join(", "),
+      style: "3D Printed",
+      price: 599,
+      img: "butterfly-3d-hot-pink.jpg",
+      fit: "cover",
+      desc: "Bright hot pink matte silicone case with raised 3D floral butterfly accent, white outline frame, and protective raised camera ring. Compatible with iPhone 11, 13 Pro Max, 14, 14 Pro Max, and 15 Pro Max."
+    },
+    {
+      id: 9102,
+      name: "3D Butterfly iPhone Case — Black",
+      colorName: "Black",
+      hex: "#1c1c1e",
+      category: "Phone Covers",
+      brand: "Apple iPhone",
+      model: BUTTERFLY_MODELS.join(", "),
+      style: "3D Printed",
+      price: 599,
+      img: "butterfly-3d-black.jpg",
+      fit: "cover",
+      desc: "Classic black matte silicone case with raised 3D floral butterfly accent, white outline frame, and protective raised camera ring. Compatible with iPhone 11, 13 Pro Max, 14, 14 Pro Max, and 15 Pro Max."
+    },
+    {
+      id: 9103,
+      name: "3D Butterfly iPhone Case — Burgundy",
+      colorName: "Burgundy",
+      hex: "#6d2538",
+      category: "Phone Covers",
+      brand: "Apple iPhone",
+      model: BUTTERFLY_MODELS.join(", "),
+      style: "3D Printed",
+      price: 599,
+      img: "butterfly-3d-burgundy.jpg",
+      fit: "cover",
+      desc: "Deep burgundy wine matte silicone case with raised 3D floral butterfly accent, pink outline frame, and protective raised camera ring. Compatible with iPhone 11, 13 Pro Max, 14, 14 Pro Max, and 15 Pro Max."
+    },
+    {
+      id: 9104,
+      name: "3D Butterfly iPhone Case — Dark Brown / Coffee",
+      colorName: "Dark Brown / Coffee",
+      hex: "#5a4d42",
+      category: "Phone Covers",
+      brand: "Apple iPhone",
+      model: BUTTERFLY_MODELS.join(", "),
+      style: "3D Printed",
+      price: 599,
+      img: "butterfly-3d-coffee.jpg",
+      fit: "cover",
+      desc: "Dark brown coffee matte silicone case with raised 3D floral butterfly accent, white outline frame, and protective raised camera ring. Compatible with iPhone 11, 13 Pro Max, 14, 14 Pro Max, and 15 Pro Max."
+    }
+  ];
 
-    if (!name || !phone || !brand || !model || !designType || !ccMainFileMeta) {
-      errEl.textContent = "Please fill in all required fields and upload your main picture.";
-      errEl.hidden = false;
-      resultEl.hidden = true;
+  // Register in existing products array so cart thumbnails & Quick View modal work seamlessly
+  BUTTERFLY_CASES.forEach(item => {
+    if (!products.some(p => p.id === item.id)) {
+      products.push(item);
+    }
+  });
+
+  const mainImage = document.getElementById("butterflyMainImage");
+  const selectedTitle = document.getElementById("butterflySelectedTitle");
+  const selectedColorName = document.getElementById("butterflySelectedColorName");
+  const selectedModelName = document.getElementById("butterflySelectedModelName");
+  const swatchesWrap = document.getElementById("butterflySwatches");
+  const thumbsWrap = document.getElementById("butterflyThumbs");
+  const modelsWrap = document.getElementById("butterflyModelPills");
+  const addBtn = document.getElementById("butterflyAddToCartBtn");
+  const bfGrid = document.getElementById("butterflyGrid");
+  if (!bfGrid || !mainImage) return;
+
+  let activeCaseId = 9101;
+  let activeModel = "iPhone 13 Pro Max";
+
+  function selectButterflyColor(id, showImage = true) {
+    const item = BUTTERFLY_CASES.find(c => c.id === Number(id));
+    if (!item) return;
+    activeCaseId = item.id;
+    if (showImage) {
+      mainImage.src = item.img;
+      mainImage.alt = item.name;
+    }
+    if (selectedTitle) selectedTitle.textContent = `3D Butterfly iPhone Case — ${item.colorName}`;
+    if (selectedColorName) selectedColorName.textContent = item.colorName;
+    if (swatchesWrap) {
+      swatchesWrap.querySelectorAll(".bf-swatch").forEach(btn => {
+        const isActive = Number(btn.dataset.bfColor) === item.id;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+    if (thumbsWrap) {
+      thumbsWrap.querySelectorAll(".butterfly-thumb").forEach(btn => {
+        btn.classList.toggle("active", showImage && Number(btn.dataset.bfView) === item.id);
+      });
+    }
+  }
+
+  function selectButterflyModel(model) {
+    activeModel = model;
+    if (selectedModelName) selectedModelName.textContent = model;
+    if (modelsWrap) {
+      modelsWrap.querySelectorAll(".bf-model").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.bfModel === model);
+      });
+    }
+  }
+
+  if (swatchesWrap) {
+    swatchesWrap.addEventListener("click", e => {
+      const btn = e.target.closest("[data-bf-color]");
+      if (!btn) return;
+      selectButterflyColor(btn.dataset.bfColor, true);
+    });
+  }
+
+  if (thumbsWrap) {
+    thumbsWrap.addEventListener("click", e => {
+      const btn = e.target.closest("[data-bf-view]");
+      if (!btn) return;
+      const view = btn.dataset.bfView;
+      if (view === "group") {
+        mainImage.src = "butterfly-3d-group.jpg";
+        mainImage.alt = "3D Butterfly iPhone Cases in Hot Pink, Black, Burgundy, and Dark Brown / Coffee";
+        thumbsWrap.querySelectorAll(".butterfly-thumb").forEach(t => {
+          t.classList.toggle("active", t.dataset.bfView === "group");
+        });
+        return;
+      }
+      selectButterflyColor(view, true);
+    });
+  }
+
+  if (modelsWrap) {
+    modelsWrap.addEventListener("click", e => {
+      const btn = e.target.closest("[data-bf-model]");
+      if (!btn) return;
+      selectButterflyModel(btn.dataset.bfModel);
+    });
+  }
+
+  if (addBtn) {
+    addBtn.addEventListener("click", () => {
+      const item = BUTTERFLY_CASES.find(c => c.id === activeCaseId);
+      if (!item) return;
+      addToCart(item, `Apple iPhone — ${activeModel} (${item.colorName})`);
+    });
+  }
+
+  const modelOptionsHtml = BUTTERFLY_MODELS.map(
+    m => `<option value="${m}"${m === activeModel ? " selected" : ""}>${m}</option>`
+  ).join("");
+
+  bfGrid.innerHTML = BUTTERFLY_CASES.map(item => `
+    <article class="bf-card" data-bf-card="${item.id}">
+      <div class="bf-card-media" data-bf-preview="${item.id}" role="button" tabindex="0" aria-label="Quick view ${item.name}">
+        <img src="${item.img}" alt="${item.name}" loading="lazy">
+        <span class="bf-card-badge">
+          <span class="bf-dot" style="background:${item.hex};width:10px;height:10px;border-color:rgba(255,255,255,0.6)"></span>
+          ${item.colorName}
+        </span>
+      </div>
+      <div class="bf-card-body">
+        <h4>3D Butterfly iPhone Case</h4>
+        <div class="bf-card-color-row">
+          <span class="butterfly-label"><strong>${item.colorName}</strong></span>
+          <span class="bf-card-price">${money(item.price)}</span>
+        </div>
+        <select class="bf-card-select" data-bf-select="${item.id}" aria-label="Select iPhone model for ${item.colorName} case">
+          ${modelOptionsHtml}
+        </select>
+        <div class="bf-card-actions">
+          <button type="button" class="bf-card-quick" data-bf-preview="${item.id}">Quick View</button>
+          <button type="button" class="bf-card-add" data-bf-add="${item.id}">Add to Cart</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  bfGrid.addEventListener("click", e => {
+    const addCardBtn = e.target.closest("[data-bf-add]");
+    if (addCardBtn) {
+      const id = Number(addCardBtn.dataset.bfAdd);
+      const item = BUTTERFLY_CASES.find(c => c.id === id);
+      if (!item) return;
+      const selectEl = bfGrid.querySelector(`[data-bf-select="${id}"]`);
+      const model = selectEl ? selectEl.value : activeModel;
+      addToCart(item, `Apple iPhone — ${model} (${item.colorName})`);
       return;
     }
-    errEl.hidden = true;
-
-    const requestId = "MXK-C" + Math.floor(100000 + Math.random() * 900000);
-    const payload = {
-      requestId,
-      createdAt: new Date().toISOString(),
-      name,
-      phone,
-      brand,
-      model,
-      designType,
-      colors,
-      customText,
-      instructions,
-      mainImage: ccMainFileMeta,
-      refImage: ccRefFileMeta
-    };
-
-    const prevText = submitBtn.textContent;
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Submitting request...";
-
-    let apiRes = { ok: false, storageStatus: "not_configured", whatsappStatus: "offline" };
-    try {
-      const res = await fetch("/api/custom-cover-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json().catch(() => ({}));
-      apiRes = { ok: res.ok && Boolean(data.ok), ...data };
-    } catch {
-      apiRes = { ok: false, storageStatus: "not_configured", whatsappStatus: "offline" };
+    const previewEl = e.target.closest("[data-bf-preview]");
+    if (previewEl) {
+      const id = Number(previewEl.dataset.bfPreview);
+      selectButterflyColor(id, true);
+      openModal(id);
     }
-
-    // Save request metadata locally as well
-    const saved = JSON.parse(localStorage.getItem("mobilex-custom-requests") || "[]");
-    saved.push({ ...payload, storageStatus: apiRes.storageStatus, whatsappStatus: apiRes.whatsappStatus });
-    localStorage.setItem("mobilex-custom-requests", JSON.stringify(saved));
-
-    const waLines = [
-      "CUSTOM COVER REQUEST - MOBILEX K&K",
-      "",
-      `Request ID: ${requestId}`,
-      `Customer: ${name}`,
-      `Phone: ${phone}`,
-      `Brand: ${brand}`,
-      `Exact Model: ${model}`,
-      `Design Type: ${designType}`,
-      colors ? `Preferred Colours: ${colors}` : null,
-      customText ? `Custom Text: ${customText}` : null,
-      instructions ? `Instructions: ${instructions}` : null,
-      `Main Photo Selected: ${ccMainFileMeta.name}`,
-      ccRefFileMeta ? `Reference Photo Selected: ${ccRefFileMeta.name}` : null,
-      "",
-      "Price confirmed after design review.",
-      "Delivery: Islamabad / Rawalpindi (Rs. 200)."
-    ].filter(Boolean).join("\n");
-
-    waBtnEl.href = `https://wa.me/${OWNER_WA}?text=${encodeURIComponent(waLines)}`;
-    resultEl.hidden = false;
-
-    if (apiRes.whatsappStatus === "sent") {
-      resultTitleEl.textContent = `Request Saved (${requestId})`;
-      resultTextEl.textContent = "Your customization request details were sent automatically to +923170501579. Please note: persistent cloud image storage is pending configuration, so you may also attach your photo in WhatsApp if needed.";
-      toast(`Customization request ${requestId} sent!`);
-    } else {
-      resultTitleEl.textContent = `Request Saved (${requestId})`;
-      resultTextEl.textContent = "Your request details are saved. Automatic WhatsApp delivery and cloud image storage are not configured yet on Vercel — tap the button below to share your request and photo directly on WhatsApp (+923170501579).";
-      toast(`Request ${requestId} saved — ready for WhatsApp.`);
-    }
-
-    submitBtn.disabled = false;
-    submitBtn.textContent = prevText;
   });
-}
+
+  bfGrid.addEventListener("keydown", e => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const previewEl = e.target.closest("[data-bf-preview]");
+    if (previewEl && previewEl.tagName !== "BUTTON") {
+      e.preventDefault();
+      openModal(Number(previewEl.dataset.bfPreview));
+    }
+  });
+})();

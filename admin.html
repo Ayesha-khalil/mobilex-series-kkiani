@@ -3,77 +3,826 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin — Customer Customization Requests | MobileX K&amp;K</title>
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Portal | MobileX K&amp;K</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --black: #0b0b0b;
+      --black-soft: #16181f;
+      --gold: #c9a44c;
+      --gold-light: #e2c478;
+      --ivory: #f7f5f0;
+      --white: #ffffff;
+      --line: #e4dfd4;
+      --muted: #666157;
+      --danger: #a13a46;
+      --ok: #1f6b47;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'DM Sans', sans-serif; background: #f7f5f0; color: #0b0b0b; }
-    header { background: #0b0b0b; color: #f7f5f0; padding: 22px max(6vw, 20px); border-bottom: 2px solid #c9a44c; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { margin: 0; font: 700 20px 'Space Grotesk', sans-serif; }
-    header span { color: #c9a44c; }
-    main { max-width: 960px; margin: 36px auto; padding: 0 20px; }
-    .card { background: #fff; border: 1px solid #e5e0d5; border-radius: 16px; padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,0.06); margin-bottom: 20px; }
-    input { width: 100%; max-width: 320px; padding: 10px 12px; border: 1px solid #d8d3c8; border-radius: 9px; font: inherit; }
-    button { background: #c9a44c; color: #0b0b0b; border: 1px solid #b5903b; padding: 10px 18px; border-radius: 9px; font-weight: 700; cursor: pointer; margin-left: 8px; }
-    .note { font-size: 13px; color: #666; line-height: 1.6; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-    .req-card { border: 1px solid #e5e0d5; border-radius: 12px; padding: 14px; background: #faf9f6; }
-    .req-card strong { color: #0b0b0b; }
-    .req-id { font-size: 11px; color: #9e7a28; font-weight: 700; }
-    .req-card p { margin: 6px 0; font-size: 12px; color: #444; }
-    a.dl { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: #0b0b0b; background: #c9a44c; padding: 6px 12px; border-radius: 8px; text-decoration: none; }
+    body { margin: 0; font-family: 'DM Sans', sans-serif; background: var(--ivory); color: var(--black); }
+    button, input, select, textarea { font: inherit; }
+    [hidden] { display: none !important; }
+
+    /* Login Screen */
+    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(circle at 80% 20%, rgba(201,164,76,0.16), transparent 45%), #0b0b0b; }
+    .login-card { width: min(420px, 100%); background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid rgba(201,164,76,0.45); box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+    .login-head { background: #0b0b0b; color: #fff; padding: 26px 28px; border-bottom: 2px solid var(--gold); text-align: center; }
+    .login-head h1 { margin: 0 0 6px; font: 700 22px 'Space Grotesk', sans-serif; }
+    .login-head h1 span { color: var(--gold); }
+    .login-head p { margin: 0; font-size: 12px; color: #c8c3b8; }
+    .login-body { padding: 26px 28px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* App Shell */
+    .app-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar { background: var(--black); color: #f7f5f0; padding: 22px 16px; display: flex; flex-direction: column; gap: 18px; border-right: 1px solid rgba(201,164,76,0.3); }
+    .brand-row { display: flex; align-items: center; gap: 10px; font: 700 18px 'Space Grotesk', sans-serif; padding: 4px 8px; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 9px; background: #181a20; border: 1px solid var(--gold); color: var(--gold-light); display: grid; place-items: center; }
+    .brand-row span b { color: var(--gold); }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .nav-btn { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: transparent; color: #cfcac0; border: 0; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .nav-btn:hover { background: rgba(255,255,255,0.06); color: #fff; }
+    .nav-btn.active { background: rgba(201,164,76,0.16); color: var(--gold-light); font-weight: 700; border: 1px solid rgba(201,164,76,0.35); }
+    .sidebar-foot { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #b5b0a6; }
+
+    .main-area { display: flex; flex-direction: column; min-width: 0; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .topbar h2 { margin: 0; font: 700 20px 'Space Grotesk', sans-serif; }
+    .status-pill { font-size: 11px; font-weight: 600; padding: 5px 11px; border-radius: 20px; background: #f2efe7; color: #6b5320; border: 1px solid #dfd3b5; }
+    .status-pill.ok { background: #e8f5ee; color: var(--ok); border-color: #b7dec9; }
+    .content { padding: 24px 28px; max-width: 1220px; width: 100%; }
+
+    /* Cards & Forms */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    .stat-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .stat-card small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+    .stat-card strong { font: 700 26px 'Space Grotesk', sans-serif; color: var(--black); }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 20px; }
+    .panel h3 { margin: 0 0 14px; font: 600 16px 'Space Grotesk', sans-serif; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 11px; font-weight: 700; color: #3a3730; text-transform: uppercase; letter-spacing: 0.04em; }
+    .field input, .field select, .field textarea { padding: 10px 12px; border: 1px solid #d7d1c5; border-radius: 9px; background: #faf9f6; color: var(--black); font-size: 13px; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); background: #fff; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 9px; border: 1px solid transparent; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .btn-gold { background: var(--gold); color: var(--black); border-color: #b5903b; }
+    .btn-gold:hover { background: #d6b25c; }
+    .btn-dark { background: var(--black); color: #fff; }
+    .btn-outline { background: #fff; color: var(--black); border-color: #d7d1c5; }
+    .btn-danger { background: #fdf0f1; color: var(--danger); border-color: #ebc5c9; }
+    .btn-sm { padding: 6px 10px; font-size: 11px; }
+
+    /* Tables & Grids */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .thumb { width: 44px; height: 44px; border-radius: 8px; object-fit: contain; background: #f6f8fb; border: 1px solid var(--line); }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+    .media-card { border: 1px solid var(--line); border-radius: 12px; padding: 10px; background: #faf9f6; display: flex; flex-direction: column; gap: 8px; }
+    .media-card img { width: 100%; height: 140px; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid var(--line); }
+    .media-card small { font-size: 11px; color: var(--muted); word-break: break-all; }
+    .error-msg { color: var(--danger); font-size: 12px; font-weight: 600; margin: 6px 0; }
+    .ok-msg { color: var(--ok); font-size: 12px; font-weight: 600; margin: 6px 0; }
+
+    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--black); color: var(--gold-light); border: 1px solid var(--gold); padding: 11px 18px; border-radius: 10px; font-size: 12px; font-weight: 600; z-index: 60; }
+
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>MobileX <span>K&amp;K</span> — Admin</h1>
-    <a href="index.html" style="color:#c9a44c;text-decoration:none;font-size:13px;font-weight:600;">← Back to Store</a>
-  </header>
-  <main>
-    <div class="card">
-      <h2 style="margin-top:0;font-family:'Space Grotesk',sans-serif;">Customer Customization Requests</h2>
-      <p class="note">Enter your administrator password (`ADMIN_PASSWORD` in Vercel) to access server-side requests.</p>
-      <form id="loginForm">
-        <input id="adminPass" type="password" placeholder="Admin password" required>
-        <button type="submit">Unlock Admin</button>
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="login-head">
+        <h1>MobileX <span>K&amp;K</span> Admin</h1>
+        <p>Authorized Store Administration</p>
+      </div>
+      <form id="loginForm" class="login-body">
+        <div class="field">
+          <label for="loginEmail">Admin Email</label>
+          <input id="loginEmail" type="email" required placeholder="ayeshakhalil880@gmail.com">
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required placeholder="Enter admin password">
+        </div>
+        <p id="loginError" class="error-msg" hidden></p>
+        <button type="submit" class="btn btn-gold" id="loginBtn">Sign In to Dashboard</button>
+        <a href="/" class="btn btn-outline">← Return to Customer Store</a>
       </form>
-      <p id="statusMsg" class="note" style="margin-top:12px;"></p>
     </div>
-    <div id="requestsWrap" class="grid"></div>
-  </main>
-  <script>
-    const form = document.getElementById('loginForm');
-    const statusMsg = document.getElementById('statusMsg');
-    const wrap = document.getElementById('requestsWrap');
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const pw = document.getElementById('adminPass').value.trim();
-      statusMsg.textContent = 'Checking authorization...';
-      try {
-        const res = await fetch('/api/admin-custom-requests', {
-          headers: { Authorization: 'Bearer ' + pw }
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          statusMsg.textContent = data.error || 'Access denied.';
-          wrap.innerHTML = '';
-          return;
-        }
-        statusMsg.textContent = data.note || 'Authorized.';
-        wrap.innerHTML = (data.requests || []).map(r => `
-          <div class="req-card">
-            <div class="req-id">${r.requestId}</div>
-            <strong>${r.name}</strong>
-            <p>${r.phone} · ${r.brand} ${r.model}</p>
-            <p>Design: ${r.designType}</p>
-            ${r.instructions ? `<p>${r.instructions}</p>` : ''}
-            ${r.mainImage?.url ? `<a class="dl" href="${r.mainImage.url}" download>Download Original Photo</a>` : '<p>Photo not stored in cloud yet.</p>'}
+  </section>
+
+  <!-- DASHBOARD SHELL -->
+  <div id="adminShell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand-row">
+        <span class="brand-mark">X</span>
+        <span>MobileX <b>K&amp;K</b></span>
+      </div>
+      <div class="nav-list" id="navList">
+        <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-btn" data-tab="products">Products</button>
+        <button class="nav-btn" data-tab="media">Image &amp; Media</button>
+        <button class="nav-btn" data-tab="categories">Categories</button>
+        <button class="nav-btn" data-tab="homepage">Homepage</button>
+        <button class="nav-btn" data-tab="orders">Orders</button>
+        <button class="nav-btn" data-tab="settings">Admin Settings</button>
+      </div>
+      <div class="sidebar-foot">
+        <span id="signedInEmail"></span>
+        <a href="/" class="btn btn-outline btn-sm" style="background:transparent;color:#e2c478;border-color:rgba(201,164,76,0.4);">View Live Store ↗</a>
+        <button id="logoutBtn" type="button" class="btn btn-danger btn-sm">Logout</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h2 id="pageTitle">Dashboard</h2>
+        <span id="storageBadge" class="status-pill">Checking storage...</span>
+      </header>
+
+      <main class="content">
+        <!-- 1. DASHBOARD -->
+        <section id="tab-dashboard" class="tab-panel">
+          <div class="stats-grid">
+            <div class="stat-card"><small>Total Products</small><strong id="statProducts">0</strong></div>
+            <div class="stat-card"><small>Total Categories</small><strong id="statCategories">0</strong></div>
+            <div class="stat-card"><small>Total Orders</small><strong id="statOrders">0</strong></div>
+            <div class="stat-card"><small>Uploaded Media</small><strong id="statMedia">0</strong></div>
           </div>
-        `).join('');
-      } catch {
-        statusMsg.textContent = 'Could not reach /api/admin-custom-requests (deploy on Vercel with ADMIN_PASSWORD configured).';
+
+          <div class="panel">
+            <h3>Recent Orders</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Order ID</th><th>Customer</th><th>City</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody id="recentOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Website Content Overview</h3>
+            <p id="overviewText" style="font-size:13px;color:var(--muted);margin:0 0 14px;"></p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-gold" data-jump-tab="products">+ Manage Products</button>
+              <button class="btn btn-dark" data-jump-tab="media">Upload Images</button>
+              <button class="btn btn-outline" data-jump-tab="orders">Manage Orders</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PRODUCTS -->
+        <section id="tab-products" class="tab-panel" hidden>
+          <div class="panel">
+            <h3 id="productFormTitle">Add New Product</h3>
+            <form id="productForm">
+              <input type="hidden" id="prodEditId">
+              <div class="grid-2">
+                <div class="field"><label>Product Name *</label><input id="prodName" required placeholder="e.g. Clear MagSafe Cover"></div>
+                <div class="field"><label>Category *</label><select id="prodCategory" required></select></div>
+                <div class="field"><label>Brand (for covers)</label><input id="prodBrand" placeholder="e.g. Samsung Galaxy"></div>
+                <div class="field"><label>Phone Model (for covers)</label><input id="prodModel" placeholder="e.g. Samsung Galaxy S24 Ultra"></div>
+                <div class="field"><label>Price (Rs.) *</label><input id="prodPrice" type="number" min="0" required placeholder="1499"></div>
+                <div class="field"><label>Sale Price (optional)</label><input id="prodSalePrice" type="number" min="0" placeholder="Leave blank if none"></div>
+                <div class="field"><label>Stock Quantity</label><input id="prodStock" type="number" min="0" value="10" placeholder="10"></div>
+                <div class="field"><label>Status / Availability</label><select id="prodAvail"><option value="true">Active (Visible on Storefront)</option><option value="false">Inactive (Hidden)</option></select></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Image URL / Path *</label><input id="prodImg" required placeholder="cover-aesthetic-butterfly.jpg or uploaded URL"></div>
+                <div class="field"><label>Or Upload Product Picture</label><input id="prodImgFile" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml"></div>
+              </div>
+              <div class="field"><label>Description</label><textarea id="prodDesc" rows="2" placeholder="Honest product description..."></textarea></div>
+              <div style="display:flex;gap:10px;">
+                <button type="submit" class="btn btn-gold" id="prodSaveBtn">Save Product</button>
+                <button type="button" class="btn btn-outline" id="prodCancelBtn" hidden>Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+              <h3 style="margin:0;">All Products</h3>
+              <input id="prodSearch" type="search" placeholder="Search products..." style="padding:8px 12px;border:1px solid #d7d1c5;border-radius:8px;min-width:240px;">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="productsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. IMAGE & MEDIA -->
+        <section id="tab-media" class="tab-panel" hidden>
+          <div class="panel">
+            <h3>Upload Images to Persistent Storage</h3>
+            <p style="font-size:12px;color:var(--muted);margin-top:0;">Select one or multiple images (JPG, PNG, WebP, SVG · max 5MB each). Images are stored in Vercel Blob when <code>BLOB_READ_WRITE_TOKEN</code> is configured.</p>
+            <div class="field">
+              <label for="mediaFileInput">Select Image(s)</label>
+              <input id="mediaFileInput" type="file" multiple accept="image/jpeg,image/png,image/webp,image/svg+xml">
+            </div>
+            <div id="mediaPreviewQueue" class="media-grid" style="margin-bottom:14px;"></div>
+            <button id="uploadMediaBtn" type="button" class="btn btn-gold" hidden>Upload Selected Images</button>
+          </div>
+
+          <div class="panel">
+            <h3>Uploaded Media Library</h3>
+            <div id="mediaLibraryGrid" class="media-grid"></div>
+          </div>
+        </section>
+
+        <!-- 4. CATEGORIES -->
+        <section id="tab-categories" class="tab-panel" hidden>
+          <div class="panel">
+            <h3 id="catFormTitle">Create or Edit Category</h3>
+            <form id="catForm">
+              <input type="hidden" id="catEditId">
+              <div class="grid-2">
+                <div class="field"><label>Category Name *</label><input id="catName" required placeholder="e.g. Screen Protectors"></div>
+                <div class="field"><label>Category Image URL / Path</label><input id="catImg" placeholder="earbuds-anc.jpg or uploaded URL"></div>
+              </div>
+              <div class="field"><label>Or Upload Category Image</label><input id="catImgFile" type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml"></div>
+              <div class="field"><label>Description</label><input id="catDesc" placeholder="Short subtitle for category card"></div>
+              <div style="display:flex;gap:10px;">
+                <button type="submit" class="btn btn-gold">Save Category</button>
+                <button type="button" class="btn btn-outline" id="catCancelBtn" hidden>Cancel</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel">
+            <h3>Store Categories</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Image</th><th>Name</th><th>Description</th><th>Actions</th></tr></thead>
+                <tbody id="categoriesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. HOMEPAGE -->
+        <section id="tab-homepage" class="tab-panel" hidden>
+          <div class="panel">
+            <h3>Homepage Content &amp; Banners</h3>
+            <form id="homepageForm">
+              <div class="field"><label>Hero Heading</label><input id="hpHeroTitle" placeholder="Premium Phone Covers & Mobile Accessories in Pakistan"></div>
+              <div class="field"><label>Hero Description</label><textarea id="hpHeroDesc" rows="2"></textarea></div>
+              <div class="grid-2">
+                <div class="field"><label>Hero Banner Image URL</label><input id="hpHeroImg" placeholder="hero-showcase.jpg"></div>
+                <div class="field"><label>Upload New Hero Banner</label><input id="hpHeroFile" type="file" accept="image/jpeg,image/png,image/webp"></div>
+              </div>
+              <div class="field"><label>Feature Banner Heading</label><input id="hpBannerTitle" placeholder="Covers, earbuds & fast chargers in one place."></div>
+              <div class="field"><label>Feature Banner Description</label><textarea id="hpBannerDesc" rows="2"></textarea></div>
+              <div class="grid-2">
+                <div class="field"><label>Feature Banner Image URL</label><input id="hpBannerImg" placeholder="airpods-setup.jpg"></div>
+                <div class="field"><label>Upload New Feature Banner</label><input id="hpBannerFile" type="file" accept="image/jpeg,image/png,image/webp"></div>
+              </div>
+              <button type="submit" class="btn btn-gold">Publish Homepage Changes</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- 6. ORDERS -->
+        <section id="tab-orders" class="tab-panel" hidden>
+          <div class="panel">
+            <h3>Customer Orders</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Order ID</th><th>Customer</th><th>Delivery Address</th><th>Products</th><th>Total</th><th>Status</th></tr></thead>
+                <tbody id="ordersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. SETTINGS -->
+        <section id="tab-settings" class="tab-panel" hidden>
+          <div class="grid-2">
+            <div class="panel">
+              <h3>Admin Profile &amp; Store Settings</h3>
+              <form id="profileForm">
+                <div class="field"><label>Admin Name</label><input id="setAdminName" required></div>
+                <div class="field"><label>Admin Email</label><input id="setAdminEmail" type="email" required></div>
+                <div class="field"><label>WhatsApp Order Number</label><input id="setWa" required></div>
+                <div class="field"><label>Delivery Charge (Rs.)</label><input id="setDelivery" type="number" min="0" required></div>
+                <button type="submit" class="btn btn-gold">Save Settings</button>
+              </form>
+            </div>
+            <div class="panel">
+              <h3>Change Admin Password</h3>
+              <form id="passwordForm">
+                <div class="field"><label>Current Password</label><input id="curPass" type="password" required></div>
+                <div class="field"><label>New Password (min 6 chars)</label><input id="newPass" type="password" minlength="6" required></div>
+                <button type="submit" class="btn btn-dark">Update Password</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+    const DEFAULT_CATEGORIES = [
+      { id: "Phone Covers", name: "Phone Covers", desc: "7 brands · 30 models", img: "cover-aesthetic-butterfly.jpg", core: true },
+      { id: "Earbuds", name: "Earbuds", desc: "TWS, ANC & in-ear wireless pods", img: "earbuds-anc.jpg", core: true },
+      { id: "Mobile Adapters", name: "Mobile Adapters", desc: "Type-C, USB-A, Samsung & Universal", img: "adapter-fast-gan-33w.svg", core: true },
+      { id: "Type-C Charging Leads", name: "Type-C Charging Leads", desc: "USB-A to Type-C & Type-C to Type-C", img: "lead-fast-type-c-braided.svg", core: true }
+    ];
+
+    let state = { baseProducts: [], store: null, persistentStorage: false };
+    let queuedMediaFiles = [];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.hidden = true; }, 2800);
+    }
+
+    async function apiJson(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(opts.headers || {}) },
+        ...opts
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadSingleFile(file, label) {
+      const dataUrl = await fileToDataUrl(file);
+      const data = await apiJson("/api/admin-media", {
+        method: "POST",
+        body: JSON.stringify({ filename: file.name, contentType: file.type, dataUrl, label })
+      });
+      return data.media;
+    }
+
+    function mergedProducts() {
+      const deleted = new Set((state.store?.products?.deleted || []).map(Number));
+      const updated = state.store?.products?.updated || {};
+      const added = state.store?.products?.added || [];
+      const base = state.baseProducts
+        .filter(p => !deleted.has(p.id))
+        .map(p => ({ ...p, available: true, ...(updated[p.id] || {}) }));
+      return [...added, ...base];
+    }
+
+    function mergedCategories() {
+      const deleted = new Set(state.store?.categories?.deleted || []);
+      const updated = state.store?.categories?.updated || {};
+      const added = state.store?.categories?.added || [];
+      const base = DEFAULT_CATEGORIES
+        .filter(c => !deleted.has(c.id) && !deleted.has(c.name))
+        .map(c => ({ ...c, ...(updated[c.id] || {}) }));
+      return [...base, ...added];
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".tab-panel").forEach(p => p.hidden = p.id !== `tab-${tab}`);
+      const activeBtn = document.querySelector(`.nav-btn[data-tab="${tab}"]`);
+      document.getElementById("pageTitle").textContent = activeBtn ? activeBtn.textContent : "Dashboard";
+    }
+
+    function renderAll() {
+      const prods = mergedProducts();
+      const cats = mergedCategories();
+      const orders = state.store?.orders || [];
+      const media = state.store?.media || [];
+
+      const badge = document.getElementById("storageBadge");
+      badge.textContent = state.persistentStorage ? "Persistent Storage: Connected (Vercel Blob)" : "Storage: Memory Fallback (Set BLOB_READ_WRITE_TOKEN)";
+      badge.classList.toggle("ok", state.persistentStorage);
+
+      // Dashboard
+      document.getElementById("statProducts").textContent = prods.length;
+      document.getElementById("statCategories").textContent = cats.length;
+      document.getElementById("statOrders").textContent = orders.length;
+      document.getElementById("statMedia").textContent = media.length;
+      document.getElementById("overviewText").textContent =
+        `Managing ${prods.length} products across ${cats.length} categories. Delivery charge: Rs. ${state.store?.settings?.deliveryCharge ?? 200}.`;
+
+      document.getElementById("recentOrdersBody").innerHTML = orders.slice(0, 5).map(o => `
+        <tr>
+          <td><strong>${o.orderId}</strong></td>
+          <td>${o.customer?.name || ""}</td>
+          <td>${o.customer?.city || ""}</td>
+          <td>Rs. ${Number(o.total || 0).toLocaleString("en-PK")}</td>
+          <td>${o.status || "Pending"}</td>
+          <td>${o.orderDate || ""}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" style="color:var(--muted);">No orders recorded yet.</td></tr>`;
+
+      // Category dropdown in product form
+      document.getElementById("prodCategory").innerHTML = cats.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
+
+      // Products Table
+      const q = (document.getElementById("prodSearch").value || "").toLowerCase().trim();
+      const filtered = prods.filter(p => !q || `${p.name} ${p.category} ${p.brand || ""} ${p.model || ""}`.toLowerCase().includes(q));
+      document.getElementById("productsBody").innerHTML = filtered.slice(0, 120).map(p => `
+        <tr>
+          <td><img class="thumb" src="${p.img || "earbuds-anc.jpg"}" alt=""></td>
+          <td><strong>${p.name}</strong>${p.model ? `<br><small style="color:var(--muted);">${p.brand || ""} ${p.model}</small>` : ""}</td>
+          <td>${p.category}</td>
+          <td>Rs. ${Number(p.price || 0).toLocaleString("en-PK")}</td>
+          <td>${p.available === false ? "Hidden" : "Available"}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-outline btn-sm" onclick="editProduct(${p.id})">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+
+      // Media Library
+      document.getElementById("mediaLibraryGrid").innerHTML = media.map(m => `
+        <div class="media-card">
+          <img src="${m.url}" alt="${m.name}">
+          <strong style="font-size:12px;">${m.name}</strong>
+          <small>${m.url}</small>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText('${m.url}');showToast('URL copied!')">Copy URL</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteMedia('${m.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("") || `<p style="font-size:13px;color:var(--muted);">No uploaded media yet.</p>`;
+
+      // Categories Table
+      document.getElementById("categoriesBody").innerHTML = cats.map(c => `
+        <tr>
+          <td><img class="thumb" src="${c.img || "earbuds-anc.jpg"}" alt=""></td>
+          <td><strong>${c.name}</strong></td>
+          <td>${c.desc || ""}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-outline btn-sm" onclick="editCategory('${c.id}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteCategory('${c.id}')">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+
+      // Homepage Form
+      const hp = state.store?.homepage || {};
+      document.getElementById("hpHeroTitle").value = hp.heroTitle || "";
+      document.getElementById("hpHeroDesc").value = hp.heroDescription || "";
+      document.getElementById("hpHeroImg").value = hp.heroImage || "";
+      document.getElementById("hpBannerTitle").value = hp.bannerTitle || "";
+      document.getElementById("hpBannerDesc").value = hp.bannerDescription || "";
+      document.getElementById("hpBannerImg").value = hp.bannerImage || "";
+
+      // Orders Table
+      document.getElementById("ordersBody").innerHTML = orders.map(o => `
+        <tr>
+          <td><strong>${o.orderId}</strong><br><small style="color:var(--muted);">${o.orderDate || ""}</small></td>
+          <td><strong>${o.customer?.name || ""}</strong><br><small>${o.customer?.phone || ""}</small></td>
+          <td>${o.customer?.city || ""} — ${o.customer?.area || ""}<br><small>${o.customer?.address || ""}</small></td>
+          <td>${(o.items || []).map(i => `${i.name}${i.model ? ` (${i.model})` : ""} × ${i.qty}`).join("<br>")}</td>
+          <td><strong>Rs. ${Number(o.total || 0).toLocaleString("en-PK")}</strong></td>
+          <td>
+            <select onchange="updateOrderStatus('${o.orderId}', this.value)" style="padding:6px 8px;border-radius:7px;border:1px solid #d7d1c5;">
+              ${["Pending", "Confirmed", "Processing", "Shipped", "Delivered"].map(s => `<option value="${s}" ${(o.status || "Pending") === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+          </td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" style="color:var(--muted);">No orders recorded yet.</td></tr>`;
+
+      // Settings
+      const st = state.store?.settings || {};
+      document.getElementById("setAdminName").value = st.adminName || "";
+      document.getElementById("setAdminEmail").value = st.adminEmail || "";
+      document.getElementById("setWa").value = st.whatsappNumber || "0317 0501579";
+      document.getElementById("setDelivery").value = st.deliveryCharge ?? 200;
+    }
+
+    async function loadAdminData() {
+      const data = await apiJson("/api/admin-data");
+      state = data;
+      renderAll();
+    }
+
+    async function checkAuth() {
+      try {
+        const auth = await apiJson("/api/admin-auth");
+        if (auth.authenticated) {
+          document.getElementById("loginView").hidden = true;
+          document.getElementById("adminShell").hidden = false;
+          document.getElementById("signedInEmail").textContent = auth.email || "";
+          await loadAdminData();
+        } else {
+          document.getElementById("loginView").hidden = false;
+          document.getElementById("adminShell").hidden = true;
+        }
+      } catch (err) {
+        document.getElementById("loginError").textContent = err.message;
+        document.getElementById("loginError").hidden = false;
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("loginError");
+      errEl.hidden = true;
+      try {
+        const data = await apiJson("/api/admin-auth", {
+          method: "POST",
+          body: JSON.stringify({
+            action: "login",
+            email: document.getElementById("loginEmail").value.trim(),
+            password: document.getElementById("loginPassword").value
+          })
+        });
+        document.getElementById("signedInEmail").textContent = data.email || "";
+        document.getElementById("loginView").hidden = true;
+        document.getElementById("adminShell").hidden = false;
+        await loadAdminData();
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.hidden = false;
       }
     });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await apiJson("/api/admin-auth", { method: "POST", body: JSON.stringify({ action: "logout" }) });
+      location.reload();
+    });
+
+    document.getElementById("navList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tab]");
+      if (btn) switchTab(btn.dataset.tab);
+    });
+    document.querySelectorAll("[data-jump-tab]").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.jumpTab)));
+    document.getElementById("prodSearch").addEventListener("input", renderAll);
+
+    // Product CRUD
+    window.editProduct = (id) => {
+      const p = mergedProducts().find(x => Number(x.id) === Number(id));
+      if (!p) return;
+      document.getElementById("productFormTitle").textContent = `Edit Product #${p.id}`;
+      document.getElementById("prodEditId").value = p.id;
+      document.getElementById("prodName").value = p.name;
+      document.getElementById("prodCategory").value = p.category;
+      document.getElementById("prodBrand").value = p.brand || "";
+      document.getElementById("prodModel").value = p.model || "";
+      document.getElementById("prodPrice").value = p.price;
+      document.getElementById("prodSalePrice").value = p.salePrice || "";
+      document.getElementById("prodStock").value = p.stock !== undefined ? p.stock : 10;
+      document.getElementById("prodAvail").value = p.available === false ? "false" : "true";
+      document.getElementById("prodImg").value = p.img || "";
+      document.getElementById("prodDesc").value = p.desc || "";
+      document.getElementById("prodCancelBtn").hidden = false;
+      switchTab("products");
+    };
+
+    window.deleteProduct = async (id) => {
+      if (!confirm("Delete this product?")) return;
+      await apiJson("/api/admin-data", { method: "POST", body: JSON.stringify({ type: "product", action: "delete", payload: { id } }) });
+      await loadAdminData();
+      showToast("Product deleted.");
+    };
+
+    document.getElementById("prodCancelBtn").addEventListener("click", () => {
+      document.getElementById("productForm").reset();
+      document.getElementById("prodEditId").value = "";
+      document.getElementById("productFormTitle").textContent = "Add New Product";
+      document.getElementById("prodCancelBtn").hidden = true;
+    });
+
+    document.getElementById("productForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const fileInput = document.getElementById("prodImgFile");
+        let imgUrl = document.getElementById("prodImg").value.trim();
+        if (fileInput.files && fileInput.files[0]) {
+          const uploaded = await uploadSingleFile(fileInput.files[0], document.getElementById("prodName").value);
+          imgUrl = uploaded.url;
+        }
+        const editId = document.getElementById("prodEditId").value;
+        await apiJson("/api/admin-data", {
+          method: "POST",
+          body: JSON.stringify({
+            type: "product",
+            action: editId ? "update" : "create",
+            payload: {
+              ...(editId ? { id: Number(editId) } : {}),
+              name: document.getElementById("prodName").value.trim(),
+              category: document.getElementById("prodCategory").value,
+              brand: document.getElementById("prodBrand").value.trim(),
+              model: document.getElementById("prodModel").value.trim(),
+              price: Number(document.getElementById("prodPrice").value),
+              salePrice: document.getElementById("prodSalePrice").value,
+              stock: document.getElementById("prodStock").value,
+              available: document.getElementById("prodAvail").value === "true",
+              img: imgUrl,
+              desc: document.getElementById("prodDesc").value.trim()
+            }
+          })
+        });
+        document.getElementById("prodCancelBtn").click();
+        fileInput.value = "";
+        await loadAdminData();
+        showToast("Product saved!");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Multi-Image Media Upload & Delete
+    document.getElementById("mediaFileInput").addEventListener("change", async (e) => {
+      queuedMediaFiles = Array.from(e.target.files || []);
+      const qEl = document.getElementById("mediaPreviewQueue");
+      const btn = document.getElementById("uploadMediaBtn");
+      qEl.innerHTML = "";
+      for (const f of queuedMediaFiles) {
+        const url = await fileToDataUrl(f);
+        qEl.innerHTML += `<div class="media-card"><img src="${url}" alt=""><small>${f.name}</small></div>`;
+      }
+      btn.hidden = queuedMediaFiles.length === 0;
+    });
+
+    document.getElementById("uploadMediaBtn").addEventListener("click", async () => {
+      try {
+        for (const f of queuedMediaFiles) {
+          await uploadSingleFile(f, f.name);
+        }
+        queuedMediaFiles = [];
+        document.getElementById("mediaFileInput").value = "";
+        document.getElementById("mediaPreviewQueue").innerHTML = "";
+        document.getElementById("uploadMediaBtn").hidden = true;
+        await loadAdminData();
+        showToast("Images uploaded!");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    window.deleteMedia = async (id) => {
+      if (!confirm("Delete this image?")) return;
+      await apiJson("/api/admin-media", { method: "DELETE", body: JSON.stringify({ id }) });
+      await loadAdminData();
+      showToast("Media deleted.");
+    };
+
+    // Categories CRUD
+    window.editCategory = (id) => {
+      const c = mergedCategories().find(x => x.id === id);
+      if (!c) return;
+      document.getElementById("catEditId").value = c.id;
+      document.getElementById("catName").value = c.name;
+      document.getElementById("catImg").value = c.img || "";
+      document.getElementById("catDesc").value = c.desc || "";
+      document.getElementById("catCancelBtn").hidden = false;
+    };
+
+    window.deleteCategory = async (id) => {
+      if (!confirm("Remove this category?")) return;
+      await apiJson("/api/admin-data", { method: "POST", body: JSON.stringify({ type: "category", action: "delete", payload: { id } }) });
+      await loadAdminData();
+      showToast("Category removed.");
+    };
+
+    document.getElementById("catCancelBtn").addEventListener("click", () => {
+      document.getElementById("catForm").reset();
+      document.getElementById("catEditId").value = "";
+      document.getElementById("catCancelBtn").hidden = true;
+    });
+
+    document.getElementById("catForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const f = document.getElementById("catImgFile");
+        let img = document.getElementById("catImg").value.trim();
+        if (f.files && f.files[0]) {
+          img = (await uploadSingleFile(f.files[0], document.getElementById("catName").value)).url;
+        }
+        const editId = document.getElementById("catEditId").value;
+        await apiJson("/api/admin-data", {
+          method: "POST",
+          body: JSON.stringify({
+            type: "category",
+            action: editId ? "update" : "create",
+            payload: {
+              ...(editId ? { id: editId } : {}),
+              name: document.getElementById("catName").value.trim(),
+              img,
+              desc: document.getElementById("catDesc").value.trim()
+            }
+          })
+        });
+        document.getElementById("catCancelBtn").click();
+        f.value = "";
+        await loadAdminData();
+        showToast("Category saved!");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Homepage Management
+    document.getElementById("homepageForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const heroFile = document.getElementById("hpHeroFile");
+        const bannerFile = document.getElementById("hpBannerFile");
+        let heroImage = document.getElementById("hpHeroImg").value.trim();
+        let bannerImage = document.getElementById("hpBannerImg").value.trim();
+        if (heroFile.files && heroFile.files[0]) heroImage = (await uploadSingleFile(heroFile.files[0], "hero-banner")).url;
+        if (bannerFile.files && bannerFile.files[0]) bannerImage = (await uploadSingleFile(bannerFile.files[0], "feature-banner")).url;
+
+        await apiJson("/api/admin-data", {
+          method: "POST",
+          body: JSON.stringify({
+            type: "homepage",
+            action: "update",
+            payload: {
+              heroTitle: document.getElementById("hpHeroTitle").value.trim(),
+              heroDescription: document.getElementById("hpHeroDesc").value.trim(),
+              heroImage,
+              bannerTitle: document.getElementById("hpBannerTitle").value.trim(),
+              bannerDescription: document.getElementById("hpBannerDesc").value.trim(),
+              bannerImage
+            }
+          })
+        });
+        heroFile.value = "";
+        bannerFile.value = "";
+        await loadAdminData();
+        showToast("Homepage updated!");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    // Order Status Update
+    window.updateOrderStatus = async (orderId, status) => {
+      await apiJson("/api/admin-data", { method: "POST", body: JSON.stringify({ type: "order_status", action: "update", payload: { orderId, status } }) });
+      showToast(`Order ${orderId} marked ${status}`);
+    };
+
+    // Settings
+    document.getElementById("profileForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await apiJson("/api/admin-data", {
+        method: "POST",
+        body: JSON.stringify({
+          type: "settings",
+          action: "updateProfile",
+          payload: {
+            adminName: document.getElementById("setAdminName").value.trim(),
+            adminEmail: document.getElementById("setAdminEmail").value.trim(),
+            whatsappNumber: document.getElementById("setWa").value.trim(),
+            deliveryCharge: Number(document.getElementById("setDelivery").value)
+          }
+        })
+      });
+      await loadAdminData();
+      showToast("Settings saved!");
+    });
+
+    document.getElementById("passwordForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await apiJson("/api/admin-data", {
+          method: "POST",
+          body: JSON.stringify({
+            type: "settings",
+            action: "changePassword",
+            payload: {
+              currentPassword: document.getElementById("curPass").value,
+              newPassword: document.getElementById("newPass").value
+            }
+          })
+        });
+        document.getElementById("passwordForm").reset();
+        showToast("Password updated!");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+
+    checkAuth();
   </script>
 </body>
 </html>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fafbfd"/>
+      <stop offset="100%" stop-color="#f1f4f9"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e2430" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#1e2430" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="drop" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="6" dy="12" stdDeviation="10" flood-color="#1b2230" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  
+    <ellipse cx="300" cy="492" rx="110" ry="18" fill="url(#shadow)"/>
+    <g filter="url(#drop)">
+      
+        <rect x="256" y="112" width="16" height="64" rx="8" fill="#c7ccd6" stroke="#8c94a3" stroke-width="2"/>
+        <rect x="328" y="112" width="16" height="64" rx="8" fill="#c7ccd6" stroke="#8c94a3" stroke-width="2"/>
+      
+      <rect x="210" y="170" width="180" height="225" rx="28" fill="#eef1f6" stroke="#2f3542" stroke-width="2.5"/>
+      <rect x="220" y="180" width="160" height="205" rx="22" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+      <rect x="262" y="218" width="76" height="32" rx="16" fill="#252a34" fill-opacity="0.16" stroke="#252a34" stroke-width="1.5"/>
+      <text x="300" y="239" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#252a34">DUAL USB</text>
+      <rect x="255" y="338" width="40" height="14" rx="7" fill="#181a20" stroke="#252a34" stroke-width="2"/>
+       <rect x="308" y="336" width="46" height="18" rx="4" fill="#181a20" stroke="#252a34" stroke-width="2"/>
+    </g>
+  
+</svg>

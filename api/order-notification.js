@@ -1,5 +1,6 @@
 import { sendAdminEmail, escapeHtml } from "./_email.js";
 import { PRODUCT_CATALOG } from "./_catalog.js";
+import { readAdminStore, writeAdminStore } from "./_store.js";
 
 // Vercel Serverless Function: Automatic Order Notification (Brevo Email + Meta WhatsApp Cloud API)
 // Credentials MUST be configured via Vercel Environment Variables (never hardcoded).
@@ -12,19 +13,29 @@ function formatMoney(n) {
   return "Rs. " + Number(n || 0).toLocaleString("en-PK");
 }
 
-/** Validate items against server-side PRODUCT_CATALOG and compute authoritative totals. */
-function computeAuthoritativeOrder(items) {
+/** Validate items against server-side PRODUCT_CATALOG + admin store and compute authoritative totals. */
+function computeAuthoritativeOrder(items, store) {
   const verifiedItems = [];
   let subtotal = 0;
+  const deletedSet = new Set((store?.products?.deleted || []).map(Number));
+  const addedMap = new Map((store?.products?.added || []).map((p) => [Number(p.id), p]));
+  const updatedMap = store?.products?.updated || {};
+  const delivery = Number.isFinite(Number(store?.settings?.deliveryCharge))
+    ? Math.max(0, Math.round(Number(store.settings.deliveryCharge)))
+    : DELIVERY_CHARGE;
 
   for (const raw of items) {
     const id = Number(raw?.id);
     const qty = Number(raw?.qty);
-    const catalogItem = PRODUCT_CATALOG[id];
-    if (!catalogItem || !Number.isInteger(qty) || qty < 1 || qty > 50) {
+    if (deletedSet.has(id)) return null;
+
+    const base = PRODUCT_CATALOG[id] || addedMap.get(id);
+    const override = updatedMap[id] || {};
+    const catalogItem = base ? { ...base, ...override } : null;
+    if (!catalogItem || catalogItem.available === false || !Number.isInteger(qty) || qty < 1 || qty > 50) {
       return null;
     }
-    const unitPrice = catalogItem.price;
+    const unitPrice = Number(catalogItem.price);
     const lineTotal = unitPrice * qty;
     subtotal += lineTotal;
     verifiedItems.push({
@@ -37,7 +48,6 @@ function computeAuthoritativeOrder(items) {
     });
   }
 
-  const delivery = DELIVERY_CHARGE;
   const finalTotal = subtotal + delivery;
   return { verifiedItems, subtotal, delivery, finalTotal };
 }
@@ -234,7 +244,8 @@ export default async function handler(req, res) {
     });
   }
 
-  const computed = computeAuthoritativeOrder(order.items);
+  const store = await readAdminStore();
+  const computed = computeAuthoritativeOrder(order.items, store);
   if (!computed) {
     return res.status(400).json({
       ok: false,
@@ -258,6 +269,35 @@ export default async function handler(req, res) {
     ...order,
     orderDate: order.orderDate || new Date().toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short" }),
   };
+
+  // Persist order into admin store for Order Management & Dashboard
+  if (!store.orders.some((o) => o.orderId === order.orderId)) {
+    store.orders.unshift({
+      orderId: order.orderId,
+      orderDate: normalizedOrder.orderDate,
+      createdAt: order.createdAt || new Date().toISOString(),
+      status: "Pending",
+      paymentMethod: order.paymentMethod || "Cash on Delivery",
+      customer: {
+        name: order.customer.name,
+        phone: order.customer.phone,
+        email: order.customer.email || "",
+        city: order.customer.city,
+        area: order.customer.area,
+        address: order.customer.address,
+        note: order.customer.note || "",
+      },
+      items: computed.verifiedItems,
+      subtotal: computed.subtotal,
+      deliveryCharge: computed.delivery,
+      total: computed.finalTotal,
+    });
+    try {
+      await writeAdminStore(store);
+    } catch (err) {
+      console.error("[order-notification] Failed to persist order:", err?.message || err);
+    }
+  }
 
   const messageText = buildOrderText(normalizedOrder, computed);
   const messageHtml = buildOrderHtml(normalizedOrder, computed);

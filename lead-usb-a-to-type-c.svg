@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fafbfd"/>
+      <stop offset="100%" stop-color="#f1f4f9"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e2430" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#1e2430" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="drop" x="-15%" y="-15%" width="135%" height="135%">
+      <feDropShadow dx="6" dy="12" stdDeviation="10" flood-color="#1b2230" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  
+    <ellipse cx="300" cy="498" rx="135" ry="18" fill="url(#shadow)"/>
+    <g filter="url(#drop)">
+      <!-- Coiled cable loop -->
+      <ellipse cx="300" cy="310" rx="122" ry="122" fill="none" stroke="#1d2028" stroke-width="16"/>
+      <ellipse cx="300" cy="310" rx="108" ry="108" fill="none" stroke="#1d2028" stroke-width="14" opacity="0.92"/>
+      <ellipse cx="300" cy="310" rx="122" ry="122" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="3"/>
+      <!-- Left connector -->
+      <rect x="195" y="405" width="46" height="72" rx="10" fill="#111318" stroke="#c9a44c" stroke-width="2"/>
+      <rect x="205" y="477" width="26" height="22" rx="6" fill="#cfd4de" stroke="#8b94a3" stroke-width="1.5"/>
+      <!-- Right connector -->
+      <rect x="359" y="405" width="52" height="72" rx="10" fill="#111318" stroke="#c9a44c" stroke-width="2"/>
+      <rect x="368" y="477" width="34" height="24" rx="3" fill="#cfd4de" stroke="#8b94a3" stroke-width="1.5"/>
+      <!-- Center badge -->
+      <rect x="252" y="294" width="96" height="32" rx="16" fill="#0b0b0b" stroke="#c9a44c" stroke-width="1.8"/>
+      <text x="300" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#c9a44c">USB-A to C</text>
+    </g>
+  
+</svg>

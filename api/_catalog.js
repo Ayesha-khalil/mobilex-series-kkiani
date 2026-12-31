@@ -42,35 +42,67 @@ export const PRODUCT_CATALOG = {
   },
   "301": {
     "id": 301,
-    "name": "Classic 3.5mm Wired Handsfree",
-    "price": 999,
-    "brand": "",
-    "model": "",
-    "category": "Handsfree"
-  },
-  "302": {
-    "id": 302,
-    "name": "Type-C DAC Wired Handsfree",
-    "price": 1699,
-    "brand": "",
-    "model": "",
-    "category": "Handsfree"
-  },
-  "303": {
-    "id": 303,
-    "name": "Lightning Wired Handsfree",
+    "name": "20W PD Type-C Wall Adapter",
     "price": 1899,
     "brand": "",
     "model": "",
-    "category": "Handsfree"
+    "category": "Mobile Adapters"
+  },
+  "302": {
+    "id": 302,
+    "name": "18W Quick Charge USB-A Adapter",
+    "price": 1499,
+    "brand": "",
+    "model": "",
+    "category": "Mobile Adapters"
+  },
+  "303": {
+    "id": 303,
+    "name": "33W GaN Fast Charging Adapter",
+    "price": 2799,
+    "brand": "",
+    "model": "",
+    "category": "Mobile Adapters"
   },
   "304": {
     "id": 304,
-    "name": "Flex Magnetic Wireless Neckband",
-    "price": 3499,
+    "name": "Samsung 25W Super Fast Adapter",
+    "price": 2499,
     "brand": "",
     "model": "",
-    "category": "Handsfree"
+    "category": "Mobile Adapters"
+  },
+  "305": {
+    "id": 305,
+    "name": "Universal Dual-Port Mobile Adapter",
+    "price": 1999,
+    "brand": "",
+    "model": "",
+    "category": "Mobile Adapters"
+  },
+  "401": {
+    "id": 401,
+    "name": "USB-A to Type-C Charging Lead (1m)",
+    "price": 699,
+    "brand": "",
+    "model": "",
+    "category": "Type-C Charging Leads"
+  },
+  "402": {
+    "id": 402,
+    "name": "Type-C to Type-C PD Lead (1.2m)",
+    "price": 1099,
+    "brand": "",
+    "model": "",
+    "category": "Type-C Charging Leads"
+  },
+  "403": {
+    "id": 403,
+    "name": "Braided Fast Charging Type-C Lead",
+    "price": 1299,
+    "brand": "",
+    "model": "",
+    "category": "Type-C Charging Leads"
   },
   "1001": {
     "id": 1001,
