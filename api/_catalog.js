@@ -16,6 +16,14 @@ export const PRODUCT_CATALOG = {
     "model": "",
     "category": "Earbuds"
   },
+  "9117": {
+    "id": 9117,
+    "name": "Geman GS-16 Wireless Earbuds 🖤",
+    "price": 2999,
+    "brand": "",
+    "model": "",
+    "category": "Earbuds"
+  },
   "301": {
     "id": 301,
     "name": "20W PD Type-C Wall Adapter",

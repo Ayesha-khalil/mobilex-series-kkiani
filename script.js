@@ -1475,7 +1475,7 @@ const coverProducts = [
 ];
 
 const audioProducts = [
-  // Earbuds (2 separate products — Geman GS-05 & Geman GS-07)
+  // Earbuds (3 separate products — Geman GS-05, GS-07 & GS-16)
   {
     id: 9115,
     name: "Geman GS-05 Wireless Earbuds 🤍",
@@ -1522,6 +1522,31 @@ const audioProducts = [
     badge: "New Arrival",
     desc: "Enjoy your music with style! Textured matte charging case with silver-accent wireless earbuds, clear sound quality, and comfortable in-ear fit. Delivery: Available across Pakistan.",
     tags: "geman gaman gs-07 gs07 wireless earbuds white textured leather bluetooth pods"
+  },
+  {
+    id: 9117,
+    name: "Geman GS-16 Wireless Earbuds 🖤",
+    category: "Earbuds",
+    price: 2999,
+    img: "geman-gs16-open.jpg",
+    gallery: [
+      "geman-gs16-open.jpg",
+      "geman-gs16-case.jpg",
+      "geman-gs16-earbud.jpg"
+    ],
+    features: [
+      "Premium textured black charging case",
+      "Stylish black wireless earbuds",
+      "Metallic detailing",
+      "Comfortable design",
+      "Wireless connectivity",
+      "Compact charging case"
+    ],
+    deliveryInfo: "Available across Pakistan.",
+    fit: "cover",
+    badge: "Premium Black",
+    desc: "Enjoy powerful sound with a premium black design! Textured black compact charging case with metallic detailing and comfortable wireless earbuds. Delivery: Available across Pakistan.",
+    tags: "geman gs-16 gs16 wireless earbuds black metallic textured leather bluetooth pods"
   },
 
   // Mobile Adapters (5 items)
