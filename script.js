@@ -1475,7 +1475,7 @@ const coverProducts = [
 ];
 
 const audioProducts = [
-  // Earbuds (4 separate products — Geman GS-05, GS-07, GS-16 & GS-09)
+  // Earbuds (5 separate products — Geman GS-05, GS-07, GS-16, GS-09 & GS-10)
   {
     id: 9115,
     name: "Geman GS-05 Wireless Earbuds 🤍",
@@ -1572,6 +1572,31 @@ const audioProducts = [
     badge: "GS-09 Black",
     desc: "Geman GS-09 Wireless Earbuds in sleek glossy Black with compact charging case, comfortable in-ear fit, and braided Type-C charging cable included.",
     tags: "geman gs-09 gs09 wireless earbuds black in-ear braided type-c bluetooth pods"
+  },
+  {
+    id: 9119,
+    name: "Geman GS-10 Earbuds",
+    category: "Earbuds",
+    model: "GS-10",
+    color: "White",
+    price: 2799,
+    img: "geman-gs10-set.jpg",
+    gallery: [
+      "geman-gs10-set.jpg",
+      "geman-gs10-earbud.jpg"
+    ],
+    features: [
+      "Model: GS-10",
+      "Color: White",
+      "Compact glossy white charging case",
+      "Lightweight half-in-ear fit",
+      "USB-A to Type-C charging cable included"
+    ],
+    deliveryInfo: "Available across Pakistan.",
+    fit: "cover",
+    badge: "GS-10 White",
+    desc: "Geman GS-10 Wireless Earbuds in clean White with compact charging case, comfortable lightweight fit, and Type-C charging cable included.",
+    tags: "geman gs-10 gs10 wireless earbuds white type-c bluetooth pods"
   },
 
   // Mobile Adapters (5 items)
