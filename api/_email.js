@@ -3,7 +3,7 @@
 
 const sentEmailKeys = new Set();
 
-export async function sendAdminEmail({ dedupeKey, subject, text, html, replyTo }) {
+export async function sendEmail({ dedupeKey, toEmail, toName, subject, text, html, replyTo }) {
   if (dedupeKey && sentEmailKeys.has(dedupeKey)) {
     return {
       ok: true,
@@ -13,10 +13,6 @@ export async function sendAdminEmail({ dedupeKey, subject, text, html, replyTo }
   }
 
   const apiKey = process.env.BREVO_API_KEY;
-  const adminEmail =
-    process.env.ORDER_NOTIFICATION_EMAIL ||
-    process.env.ADMIN_EMAIL ||
-    "ayeshakhalil880@gmail.com";
   const senderEmail = process.env.BREVO_SENDER_EMAIL || "ayeshakhalil880@gmail.com";
   const senderName = process.env.BREVO_SENDER_NAME || "MobileX K&K";
 
@@ -32,7 +28,7 @@ export async function sendAdminEmail({ dedupeKey, subject, text, html, replyTo }
   try {
     const payload = {
       sender: { name: senderName, email: senderEmail },
-      to: [{ email: adminEmail, name: "MobileX K&K Admin" }],
+      to: [{ email: toEmail, name: toName || "Customer" }],
       subject,
       htmlContent: html,
       textContent: text,
@@ -67,7 +63,7 @@ export async function sendAdminEmail({ dedupeKey, subject, text, html, replyTo }
     return {
       ok: true,
       status: "sent",
-      recipient: adminEmail,
+      recipient: toEmail,
       messageId: data.messageId,
     };
   } catch (err) {
@@ -79,6 +75,22 @@ export async function sendAdminEmail({ dedupeKey, subject, text, html, replyTo }
       error: errMsg,
     };
   }
+}
+
+export async function sendAdminEmail({ dedupeKey, subject, text, html, replyTo }) {
+  const adminEmail =
+    process.env.ORDER_NOTIFICATION_EMAIL ||
+    process.env.ADMIN_EMAIL ||
+    "ayeshakhalil880@gmail.com";
+  return sendEmail({
+    dedupeKey,
+    toEmail: adminEmail,
+    toName: "MobileX K&K Admin",
+    subject,
+    text,
+    html,
+    replyTo,
+  });
 }
 
 export function escapeHtml(str) {

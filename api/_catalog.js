@@ -1,41 +1,17 @@
 // Auto-generated server-side product catalog for secure price validation.
 export const PRODUCT_CATALOG = {
-  "201": {
-    "id": 201,
-    "name": "Stealth Pro ANC Wireless Earbuds",
-    "price": 8999,
+  "9115": {
+    "id": 9115,
+    "name": "Geman GS-05 Wireless Earbuds 🤍",
+    "price": 2499,
     "brand": "",
     "model": "",
     "category": "Earbuds"
   },
-  "202": {
-    "id": 202,
-    "name": "Trio Pods TWS Collection",
-    "price": 5499,
-    "brand": "",
-    "model": "",
-    "category": "Earbuds"
-  },
-  "203": {
-    "id": 203,
-    "name": "Pro Wireless Earbuds (White)",
-    "price": 6499,
-    "brand": "",
-    "model": "",
-    "category": "Earbuds"
-  },
-  "204": {
-    "id": 204,
-    "name": "Classic White Wireless Pods",
-    "price": 4299,
-    "brand": "",
-    "model": "",
-    "category": "Earbuds"
-  },
-  "205": {
-    "id": 205,
-    "name": "Everyday AirPods Edition",
-    "price": 4999,
+  "9116": {
+    "id": 9116,
+    "name": "Geman GS-07 Wireless Earbuds 🤍",
+    "price": 2499,
     "brand": "",
     "model": "",
     "category": "Earbuds"

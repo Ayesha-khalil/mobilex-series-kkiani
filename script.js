@@ -1475,12 +1475,54 @@ const coverProducts = [
 ];
 
 const audioProducts = [
-  // Earbuds & In-Ear Earbuds (5 items)
-  { id: 201, name: "Stealth Pro ANC Wireless Earbuds", category: "Earbuds", price: 8999, img: "earbuds-anc.jpg", fit: "cover", badge: "ANC", desc: "Active noise cancellation, quad-mic clear calls, and compact matte graphite charging pod.", tags: "earbuds in-ear anc noise cancelling pro wireless bluetooth pods" },
-  { id: 202, name: "Trio Pods TWS Collection", category: "Earbuds", price: 5499, img: "earbuds-tws.jpg", fit: "cover", badge: "Best Seller", desc: "Compact true wireless earbuds with snap-on protective case and rich everyday bass.", tags: "earbuds in-ear tws wireless bluetooth pods audio" },
-  { id: 203, name: "Pro Wireless Earbuds (White)", category: "Earbuds", price: 6499, img: "earbuds-white.jpg", fit: "cover", badge: "Popular", desc: "Soft silicone ear-tip fit, instant pairing, and pocket-sized fast-charge case.", tags: "earbuds in-ear airpods pro wireless white bluetooth" },
-  { id: 204, name: "Classic White Wireless Pods", category: "Earbuds", price: 4299, img: "earbuds-pods.jpg", fit: "cover", badge: "Lightweight", desc: "Half-in-ear wireless pods for comfortable all-day calls, music, and podcasts.", tags: "earbuds in-ear pods airpods wireless light white" },
-  { id: 205, name: "Everyday AirPods Edition", category: "Earbuds", price: 4999, img: "dj-apple-airpods.webp", fit: "cutout", badge: "Wireless", desc: "Clean wireless stem earbuds delivering balanced stereo sound and long standby.", tags: "earbuds in-ear airpods wireless charging case" },
+  // Earbuds (2 separate products — Geman GS-05 & Geman GS-07)
+  {
+    id: 9115,
+    name: "Geman GS-05 Wireless Earbuds 🤍",
+    category: "Earbuds",
+    price: 2499,
+    img: "geman-gs05-case.jpg",
+    gallery: [
+      "geman-gs05-case.jpg",
+      "geman-gs05-hand.jpg",
+      "geman-gs05-detail-1.jpg",
+      "geman-gs05-detail-2.jpg",
+      "geman-gs05-overview.jpg"
+    ],
+    features: [
+      "Premium stylish design",
+      "Clear sound quality",
+      "Comfortable fit",
+      "Touch control"
+    ],
+    deliveryInfo: "Available across Pakistan.",
+    fit: "cover",
+    badge: "New Arrival",
+    desc: "Enjoy your music with style! Premium stylish design, clear sound quality, comfortable fit, and touch control. Delivery: Available across Pakistan.",
+    tags: "geman gaman gs-05 gs05 wireless earbuds white touch control bluetooth pods"
+  },
+  {
+    id: 9116,
+    name: "Geman GS-07 Wireless Earbuds 🤍",
+    category: "Earbuds",
+    price: 2499,
+    img: "geman-gs07-case.jpg",
+    gallery: [
+      "geman-gs07-case.jpg",
+      "geman-gs07-overview.jpg"
+    ],
+    features: [
+      "Textured matte charging case",
+      "Clear sound quality",
+      "Comfortable in-ear fit",
+      "Charging cable included"
+    ],
+    deliveryInfo: "Available across Pakistan.",
+    fit: "cover",
+    badge: "New Arrival",
+    desc: "Enjoy your music with style! Textured matte charging case with silver-accent wireless earbuds, clear sound quality, and comfortable in-ear fit. Delivery: Available across Pakistan.",
+    tags: "geman gaman gs-07 gs07 wireless earbuds white textured leather bluetooth pods"
+  },
 
   // Mobile Adapters (5 items)
   { id: 301, name: "20W PD Type-C Wall Adapter", category: "Mobile Adapters", price: 1899, img: "adapter-type-c-20w.svg", fit: "cutout", badge: "Type-C", desc: "Compact 20W Power Delivery Type-C wall adapter with built-in surge and temperature protection.", tags: "mobile adapter type-c pd 20w fast charger wall adapter" },
@@ -1707,9 +1749,17 @@ function renderProductCard(p) {
     ? `<div class="product-compat-row">${p.brand ? `<span class="compat-brand-pill">${p.brand}</span>` : ""}${p.model ? `<span class="compat-model-pill">${p.model}</span>` : ""}</div>${p.style ? `<p class="product-style-line">${p.style} Cover</p>` : ""}`
     : `<p class="product-category">${p.category}</p>`;
 
+  const hasGallery = Array.isArray(p.gallery) && p.gallery.length > 1;
+  const priceLabel = hasGallery ? `PKR ${effectivePrice.toLocaleString("en-PK")}` : money(effectivePrice);
+  const actionsMarkup = hasGallery
+    ? `<button class="quick-view-btn" type="button" data-preview="${p.id}">View Details</button>
+       <button class="bf-card-add" type="button" data-add="${p.id}">Order Now</button>`
+    : `<button class="quick-view-btn" type="button" data-preview="${p.id}">Quick View</button>
+       <button class="add-button" type="button" data-add="${p.id}" aria-label="Add ${p.name} to cart">+</button>`;
+
   return `
     <article class="product-card">
-      <div class="product-photo ${p.fit === "cutout" ? "cutout" : ""}" data-preview="${p.id}" role="button" tabindex="0" aria-label="Quick view ${p.name}">
+      <div class="product-photo ${p.fit === "cutout" ? "cutout" : ""}" data-preview="${p.id}" role="button" tabindex="0" aria-label="View details for ${p.name}">
         ${p.badge ? `<span class="badge-tag">${p.badge}</span>` : ""}
         <img src="${p.img}" alt="${isCover && p.model ? `${p.model} ${p.name}` : p.name}" loading="lazy">
         <span class="zoom-hint" aria-hidden="true">⤢</span>
@@ -1719,12 +1769,11 @@ function renderProductCard(p) {
       <p class="product-desc">${p.desc || ""}</p>
       <div class="product-bottom">
         <div class="price-group">
-          <span class="price">${money(effectivePrice)}</span>
+          <span class="price">${priceLabel}</span>
           ${hasSale ? `<del class="price-old">${money(p.price)}</del>` : ""}
         </div>
         <div class="card-actions">
-          <button class="quick-view-btn" type="button" data-preview="${p.id}">Quick View</button>
-          <button class="add-button" type="button" data-add="${p.id}" aria-label="Add ${p.name} to cart">+</button>
+          ${actionsMarkup}
         </div>
       </div>
     </article>
@@ -1969,10 +2018,50 @@ function openModal(id) {
   modalImage.src = p.img;
   modalImage.alt = p.category === "Phone Covers" ? `${p.model} ${p.name}` : p.name;
   modalImageWrap.classList.toggle("cutout", p.fit === "cutout");
+
+  const gallery = Array.isArray(p.gallery) && p.gallery.length > 1 ? p.gallery : null;
+  modalImageWrap.classList.toggle("has-gallery", Boolean(gallery));
+  const modalThumbsEl = document.getElementById("modalThumbs");
+  if (modalThumbsEl) {
+    if (gallery) {
+      modalThumbsEl.hidden = false;
+      modalThumbsEl.innerHTML = gallery.map((src, idx) => `
+        <button type="button" class="modal-thumb ${idx === 0 ? "active" : ""}" data-modal-src="${src}" aria-label="View image ${idx + 1} of ${p.name}">
+          <img src="${src}" alt="${p.name} angle ${idx + 1}">
+        </button>
+      `).join("");
+    } else {
+      modalThumbsEl.hidden = true;
+      modalThumbsEl.innerHTML = "";
+    }
+  }
+
+  const modalFeaturesEl = document.getElementById("modalFeatures");
+  if (modalFeaturesEl) {
+    if (Array.isArray(p.features) && p.features.length) {
+      modalFeaturesEl.hidden = false;
+      modalFeaturesEl.innerHTML = p.features.map(f => `<li>${f}</li>`).join("");
+    } else {
+      modalFeaturesEl.hidden = true;
+      modalFeaturesEl.innerHTML = "";
+    }
+  }
+
+  const modalDeliveryEl = document.getElementById("modalDelivery");
+  if (modalDeliveryEl) {
+    if (p.deliveryInfo) {
+      modalDeliveryEl.hidden = false;
+      modalDeliveryEl.textContent = `Delivery: ${p.deliveryInfo}`;
+    } else {
+      modalDeliveryEl.hidden = true;
+      modalDeliveryEl.textContent = "";
+    }
+  }
+
   document.getElementById("modalCategory").textContent = `${p.category}${p.style ? ` · ${p.style}` : ""}`;
   document.getElementById("modalTitle").textContent = p.name;
-  document.getElementById("modalDesc").textContent = p.desc;
-  document.getElementById("modalPrice").textContent = money(p.price);
+  document.getElementById("modalDesc").textContent = gallery ? "Enjoy your music with style!" : p.desc;
+  document.getElementById("modalPrice").textContent = gallery ? `PKR ${Number(p.price).toLocaleString("en-PK")}` : money(p.price);
 
   if (p.category === "Phone Covers") {
     modalCompatWrap.hidden = false;
@@ -1985,6 +2074,18 @@ function openModal(id) {
 
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
+}
+
+const modalThumbsWrap = document.getElementById("modalThumbs");
+if (modalThumbsWrap) {
+  modalThumbsWrap.addEventListener("click", e => {
+    const thumb = e.target.closest("[data-modal-src]");
+    if (!thumb) return;
+    modalImage.src = thumb.dataset.modalSrc;
+    modalThumbsWrap.querySelectorAll(".modal-thumb").forEach(btn => {
+      btn.classList.toggle("active", btn === thumb);
+    });
+  });
 }
 
 function closeModal() {

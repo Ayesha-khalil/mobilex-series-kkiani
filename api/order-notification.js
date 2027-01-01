@@ -1,4 +1,4 @@
-import { sendAdminEmail, escapeHtml } from "./_email.js";
+import { sendAdminEmail, sendEmail, escapeHtml } from "./_email.js";
 import { PRODUCT_CATALOG } from "./_catalog.js";
 import { readAdminStore, writeAdminStore } from "./_store.js";
 
@@ -326,6 +326,58 @@ export default async function handler(req, res) {
     html: messageHtml,
   });
 
+  // 1b. Automatic Customer Order Confirmation Email via Brevo (if customer provided a valid email)
+  const customerEmail = String(order.customer.email || "").trim();
+  const hasValidCustomerEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail);
+  let customerEmailResult = { ok: false, status: "not_provided", messageId: null, error: null };
+  if (hasValidCustomerEmail) {
+    const customerText =
+`Thank you for your order with MobileX K&K!
+
+Order ID: ${normalizedOrder.orderId}
+Order Status: Pending (Order Received)
+Order Date: ${normalizedOrder.orderDate}
+
+Delivery Details:
+City: ${normalizedOrder.customer.city}
+Area / Sector: ${normalizedOrder.customer.area}
+Address: ${normalizedOrder.customer.address}
+
+${messageText.split("Products:\n")[1] || ""}`;
+
+    const customerHtml = messageHtml
+      .replace("New Order Received</h1>", "Order Confirmed — Thank You!</h1>")
+      .replace(
+        "<h2 style=\"margin:0 0 8px;font-size:14px;color:#0b0b0b;text-transform:uppercase;letter-spacing:0.5px;\">Customer &amp; Delivery Details</h2>",
+        `<p style="margin:0 0 14px;color:#141519;">Hi <strong>${escapeHtml(normalizedOrder.customer.name)}</strong>, thank you for ordering from <strong>MobileX K&amp;K</strong>! Your order status is currently <strong>Pending (Order Received)</strong>.</p><h2 style="margin:0 0 8px;font-size:14px;color:#0b0b0b;text-transform:uppercase;letter-spacing:0.5px;">Delivery Details</h2>`
+      )
+      .replace(
+        "NEW ORDER RECEIVED.",
+        "Questions? WhatsApp us at 0317 0501579."
+      );
+
+    customerEmailResult = await sendEmail({
+      dedupeKey: `customer-order:${order.orderId}`,
+      toEmail: customerEmail,
+      toName: normalizedOrder.customer.name,
+      subject: `Order Confirmed (${order.orderId}) - MobileX K&K`,
+      text: customerText,
+      html: customerHtml,
+    });
+  }
+
+  // Record email delivery status on saved order for Admin Panel visibility
+  try {
+    const idx = store.orders.findIndex((o) => o.orderId === order.orderId);
+    if (idx !== -1) {
+      store.orders[idx].adminEmailStatus = emailResult.status;
+      store.orders[idx].customerEmailStatus = customerEmailResult.status;
+      await writeAdminStore(store);
+    }
+  } catch (err) {
+    console.error("[order-notification] Failed to update order email status:", err?.message || err);
+  }
+
   // 2. Automatic WhatsApp Cloud API Notification (if configured)
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
   const accessToken = process.env.WHATSAPP_ACCESS_TOKEN;
@@ -346,6 +398,9 @@ export default async function handler(req, res) {
       emailStatus: emailResult.status,
       emailMessageId: emailResult.messageId || null,
       emailError: emailResult.error || null,
+      customerEmailStatus: customerEmailResult.status,
+      customerEmailMessageId: customerEmailResult.messageId || null,
+      customerEmailError: customerEmailResult.error || null,
       whatsappStatus: "not_configured",
       error: emailResult.ok
         ? null
@@ -401,6 +456,9 @@ export default async function handler(req, res) {
     emailStatus: emailResult.status,
     emailMessageId: emailResult.messageId || null,
     emailError: emailResult.error || null,
+    customerEmailStatus: customerEmailResult.status,
+    customerEmailMessageId: customerEmailResult.messageId || null,
+    customerEmailError: customerEmailResult.error || null,
     whatsappStatus: waResult.ok ? "sent" : "failed",
     error: waResult.ok ? null : waResult.error,
   });
