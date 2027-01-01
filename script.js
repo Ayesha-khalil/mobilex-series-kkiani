@@ -1813,9 +1813,17 @@ function renderModelChips() {
   syncQuickModelSelect();
 }
 
+// Temporarily hide placeholder SVG images for these categories while keeping original files & upload support intact.
+const TEMP_HIDDEN_IMAGE_CATEGORIES = new Set(["Mobile Adapters", "Type-C Charging Leads"]);
+function shouldHideProductImage(p) {
+  if (!p || !TEMP_HIDDEN_IMAGE_CATEGORIES.has(p.category)) return false;
+  return !p.img || p.img.endsWith(".svg");
+}
+
 /** Build a product card for either a model-specific phone cover or an accessory product. */
 function renderProductCard(p) {
   const isCover = p.category === "Phone Covers" || p.category === "Mobile Covers";
+  const hideImg = shouldHideProductImage(p);
   const effectivePrice = p.salePrice && Number(p.salePrice) > 0 && Number(p.salePrice) < Number(p.price)
     ? Number(p.salePrice)
     : Number(p.price);
@@ -1832,12 +1840,15 @@ function renderProductCard(p) {
     : `<button class="quick-view-btn" type="button" data-preview="${p.id}">Quick View</button>
        <button class="add-button" type="button" data-add="${p.id}" aria-label="Add ${p.name} to cart">+</button>`;
 
+  const mediaMarkup = hideImg
+    ? `<div class="photo-placeholder" aria-label="Image coming soon"><span>Image coming soon</span></div>`
+    : `<img src="${p.img}" alt="${isCover && p.model ? `${p.model} ${p.name}` : p.name}" loading="lazy"><span class="zoom-hint" aria-hidden="true">⤢</span>`;
+
   return `
     <article class="product-card">
-      <div class="product-photo ${p.fit === "cutout" ? "cutout" : ""}" data-preview="${p.id}" role="button" tabindex="0" aria-label="View details for ${p.name}">
+      <div class="product-photo ${hideImg ? "is-placeholder" : (p.fit === "cutout" ? "cutout" : "")}" data-preview="${p.id}" role="button" tabindex="0" aria-label="View details for ${p.name}">
         ${p.badge ? `<span class="badge-tag">${p.badge}</span>` : ""}
-        <img src="${p.img}" alt="${isCover && p.model ? `${p.model} ${p.name}` : p.name}" loading="lazy">
-        <span class="zoom-hint" aria-hidden="true">⤢</span>
+        ${mediaMarkup}
       </div>
       ${compatMarkup}
       <h3>${p.name}</h3>
@@ -1933,17 +1944,11 @@ function setAudioCategory(cat) {
 
 function renderAudioProducts() {
   const term = searchInput.value.toLowerCase().trim();
-  const minVal = shopMinPriceInput && shopMinPriceInput.value !== "" ? Number(shopMinPriceInput.value) : null;
-  const maxVal = shopMaxPriceInput && shopMaxPriceInput.value !== "" ? Number(shopMaxPriceInput.value) : null;
-  const hasPriceFilter = minVal !== null || maxVal !== null;
-  if (resetShopPriceBtn) resetShopPriceBtn.hidden = !hasPriceFilter;
 
   const shown = audioProducts.filter(p => {
     const matchCategory = activeAudioCategory === "AllAudio" || p.category === activeAudioCategory;
-    const matchMin = minVal === null || p.price >= minVal;
-    const matchMax = maxVal === null || p.price <= maxVal;
     const hay = `${p.name} ${p.category} ${p.desc} ${p.tags}`.toLowerCase();
-    return matchCategory && matchMin && matchMax && (!term || hay.includes(term));
+    return matchCategory && (!term || hay.includes(term));
   });
 
   const label = activeAudioCategory === "AllAudio" ? "Earbuds, Mobile Adapters & Type-C Charging Leads" : activeAudioCategory;
@@ -1951,7 +1956,7 @@ function renderAudioProducts() {
 
   grid.innerHTML = shown.length
     ? shown.map(renderProductCard).join("")
-    : `<p class="empty-state">No products matched your filters. Try adjusting the price range or search term.</p>`;
+    : `<p class="empty-state">No products matched your search term.</p>`;
 }
 
 function selectCoverBrand(brand, model = "All") {
@@ -2090,9 +2095,12 @@ function openModal(id) {
   const p = products.find(x => x.id === id);
   if (!p) return;
   modalProductId = p.id;
-  modalImage.src = p.img;
+  const hideImg = shouldHideProductImage(p);
+  modalImage.hidden = hideImg;
+  modalImage.src = hideImg ? "" : p.img;
   modalImage.alt = p.category === "Phone Covers" ? `${p.model} ${p.name}` : p.name;
-  modalImageWrap.classList.toggle("cutout", p.fit === "cutout");
+  modalImageWrap.classList.toggle("cutout", !hideImg && p.fit === "cutout");
+  modalImageWrap.classList.toggle("is-placeholder", hideImg);
 
   const gallery = Array.isArray(p.gallery) && p.gallery.length > 1 ? p.gallery : null;
   modalImageWrap.classList.toggle("has-gallery", Boolean(gallery));
@@ -2353,46 +2361,6 @@ document.getElementById("filters").addEventListener("click", e => {
 });
 
 searchInput.addEventListener("input", renderAudioProducts);
-
-const shopPriceChipsEl = document.getElementById("shopPriceChips");
-if (shopPriceChipsEl) {
-  shopPriceChipsEl.addEventListener("click", e => {
-    const chip = e.target.closest("[data-shop-price]");
-    if (!chip) return;
-    shopPriceChipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
-    const range = chip.dataset.shopPrice;
-    if (range === "All") {
-      if (shopMinPriceInput) shopMinPriceInput.value = "";
-      if (shopMaxPriceInput) shopMaxPriceInput.value = "";
-    } else {
-      const [lo, hi] = range.split("-");
-      if (shopMinPriceInput) shopMinPriceInput.value = lo;
-      if (shopMaxPriceInput) shopMaxPriceInput.value = Number(hi) >= 999999 ? "" : hi;
-    }
-    renderAudioProducts();
-  });
-}
-
-[shopMinPriceInput, shopMaxPriceInput].forEach(inp => {
-  if (!inp) return;
-  inp.addEventListener("input", () => {
-    if (shopPriceChipsEl) {
-      shopPriceChipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.shopPrice === "All" && !shopMinPriceInput.value && !shopMaxPriceInput.value));
-    }
-    renderAudioProducts();
-  });
-});
-
-if (resetShopPriceBtn) {
-  resetShopPriceBtn.addEventListener("click", () => {
-    if (shopMinPriceInput) shopMinPriceInput.value = "";
-    if (shopMaxPriceInput) shopMaxPriceInput.value = "";
-    if (shopPriceChipsEl) {
-      shopPriceChipsEl.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.shopPrice === "All"));
-    }
-    renderAudioProducts();
-  });
-}
 
 document.querySelectorAll("[data-jump-category]").forEach(el => {
   el.addEventListener("click", () => {
