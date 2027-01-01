@@ -24,6 +24,14 @@ export const PRODUCT_CATALOG = {
     "model": "",
     "category": "Earbuds"
   },
+  "9118": {
+    "id": 9118,
+    "name": "Geman GS-09 Earbuds",
+    "price": 2899,
+    "brand": "",
+    "model": "GS-09 (Black)",
+    "category": "Earbuds"
+  },
   "301": {
     "id": 301,
     "name": "20W PD Type-C Wall Adapter",
